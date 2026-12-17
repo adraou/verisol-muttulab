@@ -1,5 +1,7 @@
 import { useState, useEffect, useMemo } from 'preact/hooks';
+import QRCode from 'qrcode';
 import { apiFetch } from './api.js';
+import QrScannerModal from './QrScannerModal.jsx';
 
 function normAssetUrl(u) {
   if (!u) return '';
@@ -241,8 +243,18 @@ function buildQrSvgString(seed) {
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1 -1 ${size + 2} ${size + 2}" width="240" height="240"><rect x="-1" y="-1" width="${size + 2}" height="${size + 2}" fill="#FFFFFF"/>${rects.join('')}</svg>`;
 }
 
-function QrSvg({ seed }) {
-  const svgStr = useMemo(() => buildQrSvgString(seed), [seed]);
+function QrSvg({ text }) {
+  const [svgStr, setSvgStr] = useState('');
+  useEffect(() => {
+    let alive = true;
+    QRCode.toString(text || 'https://adraou.github.io/verisol-muttulab/', {
+      type: 'svg',
+      margin: 1,
+      width: 220,
+      color: { dark: '#243C3B', light: '#FFFFFF' }
+    }).then((s) => { if (alive) setSvgStr(s); }).catch(() => {});
+    return () => { alive = false; };
+  }, [text]);
   return <div class="qr-svg-inner" dangerouslySetInnerHTML={{ __html: svgStr }} />;
 }
 
@@ -383,6 +395,7 @@ export default function App() {
   const [theme, setTheme] = useState('light');
   const [govOpen, setGovOpen] = useState(false);
   const [authOpen, setAuthOpen] = useState(false);
+  const [qrScanOpen, setQrScanOpen] = useState(false);
   const [shareCardOpen, setShareCardOpen] = useState(false);
   const [shareMythId, setShareMythId] = useState('callo');
   const [shareFeedback, setShareFeedback] = useState('');
@@ -866,12 +879,22 @@ export default function App() {
     catch { setB2bStatus('No se pudo leer la imagen.'); }
   }
 
-  function downloadQrSvg() {
-    const svg = buildQrSvgString(`${b2bBrand}-${b2bName}-${b2bSpf}-${b2bBatch}`);
+  const b2bQrUrl = useMemo(() => {
+    const base = window.location.href.split('?')[0].split('#')[0];
+    return `${base}?product=custom`;
+  }, []);
+
+  async function downloadQrSvg() {
+    const svg = await QRCode.toString(b2bQrUrl, {
+      type: 'svg',
+      margin: 1,
+      width: 320,
+      color: { dark: '#243C3B', light: '#FFFFFF' }
+    });
     const blob = new Blob([svg], { type: 'image/svg+xml;charset=utf-8' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a'); a.href = url; a.download = `qr-${b2bBatch.toLowerCase().replace(/[^a-z0-9-]+/g, '-')}.svg`; a.click();
-    URL.revokeObjectURL(url); setQrMsg('QR descargado en SVG.');
+    URL.revokeObjectURL(url); setQrMsg('QR real escaneable descargado en SVG.');
   }
 
   async function saveB2bProduct(e) {
@@ -1015,6 +1038,12 @@ export default function App() {
           </nav>
 
           <div class="header-utils">
+            <button type="button" class="qr-scan-btn" onClick={() => setQrScanOpen(true)} title="Escanear código QR del producto" aria-label="Escanear QR">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <path d="M4 7V4h3M17 4h3v3M20 17v3h-3M7 20H4v-3" /><rect x="9" y="9" width="6" height="6" />
+              </svg>
+              <span>Escanear QR</span>
+            </button>
             <button type="button" class="account-pill" onClick={() => { setAuthError(''); setAuthSuccess(''); setAuthOpen(true); }}>
               <span class={`role-dot role-${currentUser ? currentUser.role : 'consumer'}`} />
               <span>{currentUser ? currentUser.name : 'Acceso'}</span>
@@ -1853,10 +1882,11 @@ export default function App() {
                 <div class="stack-col">
                   <div class="card">
                     <div class="qr-label-preview">
-                      <div class="qr-box"><QrSvg seed={`${b2bBrand}-${b2bName}-${b2bSpf}-${b2bBatch}`} /></div>
+                      <div class="qr-box"><QrSvg text={b2bQrUrl} /></div>
                       <div class="qr-info">
                         <h3>{b2bName}</h3>
                         <p class="muted">{b2bBrand} · {b2bSpf} · Lote {b2bBatch}</p>
+                        <small class="muted" style={{ display: 'block', wordBreak: 'break-all' }}>{b2bQrUrl}</small>
                         <div class="action-row" style={{ marginTop: '10px' }}>
                           <button type="button" class="btn btn-secondary btn-sm" onClick={downloadQrSvg}>Descargar QR</button>
                         </div>
@@ -2385,6 +2415,15 @@ export default function App() {
           </div>
         </div>
       )}
+
+      {/* MODAL ESCÁNER QR (TODOS LOS ROLES) */}
+      <QrScannerModal
+        open={qrScanOpen}
+        onClose={() => setQrScanOpen(false)}
+        products={products}
+        onSelectProduct={(pid) => { setActiveProdId(pid); setPpTab('resumen'); setView('pasaporte'); }}
+        onOpenShareCard={(pid) => { setActiveProdId(pid); openShareModal('callo'); }}
+      />
 
       {/* MODAL NEUTRALIDAD */}
       {govOpen && (

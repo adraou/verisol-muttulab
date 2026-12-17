@@ -2649,6 +2649,120 @@ input[type="range"] {
   color: var(--ink);
 }
 
+/* Escáner QR para todos los usuarios */
+.qr-scan-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--petrol);
+  background: var(--petrol-soft);
+  color: var(--petrol);
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.qr-scan-btn:hover {
+  background: var(--petrol);
+  color: #FFFFFF;
+}
+
+.qr-cam-stage {
+  position: relative;
+  width: 100%;
+  min-height: 230px;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--border-strong);
+  background: var(--surface-soft);
+  display: grid;
+  place-items: center;
+}
+
+.qr-video {
+  width: 100%;
+  max-height: 300px;
+  object-fit: cover;
+  display: block;
+}
+
+.qr-reticle {
+  position: absolute;
+  width: 170px;
+  height: 170px;
+  border: 2px solid #FFFFFF;
+  border-radius: 16px;
+  box-shadow: 0 0 0 9999px rgba(15, 28, 28, 0.36);
+  pointer-events: none;
+}
+
+.qr-cam-placeholder {
+  text-align: center;
+  padding: 24px 16px;
+  color: var(--muted);
+}
+
+.qr-cam-placeholder p {
+  margin: 8px 0 12px;
+  font-size: 0.9rem;
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.qr-manual-row {
+  display: flex;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.qr-quick-demo {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+
+.qr-found-box {
+  background: var(--petrol-soft);
+  border: 1px solid var(--petrol);
+  border-radius: 14px;
+  padding: 16px;
+}
+
+.qr-found-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 12px;
+}
+
+.qr-found-row img {
+  width: 64px;
+  height: 80px;
+  object-fit: contain;
+  background: #FFFFFF;
+  border-radius: 10px;
+  padding: 4px;
+  flex-shrink: 0;
+}
+
+.qr-found-row h3 {
+  margin: 0 0 3px;
+  font-size: 1.02rem;
+}
+
+@media (max-width: 640px) {
+  .qr-scan-btn span {
+    display: none;
+  }
+  .qr-scan-btn {
+    padding: 7px 9px;
+    min-height: 34px;
+  }
+}
+
 @media (max-width: 640px) {
   .compare-selectors {
     grid-template-columns: 1fr;
