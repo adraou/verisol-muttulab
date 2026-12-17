@@ -343,9 +343,8 @@ export default function SunChallengeView({ currentUser, socialOrigin = '' }) {
       </article>
 
       <div class="subtabs" style={{ marginBottom: '20px' }}>
-        <button type="button" class={`subtab ${subTab === 'hoy' ? 'active' : ''}`} onClick={() => setSubTab('hoy')}>Reto de hoy</button>
-        <button type="button" class={`subtab ${subTab === 'ranking' ? 'active' : ''}`} onClick={() => setSubTab('ranking')}>Ranking y medallas</button>
-        <button type="button" class={`subtab ${subTab === 'premios' ? 'active' : ''}`} onClick={() => setSubTab('premios')}>Premios y redes</button>
+        <button type="button" class={`subtab ${subTab === 'hoy' ? 'active' : ''}`} onClick={() => setSubTab('hoy')}>Hoy</button>
+        <button type="button" class={`subtab ${subTab === 'ranking' ? 'active' : ''}`} onClick={() => setSubTab('ranking')}>Ranking y premios</button>
       </div>
 
       {feedback && <p class="live-status" style={{ marginBottom: '14px' }}>{feedback}</p>}
@@ -477,7 +476,7 @@ export default function SunChallengeView({ currentUser, socialOrigin = '' }) {
         </div>
       )}
 
-      {/* SUBTAB 2: RANKING Y MEDALLAS */}
+      {/* SUBTAB 2: RANKING, MEDALLAS, PREMIOS Y REDES */}
       {subTab === 'ranking' && (
         <div class="stack-col">
           <article class="card">
@@ -524,67 +523,53 @@ export default function SunChallengeView({ currentUser, socialOrigin = '' }) {
               </table>
             </div>
           </article>
-        </div>
-      )}
 
-      {/* SUBTAB 3: PREMIOS Y REDES SOCIALES */}
-      {subTab === 'premios' && (
-        <div class="two-col">
-          <article class="card">
-            <h2 class="card-title">Premios y sorteos de campaña</h2>
-            <p class="muted" style={{ marginBottom: '14px' }}>Canjea tus puntos del Sun Challenge o participa en sorteos de productos.</p>
-            <div class="stack-col" style={{ gap: '10px' }}>
-              {REWARDS.map((r) => {
-                const canClaim = state.points >= r.pts;
-                const claimed = state.claimedRewards.includes(r.id);
-                return (
-                  <div key={r.id} class="reward-item">
-                    <div>
-                      <span class="tag tag-amber">{r.pts} puntos</span>
-                      <strong style={{ display: 'block', marginTop: '6px' }}>{r.title}</strong>
-                      <small class="muted">{r.desc}</small>
+          <div class="two-col">
+            <article class="card">
+              <h2 class="card-title">Premios y sorteos</h2>
+              <div class="stack-col" style={{ gap: '10px' }}>
+                {REWARDS.map((r) => {
+                  const canClaim = state.points >= r.pts;
+                  const claimed = state.claimedRewards.includes(r.id);
+                  return (
+                    <div key={r.id} class="reward-item">
+                      <div>
+                        <span class="tag tag-amber">{r.pts} pts</span>
+                        <strong style={{ display: 'block', marginTop: '5px' }}>{r.title}</strong>
+                        <small class="muted">{r.desc}</small>
+                      </div>
+                      <button
+                        type="button"
+                        class={`btn btn-sm ${claimed ? 'btn-outline' : canClaim ? 'btn-primary' : 'btn-outline'}`}
+                        disabled={!canClaim || claimed}
+                        onClick={() => claimReward(r)}
+                      >
+                        {claimed ? 'Activado ✓' : canClaim ? 'Canjear' : `Faltan ${r.pts - state.points} pts`}
+                      </button>
                     </div>
-                    <button
-                      type="button"
-                      class={`btn btn-sm ${claimed ? 'btn-outline' : canClaim ? 'btn-primary' : 'btn-outline'}`}
-                      disabled={!canClaim || claimed}
-                      onClick={() => claimReward(r)}
-                    >
-                      {claimed ? 'Activado ✓' : canClaim ? 'Participar / Canjear' : `Faltan ${r.pts - state.points} pts`}
-                    </button>
-                  </div>
-                );
-              })}
-            </div>
-          </article>
+                  );
+                })}
+              </div>
+            </article>
 
-          <article class="card">
-            <h2 class="card-title">Retos semanales en redes sociales</h2>
-            <p class="muted" style={{ marginBottom: '14px' }}>
-              Cada semana publicamos nuevos retos, vídeos explicativos e historias en <strong>Instagram</strong> y <strong>TikTok</strong>. Comparte tu puntuación y suma <strong>+30 puntos</strong>.
-            </p>
-            <div class="social-share-row" style={{ marginBottom: '16px' }}>
-              <a href={`https://wa.me/?text=${shareText}`} target="_blank" rel="noopener noreferrer" class="social-btn social-btn-wa" onClick={markSharedSocial}>Compartir en WhatsApp</a>
-              <a href={`https://twitter.com/intent/tweet?text=${shareText}`} target="_blank" rel="noopener noreferrer" class="social-btn social-btn-x" onClick={markSharedSocial}>Compartir en X</a>
-              <a href="https://www.instagram.com/muttulab" target="_blank" rel="noopener noreferrer" class="social-btn" onClick={markSharedSocial}>Instagram @muttulab ↗</a>
-              <a href="https://www.tiktok.com/@muttulab" target="_blank" rel="noopener noreferrer" class="social-btn" onClick={markSharedSocial}>TikTok @muttulab ↗</a>
-            </div>
-            <div class="scan-card scan-verdict" style={{ marginBottom: '14px' }}>
-              <span class="scan-label">Reto de esta semana en @muttulab</span>
-              <p>Graba o comparte tu rutina de los «2 dedos» antes de salir a la calle mencionando <strong>@muttulab</strong> con <strong>#SunChallengeVeriSol</strong>.</p>
-            </div>
-            <div class="share-block">
-              <span class="share-block-title">Enlaces directos para Bio / Stories (Instagram y TikTok)</span>
-              <p class="muted" style={{ fontSize: '0.82rem', margin: '0 0 10px' }}>
-                Redirige a tus seguidores desde un Reel o Historia directamente a su reto diario y recordatorio de crema:
+            <article class="card">
+              <h2 class="card-title">Retos en Instagram y TikTok</h2>
+              <p class="muted" style={{ marginBottom: '12px' }}>
+                Comparte tu puntuación (+30 pts) o copia el enlace directo para Stories y Bio de <strong>@muttulab</strong>.
               </p>
+              <div class="social-share-row" style={{ marginBottom: '14px' }}>
+                <a href={`https://wa.me/?text=${shareText}`} target="_blank" rel="noopener noreferrer" class="social-btn social-btn-wa" onClick={markSharedSocial}>WhatsApp</a>
+                <a href={`https://twitter.com/intent/tweet?text=${shareText}`} target="_blank" rel="noopener noreferrer" class="social-btn social-btn-x" onClick={markSharedSocial}>X</a>
+                <a href="https://www.instagram.com/muttulab" target="_blank" rel="noopener noreferrer" class="social-btn" onClick={markSharedSocial}>Instagram ↗</a>
+                <a href="https://www.tiktok.com/@muttulab" target="_blank" rel="noopener noreferrer" class="social-btn" onClick={markSharedSocial}>TikTok ↗</a>
+              </div>
               <div class="action-row" style={{ marginTop: 0 }}>
-                <button type="button" class="btn btn-outline btn-sm" onClick={() => copySocialDeepLink('instagram')}>Copiar enlace Instagram</button>
+                <button type="button" class="btn btn-outline btn-sm" onClick={() => copySocialDeepLink('instagram')}>Copiar enlace IG</button>
                 <button type="button" class="btn btn-outline btn-sm" onClick={() => copySocialDeepLink('tiktok')}>Copiar enlace TikTok</button>
               </div>
               {linkCopied && <p class="live-status">{linkCopied}</p>}
-            </div>
-          </article>
+            </article>
+          </div>
         </div>
       )}
     </section>

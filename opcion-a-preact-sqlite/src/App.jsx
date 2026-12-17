@@ -351,47 +351,31 @@ async function generateShareCardPng(prod, myth, pageUrl = 'https://verisol.muttu
     ctx.fillStyle = '#3D423A'; ctx.font = '400 22px "Work Sans", Arial, sans-serif'; wrapCanvasText(ctx, text, bx + 28, boxY + 86, colW - 56, 33, 6);
   }
 
-  // 4. CLEAN FOOTER WITH PRODUCT QR + PAGE LINK + MUTTULAB QR
+  // 4. CLEAN FOOTER WITH PAGE LINK + OFFICIAL MUTTULAB QR (1 QR único sin confusión)
   ctx.fillStyle = '#F4F6EE'; ctx.fillRect(0, H - 178, W, 178);
   ctx.fillStyle = '#E3E6DE'; ctx.fillRect(0, H - 178, W, 2);
 
-  // Left: Product QR
-  try {
-    const qrDataUrl = await QRCode.toDataURL(pageUrl, {
-      margin: 1,
-      width: 118,
-      color: { dark: '#243C3B', light: '#FFFFFF' }
-    });
-    const qrImg = await new Promise((res, rej) => { const im = new Image(); im.onload = () => res(im); im.onerror = rej; im.src = qrDataUrl; });
-    ctx.fillStyle = '#FFFFFF';
-    ctx.beginPath(); ctx.roundRect(64, H - 156, 118, 118, 10); ctx.fill();
-    ctx.drawImage(qrImg, 68, H - 152, 110, 110);
-    ctx.fillStyle = '#646860'; ctx.font = '700 13px "Work Sans", Arial, sans-serif';
-    ctx.fillText('PRODUCTO', 86, H - 20);
-  } catch { /* ignore */ }
-
-  // Right: Official MuttuLab QR
   try {
     const mlQr = await new Promise((res, rej) => { const im = new Image(); im.crossOrigin = 'anonymous'; im.onload = () => res(im); im.onerror = rej; im.src = './assets/qr-muttulab.jpg'; });
     ctx.fillStyle = '#FFFFFF';
-    ctx.beginPath(); ctx.roundRect(W - 182, H - 156, 118, 118, 10); ctx.fill();
-    ctx.drawImage(mlQr, W - 178, H - 152, 110, 110);
+    ctx.beginPath(); ctx.roundRect(W - 186, H - 156, 118, 118, 10); ctx.fill();
+    ctx.drawImage(mlQr, W - 182, H - 152, 110, 110);
     ctx.fillStyle = '#425508'; ctx.font = '700 13px "Work Sans", Arial, sans-serif';
-    ctx.fillText('MUTTULAB', W - 160, H - 20);
+    ctx.fillText('MUTTULAB', W - 164, H - 20);
   } catch { /* ignore */ }
 
   const cleanUrl = String(pageUrl).replace(/^https?:\/\//, '');
-  ctx.fillStyle = '#425508'; ctx.font = '700 19px "Work Sans", Arial, sans-serif';
-  ctx.fillText('Escanea el QR o abre el enlace:', 206, H - 122);
-  ctx.fillStyle = '#1F261A'; ctx.font = '600 17px "Work Sans", Arial, sans-serif';
-  wrapCanvasText(ctx, cleanUrl, 206, H - 90, W - 412, 23, 2);
+  ctx.fillStyle = '#425508'; ctx.font = '700 20px "Work Sans", Arial, sans-serif';
+  ctx.fillText('Ficha completa del producto:', 72, H - 122);
+  ctx.fillStyle = '#1F261A'; ctx.font = '600 18px "Work Sans", Arial, sans-serif';
+  wrapCanvasText(ctx, cleanUrl, 72, H - 90, W - 290, 24, 2);
 
-  ctx.fillStyle = '#E3E6DE'; ctx.fillRect(206, H - 62, W - 412, 1);
+  ctx.fillStyle = '#E3E6DE'; ctx.fillRect(72, H - 62, W - 290, 1);
 
-  ctx.fillStyle = '#425508'; ctx.font = '700 17px "Work Sans", Arial, sans-serif';
-  ctx.fillText('Síguenos:', 206, H - 32);
-  ctx.fillStyle = '#5A5E57'; ctx.font = '500 17px "Work Sans", Arial, sans-serif';
-  ctx.fillText('IG @muttulab · TikTok @muttulab · FB /muttulab', 298, H - 32);
+  ctx.fillStyle = '#425508'; ctx.font = '700 18px "Work Sans", Arial, sans-serif';
+  ctx.fillText('Síguenos en redes:', 72, H - 32);
+  ctx.fillStyle = '#5A5E57'; ctx.font = '500 18px "Work Sans", Arial, sans-serif';
+  ctx.fillText('IG @muttulab · TikTok @muttulab · FB /muttulab', 252, H - 32);
 
   return canvas.toDataURL('image/png');
 }
@@ -477,6 +461,7 @@ export default function App() {
   const [cmpB, setCmpB] = useState('T-02');
 
   // Myths + Global Anonymized Reports Table
+  const [mythSubTab, setMythSubTab] = useState('verificador');
   const [myths, setMyths] = useState([]);
   const [mythCat, setMythCat] = useState('all');
   const [activeMyth, setActiveMyth] = useState(null);
@@ -1079,7 +1064,6 @@ export default function App() {
           <nav class="desktop-nav" role="tablist">
             <button type="button" class={`nav-btn ${view === 'pasaporte' ? 'active' : ''}`} onClick={() => setView('pasaporte')}>{t.nav1}</button>
             <button type="button" class={`nav-btn ${view === 'verificador' ? 'active' : ''}`} onClick={() => setView('verificador')}>{t.nav2}</button>
-            <button type="button" class={`nav-btn ${view === 'guia' ? 'active' : ''}`} onClick={() => setView('guia')}>{t.navGuide}</button>
             <button type="button" class={`nav-btn ${view === 'reto' ? 'active' : ''}`} onClick={() => setView('reto')}>{t.navReto}</button>
             {currentUser?.role === 'company' && (
               <button type="button" class={`nav-btn ${view === 'b2b' ? 'active' : ''}`} onClick={() => setView('b2b')}>
@@ -1103,27 +1087,6 @@ export default function App() {
             <button type="button" class="account-pill" onClick={() => { setAuthError(''); setAuthSuccess(''); setAuthOpen(true); }}>
               <span class={`role-dot role-${currentUser ? currentUser.role : 'consumer'}`} />
               <span>{currentUser ? currentUser.name : 'Acceso'}</span>
-              <small>{currentUser ? roleLabel : 'Farmacia / Empresa'}</small>
-            </button>
-            <span class="util-divider" />
-            <div class="lang-switch">
-              <button type="button" class={`lang-btn ${lang === 'es' ? 'active' : ''}`} onClick={() => setLang('es')}>ES</button>
-              <button type="button" class={`lang-btn ${lang === 'ca' ? 'active' : ''}`} onClick={() => setLang('ca')}>CA</button>
-            </div>
-            <button
-              type="button"
-              class="icon-btn"
-              onClick={cycleTheme}
-              title={theme === 'light' ? 'Cambiar a Modo Sol (alto contraste)' : theme === 'sun' ? 'Cambiar a Modo Oscuro' : 'Cambiar a Modo Claro'}
-              aria-label="Cambiar contraste o tema"
-            >
-              {theme === 'sun' ? (
-                <span style={{ fontSize: '0.72rem', fontWeight: 800 }}>SOL</span>
-              ) : (
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
-                  <circle cx="12" cy="12" r="4.5" /><path d="M12 2.5v2M12 19.5v2M4.5 12h-2M21.5 12h-2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M18.7 5.3l-1.4 1.4M6.7 17.3l-1.4 1.4" />
-                </svg>
-              )}
             </button>
           </div>
         </div>
@@ -1197,9 +1160,8 @@ export default function App() {
                 {[
                   ['resumen', 'Resumen'],
                   ['resenas', `Reseñas (${prodReviews.length})`],
-                  ['filtros', 'Filtros UV'],
-                  ['uso', 'Cómo usarlo'],
-                  ['transparencia', 'Transparencia']
+                  ['filtros', 'Filtros y datos'],
+                  ['comparar', 'Comparar']
                 ].map(([tb, lbl]) => (
                   <button key={tb} type="button" class={`subtab ${ppTab === tb ? 'active' : ''}`} onClick={() => setPpTab(tb)}>{lbl}</button>
                 ))}
@@ -1372,13 +1334,11 @@ export default function App() {
                         .map((r) => (
                         <div key={r.id} class="review-card">
                           <div class="rc-top">
-                            <div class="rc-author">
+                            <div>
                               <strong>{r.author_name}</strong>
-                              <span class={`tag ${r.author_role === 'pharmacist' ? 'tag-petrol' : 'tag-soft'}`}>
-                                {r.author_role === 'pharmacist' ? 'Farmacia verificada' : 'Consumidor'}
-                              </span>
-                              <span class="tag tag-amber">{r.category}</span>
-                              <span class="muted">Piel: {r.skin_type}</span>
+                              <div class="muted" style={{ fontSize: '0.8rem', marginTop: '2px' }}>
+                                {r.author_role === 'pharmacist' ? 'Farmacia verificada' : 'Consumidor'} · Piel {r.skin_type.toLowerCase()} · {r.category}
+                              </div>
                             </div>
                             <Stars value={r.rating} />
                           </div>
@@ -1397,8 +1357,8 @@ export default function App() {
               )}
 
               {ppTab === 'filtros' && (
-                <div>
-                  <div class="filters-list">
+                <div class="stack-col">
+                  <div class="filters-list" style={{ marginBottom: 0 }}>
                     {activeProd.filters.map((f, i) => (
                       <div key={i} class="filter-row"><strong>{f.name}</strong><span class="filter-type">{f.type}</span><p>{f.desc}</p></div>
                     ))}
@@ -1413,37 +1373,66 @@ export default function App() {
                     </div>
                     <p>{RISK_TRANSLATOR[riskMode]}</p>
                   </div>
-                </div>
-              )}
-
-              {ppTab === 'uso' && (
-                <div class="usage-grid">
-                  {activeProd.usage.map((u, i) => <div key={i} class="usage-tile"><strong>{u.title}</strong><p>{u.text}</p></div>)}
-                </div>
-              )}
-
-              {ppTab === 'transparencia' && (
-                <div>
+                  <div class="usage-grid">
+                    {activeProd.usage.map((u, i) => <div key={i} class="usage-tile"><strong>{u.title}</strong><p>{u.text}</p></div>)}
+                  </div>
                   <div class="transparency-table-wrap">
                     <table class="kv-table">
                       <tbody>{activeProd.transparency.map(([k, v], i) => <tr key={i}><th>{k}</th><td>{v}</td></tr>)}</tbody>
                     </table>
                   </div>
-                  {activeProd.realLinks && activeProd.realLinks.length > 0 && (
-                    <div class="ext-sources-box">
-                      <span class="scan-label">Fuentes externas y reseñas verificables</span>
-                      <div class="ext-links-row">
-                        {activeProd.realLinks.map((lk, i) => <a key={i} href={lk.url} target="_blank" rel="noopener noreferrer" class="ext-link-pill">{lk.name} ↗</a>)}
-                      </div>
-                    </div>
-                  )}
                 </div>
               )}
+
+              {ppTab === 'comparar' && (() => {
+                const prodA = products.find((p) => p.id === cmpA) || products[0];
+                const prodB = products.find((p) => p.id === cmpB) || products[1] || products[0];
+                if (!prodA || !prodB) return null;
+                return (
+                  <div>
+                    <div class="compare-selectors">
+                      <div class="control-group" style={{ marginBottom: 0 }}>
+                        <label class="field-label">Solar A</label>
+                        <select value={prodA.id} onChange={(e) => setCmpA(e.target.value)}>
+                          {products.map((p) => <option key={p.id} value={p.id}>{p.name} ({p.spf})</option>)}
+                        </select>
+                      </div>
+                      <div class="control-group" style={{ marginBottom: 0 }}>
+                        <label class="field-label">Solar B</label>
+                        <select value={prodB.id} onChange={(e) => setCmpB(e.target.value)}>
+                          {products.map((p) => <option key={p.id} value={p.id}>{p.name} ({p.spf})</option>)}
+                        </select>
+                      </div>
+                    </div>
+                    <div class="compare-grid">
+                      {[prodA, prodB].map((p, idx) => (
+                        <div key={`${p.id}-${idx}`} class="compare-col">
+                          <div class="compare-head">
+                            {p.imageUrl && <img src={p.imageUrl} alt={p.name} />}
+                            <div>
+                              <strong>{p.shortTitle || p.name}</strong>
+                              <small>{p.scenario}</small>
+                            </div>
+                          </div>
+                          <div class="compare-row"><span class="cr-lbl">Protección</span><p><strong>{p.spf}</strong> · {p.uva}</p></div>
+                          <div class="compare-row"><span class="cr-lbl">Valoración</span><p>{p.avgRating ? `★ ${p.avgRating} / 5 (${p.reviewCount})` : 'Sin reseñas aún'}</p></div>
+                          <div class="compare-row"><span class="cr-lbl">Textura</span><p>{p.texture}</p></div>
+                          <div class="compare-row"><span class="cr-lbl">Qué sí hace</span><p>{p.does?.[0]}</p></div>
+                          <div class="compare-row"><span class="cr-lbl">Qué no hace</span><p>{p.doesNot?.[0]}</p></div>
+                          <button type="button" class="btn btn-outline btn-sm" onClick={() => { setActiveProdId(p.id); setPpTab('resumen'); }}>
+                            Ver ficha
+                          </button>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                );
+              })()}
             </article>
           </section>
         )}
 
-        {/* VISTA 2: MITOS (MASTER-DETAIL CLÍNICO) + TABLA GLOBAL ANONIMIZADA */}
+        {/* VISTA 2: MITOS (2 SUBPESTAÑAS LIMPIAS: VERIFICADOR | OBSERVATORIO) */}
         {view === 'verificador' && activeMyth && (
           <section class="app-view active">
             <div class="view-header">
@@ -1451,90 +1440,102 @@ export default function App() {
               <p>{t.v2Sub}</p>
             </div>
 
-            <div class="myth-split">
-              <div class="card">
-                <div class="input-action-row" style={{ marginBottom: '12px' }}>
-                  <input type="search" value={mythQuery} onInput={(e) => setMythQuery(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && handleVerifySearch()} placeholder="Busca un mito o pega un titular..." />
-                  <button type="button" class="btn btn-primary btn-sm" onClick={handleVerifySearch}>Buscar</button>
-                </div>
-                <div class="segmented" style={{ marginBottom: '12px', width: '100%' }}>
-                  <button type="button" class={`seg-btn ${mythCat === 'all' ? 'active' : ''}`} onClick={() => setMythCat('all')}>Todos</button>
-                  <button type="button" class={`seg-btn ${mythCat === 'redes' ? 'active' : ''}`} onClick={() => setMythCat('redes')}>Redes</button>
-                  <button type="button" class={`seg-btn ${mythCat === 'compras' ? 'active' : ''}`} onClick={() => setMythCat('compras')}>Reseñas</button>
-                </div>
-                <div class="myth-list">
-                  {myths.filter((m) => mythCat === 'all' || (m.category || 'redes') === mythCat).map((m) => (
-                    <button key={m.id} type="button" class={`myth-list-item ${activeMyth.id === m.id ? 'active' : ''}`} onClick={() => { setActiveMyth(m); setWaMsg(''); }}>
-                      {mythCat === 'all' && <small>{m.badge}</small>}
-                      <span>{m.label}</span>
-                    </button>
-                  ))}
-                </div>
-              </div>
-
-              <article class="card">
-                <div class="vo-head">
-                  <span class="tag tag-amber">{activeMyth.badge}</span>
-                  <h2>{activeMyth.label}</h2>
-                </div>
-                <div class="four-cards">
-                  <div class="scan-card scan-verdict"><span class="scan-label">Veredicto</span><p>{activeMyth.verdict}</p></div>
-                  <div class="scan-card scan-evidence"><span class="scan-label">Evidencia</span><p>{activeMyth.evidence}</p></div>
-                  <div class="scan-card scan-caution"><span class="scan-label">Por qué engaña</span><p>{activeMyth.technique}</p></div>
-                  <div class="scan-card scan-caution"><span class="scan-label">Interés detrás</span><p>{activeMyth.incentive}</p></div>
-                </div>
-                <div class="action-row">
-                  <button type="button" class="btn btn-primary btn-sm" onClick={() => openShareModal(activeMyth.id)}>Compartir tarjeta</button>
-                  <button type="button" class="btn btn-outline btn-sm" onClick={() => { navigator.clipboard?.writeText(`${activeMyth.label}\nVeredicto: ${activeMyth.verdict}`); setWaMsg('Texto copiado.'); }}>Copiar texto</button>
-                  {waMsg && <span class="live-status" style={{ margin: 0 }}>{waMsg}</span>}
-                </div>
-              </article>
+            <div class="subtabs" style={{ marginBottom: '20px' }}>
+              <button type="button" class={`subtab ${mythSubTab === 'verificador' ? 'active' : ''}`} onClick={() => setMythSubTab('verificador')}>
+                Verificador
+              </button>
+              <button type="button" class={`subtab ${mythSubTab === 'observatorio' ? 'active' : ''}`} onClick={() => setMythSubTab('observatorio')}>
+                Observatorio global ({globalReports.length})
+              </button>
             </div>
 
-            {/* TABLA GLOBAL ANONIMIZADA (SIN EMPRESA NI PRODUCTO) */}
-            <article class="card">
-              <div class="section-toolbar">
-                <div>
-                  <h2>Observatorio global anonimizado</h2>
-                  <small class="muted">Reportes públicos de consumidores y farmacias sin exponer marca ni producto.</small>
+            {mythSubTab === 'verificador' && (
+              <div class="myth-split">
+                <div class="card">
+                  <div class="input-action-row" style={{ marginBottom: '12px' }}>
+                    <input type="search" value={mythQuery} onInput={(e) => setMythQuery(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && handleVerifySearch()} placeholder="Busca un mito o pega un titular..." />
+                    <button type="button" class="btn btn-primary btn-sm" onClick={handleVerifySearch}>Buscar</button>
+                  </div>
+                  <div class="segmented" style={{ marginBottom: '12px', width: '100%' }}>
+                    <button type="button" class={`seg-btn ${mythCat === 'all' ? 'active' : ''}`} onClick={() => setMythCat('all')}>Todos</button>
+                    <button type="button" class={`seg-btn ${mythCat === 'redes' ? 'active' : ''}`} onClick={() => setMythCat('redes')}>Redes</button>
+                    <button type="button" class={`seg-btn ${mythCat === 'compras' ? 'active' : ''}`} onClick={() => setMythCat('compras')}>Reseñas</button>
+                  </div>
+                  <div class="myth-list">
+                    {myths.filter((m) => mythCat === 'all' || (m.category || 'redes') === mythCat).map((m) => (
+                      <button key={m.id} type="button" class={`myth-list-item ${activeMyth.id === m.id ? 'active' : ''}`} onClick={() => { setActiveMyth(m); setWaMsg(''); }}>
+                        {mythCat === 'all' && <small>{m.badge}</small>}
+                        <span>{m.label}</span>
+                      </button>
+                    ))}
+                  </div>
                 </div>
-                <div class="filter-pills">
-                  {['all', 'Bulo en redes', 'Tolerancia / Ojos', 'Textura / Bolitas', 'Duda de uso'].map((cat) => (
-                    <button key={cat} type="button" class={`filter-pill ${obsFilter === cat ? 'active' : ''}`} onClick={() => setObsFilter(cat)}>
-                      {cat === 'all' ? `Todos (${globalReports.length})` : cat}
-                    </button>
-                  ))}
+
+                <article class="card">
+                  <div class="vo-head">
+                    <span class="tag tag-amber">{activeMyth.badge}</span>
+                    <h2>{activeMyth.label}</h2>
+                  </div>
+                  <div class="four-cards">
+                    <div class="scan-card scan-verdict"><span class="scan-label">Veredicto</span><p>{activeMyth.verdict}</p></div>
+                    <div class="scan-card scan-evidence"><span class="scan-label">Evidencia</span><p>{activeMyth.evidence}</p></div>
+                    <div class="scan-card scan-caution"><span class="scan-label">Por qué engaña</span><p>{activeMyth.technique}</p></div>
+                    <div class="scan-card scan-caution"><span class="scan-label">Interés detrás</span><p>{activeMyth.incentive}</p></div>
+                  </div>
+                  <div class="action-row">
+                    <button type="button" class="btn btn-primary btn-sm" onClick={() => openShareModal(activeMyth.id)}>Compartir tarjeta</button>
+                    <button type="button" class="btn btn-outline btn-sm" onClick={() => { navigator.clipboard?.writeText(`${activeMyth.label}\nVeredicto: ${activeMyth.verdict}`); setWaMsg('Texto copiado.'); }}>Copiar texto</button>
+                    {waMsg && <span class="live-status" style={{ margin: 0 }}>{waMsg}</span>}
+                  </div>
+                </article>
+              </div>
+            )}
+
+            {mythSubTab === 'observatorio' && (
+              <article class="card">
+                <div class="section-toolbar">
+                  <div>
+                    <h2>Observatorio global anonimizado</h2>
+                    <small class="muted">Reportes públicos sin exponer marca ni producto.</small>
+                  </div>
+                  <div class="filter-pills">
+                    {['all', 'Bulo en redes', 'Tolerancia / Ojos', 'Textura / Bolitas', 'Duda de uso'].map((cat) => (
+                      <button key={cat} type="button" class={`filter-pill ${obsFilter === cat ? 'active' : ''}`} onClick={() => setObsFilter(cat)}>
+                        {cat === 'all' ? `Todos (${globalReports.length})` : cat}
+                      </button>
+                    ))}
+                  </div>
                 </div>
-              </div>
-              <div class="transparency-table-wrap">
-                <table class="data-table">
-                  <thead>
-                    <tr>
-                      <th>Categoría</th>
-                      <th>Perfil</th>
-                      <th>Tipo de piel</th>
-                      <th>Valoración</th>
-                      <th>Incidencia / bulo reportado</th>
-                      <th>Estado</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {globalReports
-                      .filter((r) => obsFilter === 'all' || r.category === obsFilter)
-                      .map((r) => (
-                        <tr key={r.id}>
-                          <td class="col-nowrap" data-label="Categoría"><span class="tag tag-amber">{r.category}</span></td>
-                          <td class="col-nowrap" data-label="Perfil">{r.author_role === 'pharmacist' ? 'Farmacia' : 'Consumidor'}</td>
-                          <td class="col-nowrap" data-label="Tipo de piel">{r.skin_type}</td>
-                          <td class="col-nowrap" data-label="Valoración"><Stars value={r.rating} /></td>
-                          <td class="col-text" data-label="Incidencia / bulo">{r.comment}</td>
-                          <td class="col-nowrap" data-label="Estado"><span class={`tag ${r.has_reply ? 'tag-petrol' : 'tag-soft'}`}>{r.has_reply ? 'Respondido' : 'Pendiente'}</span></td>
-                        </tr>
-                      ))}
-                  </tbody>
-                </table>
-              </div>
-            </article>
+                <div class="transparency-table-wrap">
+                  <table class="data-table">
+                    <thead>
+                      <tr>
+                        <th>Categoría</th>
+                        <th>Perfil</th>
+                        <th>Tipo de piel</th>
+                        <th>Valoración</th>
+                        <th>Incidencia / bulo reportado</th>
+                        <th>Estado</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {globalReports
+                        .filter((r) => obsFilter === 'all' || r.category === obsFilter)
+                        .map((r) => (
+                          <tr key={r.id}>
+                            <td class="col-nowrap" data-label="Categoría"><span class="tag tag-amber">{r.category}</span></td>
+                            <td class="col-nowrap" data-label="Perfil">{r.author_role === 'pharmacist' ? 'Farmacia' : 'Consumidor'}</td>
+                            <td class="col-nowrap" data-label="Tipo de piel">{r.skin_type}</td>
+                            <td class="col-nowrap" data-label="Valoración"><Stars value={r.rating} /></td>
+                            <td class="col-text" data-label="Incidencia / bulo">{r.comment}</td>
+                            <td class="col-nowrap" data-label="Estado"><span class={`tag ${r.has_reply ? 'tag-petrol' : 'tag-soft'}`}>{r.has_reply ? 'Respondido' : 'Pendiente'}</span></td>
+                          </tr>
+                        ))}
+                    </tbody>
+                  </table>
+                </div>
+              </article>
+            )}
           </section>
         )}
 
@@ -2321,12 +2322,33 @@ export default function App() {
 
       <footer class="app-footer">
         <div class="container footer-inner">
-          <span><strong>VeriSol</strong> · MuttuLab · Marco cosmético UE (Reg. 1223/2009 y Reg. 655/2013)</span>
-          <button type="button" class="link-inline" onClick={() => setGovOpen(true)}>Neutralidad</button>
+          <span><strong>VeriSol</strong> · MuttuLab · Reg. (CE) 1223/2009 y (UE) 655/2013</span>
+          <div class="header-utils">
+            <button type="button" class="link-inline" onClick={() => setGovOpen(true)}>Neutralidad</button>
+            <div class="lang-switch">
+              <button type="button" class={`lang-btn ${lang === 'es' ? 'active' : ''}`} onClick={() => setLang('es')}>ES</button>
+              <button type="button" class={`lang-btn ${lang === 'ca' ? 'active' : ''}`} onClick={() => setLang('ca')}>CA</button>
+            </div>
+            <button
+              type="button"
+              class="icon-btn"
+              onClick={cycleTheme}
+              title={theme === 'light' ? 'Modo Sol (alto contraste)' : theme === 'sun' ? 'Modo Oscuro' : 'Modo Claro'}
+              aria-label="Cambiar contraste o tema"
+            >
+              {theme === 'sun' ? (
+                <span style={{ fontSize: '0.7rem', fontWeight: 800 }}>SOL</span>
+              ) : (
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
+                  <circle cx="12" cy="12" r="4.5" /><path d="M12 2.5v2M12 19.5v2M4.5 12h-2M21.5 12h-2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M18.7 5.3l-1.4 1.4M6.7 17.3l-1.4 1.4" />
+                </svg>
+              )}
+            </button>
+          </div>
         </div>
       </footer>
 
-      <nav class={`mobile-nav ${currentUser?.role === 'company' || isVeriSolStaff ? 'cols-5' : 'cols-4'}`}>
+      <nav class={`mobile-nav ${currentUser?.role === 'company' || isVeriSolStaff ? 'cols-4' : 'cols-3'}`}>
         <button type="button" class={`m-nav-btn ${view === 'pasaporte' ? 'active' : ''}`} onClick={() => setView('pasaporte')}>
           <span class="m-nav-pill" aria-hidden="true">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
@@ -2342,14 +2364,6 @@ export default function App() {
             </svg>
           </span>
           <span>{t.nav2}</span>
-        </button>
-        <button type="button" class={`m-nav-btn ${view === 'guia' ? 'active' : ''}`} onClick={() => setView('guia')}>
-          <span class="m-nav-pill" aria-hidden="true">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="12" cy="12" r="4" /><path d="M12 2v2.5M12 19.5V22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M2 12h2.5M19.5 12H22M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" />
-            </svg>
-          </span>
-          <span>{t.navGuide}</span>
         </button>
         <button type="button" class={`m-nav-btn ${view === 'reto' ? 'active' : ''}`} onClick={() => setView('reto')}>
           <span class="m-nav-pill" aria-hidden="true">
@@ -2548,12 +2562,8 @@ export default function App() {
                   </div>
                   <div class="sp-footer">
                     <div class="sp-footer-qr-wrap">
-                      <div class="sp-qr-col">
-                        <div class="sp-mini-qr"><QrSvg text={url} /></div>
-                        <span>Producto</span>
-                      </div>
                       <div class="sp-footer-meta">
-                        <strong>Escanea el QR o abre el enlace del producto</strong>
+                        <strong>Ficha completa del producto</strong>
                         <a href={url} target="_blank" rel="noopener noreferrer" class="sp-footer-link">{cleanUrl}</a>
                         <div class="sp-footer-social">
                           <strong>Síguenos:</strong> IG @muttulab · TikTok @muttulab · FB /muttulab
