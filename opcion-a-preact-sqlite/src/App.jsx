@@ -1159,9 +1159,24 @@ export default function App() {
                     <p class="muted">{activeProd.brand}</p>
                   </div>
                 </div>
-                <div class="spf-medallion">
-                  <span>{activeProd.spf}</span>
-                  <small>{activeProd.uva}</small>
+                <div class="passport-right-cluster">
+                  <div class="passport-qr-chip">
+                    <div class="passport-qr-mini">
+                      <QrSvg text={buildProductQrUrl(activeProd.id, 'passport')} />
+                    </div>
+                    <button
+                      type="button"
+                      class="passport-qr-dl"
+                      onClick={() => downloadProductQrSvg(activeProd.id, activeProd.id, 'passport', () => {})}
+                      title="Descargar código QR del producto en SVG"
+                    >
+                      Descargar QR
+                    </button>
+                  </div>
+                  <div class="spf-medallion">
+                    <span>{activeProd.spf}</span>
+                    <small>{activeProd.uva}</small>
+                  </div>
                 </div>
               </div>
 
