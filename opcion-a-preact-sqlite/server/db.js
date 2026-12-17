@@ -76,39 +76,39 @@ db.exec(`
 
 export const SEED_USERS = [
   { id: 'u-admin', email: 'admin@verisol.muttulab.com', pw: 'verisol2026', name: 'Admin VeriSol', role: 'admin', company_name: 'VeriSol / MuttuLab', badge_info: 'Administrador VeriSol' },
-  { id: 'u-manager', email: 'gestor@verisol.muttulab.com', pw: 'verisol2026', name: 'Núria V. (Gestora)', role: 'manager', company_name: 'VeriSol / MuttuLab', badge_info: 'Gestor VeriSol' },
-  { id: 'u-pharm', email: 'marc.farmacia@cofb.cat', pw: 'farmacia2026', name: 'Marc Soler', role: 'pharmacist', company_name: null, badge_info: 'Farmacéutico · Col. BCN' },
-  { id: 'u-isdin', email: 'equipo@isdin.demo', pw: 'empresa2026', name: 'Equipo ISDIN', role: 'company', company_name: 'ISDIN', badge_info: 'Empresa · ISDIN' },
-  { id: 'u-helio', email: 'equipo@heliocare.demo', pw: 'empresa2026', name: 'Equipo Heliocare', role: 'company', company_name: 'HELIOCARE', badge_info: 'Empresa · HELIOCARE' },
-  { id: 'u-lrp', email: 'equipo@larocheposay.demo', pw: 'empresa2026', name: 'Equipo La Roche-Posay', role: 'company', company_name: 'LA ROCHE-POSAY', badge_info: 'Empresa · LA ROCHE-POSAY' },
-  { id: 'u-avene', email: 'equipo@avene.demo', pw: 'empresa2026', name: 'Equipo Avène', role: 'company', company_name: 'AVÈNE', badge_info: 'Empresa · AVÈNE' },
-  { id: 'u-eucerin', email: 'equipo@eucerin.demo', pw: 'empresa2026', name: 'Equipo Eucerin', role: 'company', company_name: 'EUCERIN', badge_info: 'Empresa · EUCERIN' },
-  { id: 'u-garnier', email: 'equipo@garnier.demo', pw: 'empresa2026', name: 'Equipo Garnier', role: 'company', company_name: 'GARNIER DELIAL', badge_info: 'Empresa · GARNIER DELIAL' }
+  { id: 'u-manager', email: 'gestor@verisol.muttulab.com', pw: 'verisol2026', name: 'Núria V. (Gestora)', role: 'manager', company_name: 'VeriSol / MuttuLab', badge_info: 'Gestora VeriSol' },
+  { id: 'u-ona', email: 'ona.benfatta@farmacia.verisol', pw: 'farmacia2026', name: 'Ona Benfatta Saiz', role: 'pharmacist', company_name: null, badge_info: 'Farmacéutica · Grup 8' },
+  { id: 'u-carla', email: 'carla.raurell@isdin.verisol', pw: 'empresa2026', name: 'Carla Raurell Pont', role: 'company', company_name: 'ISDIN', badge_info: 'Empresa · ISDIN' },
+  { id: 'u-elisabeth', email: 'elisabeth.duran@heliocare.verisol', pw: 'empresa2026', name: 'Elisabeth Duran Oliveras', role: 'company', company_name: 'HELIOCARE', badge_info: 'Empresa · HELIOCARE' },
+  { id: 'u-raquel', email: 'raquel.rived@lrp.verisol', pw: 'empresa2026', name: 'Raquel Rived Martin', role: 'company', company_name: 'LA ROCHE-POSAY', badge_info: 'Empresa · LA ROCHE-POSAY' },
+  { id: 'u-rita', email: 'rita.torrent@avene.verisol', pw: 'empresa2026', name: 'Rita Torrent Pons', role: 'company', company_name: 'AVÈNE', badge_info: 'Empresa · AVÈNE' },
+  { id: 'u-eric', email: 'eric.botello@eucerin.verisol', pw: 'empresa2026', name: 'Eric Botello Papell', role: 'company', company_name: 'EUCERIN', badge_info: 'Empresa · EUCERIN' },
+  { id: 'u-hassan', email: 'hassan.adraou@garnier.verisol', pw: 'empresa2026', name: 'Hassan Adraou Adraou', role: 'company', company_name: 'GARNIER DELIAL', badge_info: 'Empresa · GARNIER DELIAL' }
 ];
 
 export const SEED_REVIEWS = [
   {
     product_id: 'P-01', product_name: 'ISDIN — Fotoprotector Fusion Water Magic SPF 50', company_name: 'ISDIN',
-    author_name: 'Carlos R.', author_role: 'consumer', skin_type: 'Mixta / grasa', category: 'Textura / Bolitas', rating: 4,
+    author_name: 'Eric Botello Papell', author_role: 'consumer', skin_type: 'Mixta / grasa', category: 'Textura / Bolitas', rating: 4,
     comment: 'Muy ligero para diario, aunque al reaplicar por la tarde sobre sérum me ha hecho algunas bolitas.',
-    company_reply: 'Gracias por tu comentario, Carlos. Al reaplicar sobre otros sérums ayuda esperar 2 minutos entre capas y extender sin frotar en exceso.',
+    company_reply: 'Gracias por tu comentario, Eric. Al reaplicar sobre otros sérums ayuda esperar 2 minutos entre capas y extender sin frotar en exceso.',
     replied_at: '2026-12-16'
   },
   {
     product_id: 'P-01', product_name: 'ISDIN — Fotoprotector Fusion Water Magic SPF 50', company_name: 'ISDIN',
-    author_name: 'Marc Soler', author_role: 'pharmacist', skin_type: 'Sensible', category: 'Bulo en redes', rating: 5,
+    author_name: 'Ona Benfatta Saiz', author_role: 'pharmacist', skin_type: 'Sensible', category: 'Bulo en redes', rating: 5,
     comment: 'Varios pacientes en mostrador preguntan si los filtros orgánicos de esta fórmula son tóxicos tras ver un vídeo viral.',
     company_reply: '', replied_at: ''
   },
   {
     product_id: 'P-02', product_name: 'HELIOCARE — 360° Gel Oil-Free SPF 50', company_name: 'HELIOCARE',
-    author_name: 'Elena P.', author_role: 'consumer', skin_type: 'Grasa / acneica', category: 'Tolerancia / Ojos', rating: 4,
+    author_name: 'Rita Torrent Pons', author_role: 'consumer', skin_type: 'Grasa / acneica', category: 'Tolerancia / Ojos', rating: 4,
     comment: 'Controla muy bien los brillos en verano, pero el perfume me resulta algo intenso al aplicarlo cerca de los ojos.',
     company_reply: '', replied_at: ''
   },
   {
     product_id: 'P-03', product_name: 'LA ROCHE-POSAY — Anthelios UVMune 400 SPF 50+', company_name: 'LA ROCHE-POSAY',
-    author_name: 'Marc Soler', author_role: 'pharmacist', skin_type: 'Sensible / manchas', category: 'Duda de uso', rating: 5,
+    author_name: 'Ona Benfatta Saiz', author_role: 'pharmacist', skin_type: 'Sensible', category: 'Duda de uso', rating: 5,
     comment: 'Excelente cobertura UVA largo en pacientes con melasma; conviene recordar agitar bien antes de cada uso.',
     company_reply: '', replied_at: ''
   }
@@ -329,12 +329,20 @@ export function seedIfEmpty() {
   try { db.exec("ALTER TABLE users ADD COLUMN password_hash TEXT NOT NULL DEFAULT ''"); } catch { /* exists */ }
   try { db.exec('ALTER TABLE users ADD COLUMN active INTEGER NOT NULL DEFAULT 1'); } catch { /* exists */ }
 
-  const hasAdmin = db.prepare("SELECT COUNT(*) as c FROM users WHERE id = 'u-admin'").get().c;
-  if (hasAdmin === 0) {
+  const hasGrup8 = db.prepare("SELECT COUNT(*) as c FROM users WHERE id = 'u-ona'").get().c;
+  if (hasGrup8 === 0) {
     db.exec('DELETE FROM users');
-    const insU = db.prepare('INSERT INTO users (id, email, password_hash, name, role, company_name, badge_info) VALUES (?, ?, ?, ?, ?, ?, ?)');
+    const insU = db.prepare('INSERT INTO users (id, email, password_hash, name, role, company_name, badge_info, active) VALUES (?, ?, ?, ?, ?, ?, ?, 1)');
     for (const u of SEED_USERS) {
       insU.run(u.id, u.email, hashPassword(u.pw), u.name, u.role, u.company_name, u.badge_info);
+    }
+    db.exec('DELETE FROM reviews_reports');
+    const insR = db.prepare(`
+      INSERT INTO reviews_reports (product_id, product_name, company_name, author_name, author_role, skin_type, category, rating, comment, company_reply, replied_at)
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+    `);
+    for (const r of SEED_REVIEWS) {
+      insR.run(r.product_id, r.product_name, r.company_name, r.author_name, r.author_role, r.skin_type, r.category, r.rating, r.comment, r.company_reply, r.replied_at);
     }
   }
 

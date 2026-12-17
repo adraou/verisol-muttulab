@@ -1,45 +1,44 @@
 import SEED_DATA from './seedData.json';
 
-const STORAGE_KEY = 'verisol_static_db_v1';
+const STORAGE_KEY = 'verisol_static_db_v2';
 
 const SEED_USERS = [
   { id: 'u-admin', email: 'admin@verisol.muttulab.com', pw: 'verisol2026', name: 'Admin VeriSol', role: 'admin', company_name: null, badge_info: 'Admin VeriSol', active: 1 },
-  { id: 'u-manager', email: 'gestor@verisol.muttulab.com', pw: 'verisol2026', name: 'Gestor VeriSol', role: 'manager', company_name: null, badge_info: 'Gestor VeriSol', active: 1 },
-  { id: 'u-pharm', email: 'marc.farmacia@cofb.cat', pw: 'farmacia2026', name: 'Marc Soler', role: 'pharmacist', company_name: null, badge_info: 'Farmacéutico · Col. 18422', active: 1 },
-  { id: 'u-isdin', email: 'equipo@isdin.demo', pw: 'empresa2026', name: 'Equipo ISDIN', role: 'company', company_name: 'ISDIN', badge_info: 'Empresa · ISDIN', active: 1 },
-  { id: 'u-heliocare', email: 'equipo@heliocare.demo', pw: 'empresa2026', name: 'Equipo Heliocare', role: 'company', company_name: 'HELIOCARE', badge_info: 'Empresa · HELIOCARE', active: 1 },
-  { id: 'u-lrp', email: 'equipo@lrp.demo', pw: 'empresa2026', name: 'Equipo La Roche-Posay', role: 'company', company_name: 'LA ROCHE-POSAY', badge_info: 'Empresa · LA ROCHE-POSAY', active: 1 },
-  { id: 'u-avene', email: 'equipo@avene.demo', pw: 'empresa2026', name: 'Equipo Avène', role: 'company', company_name: 'AVÈNE', badge_info: 'Empresa · AVÈNE', active: 1 },
-  { id: 'u-eucerin', email: 'equipo@eucerin.demo', pw: 'empresa2026', name: 'Equipo Eucerin', role: 'company', company_name: 'EUCERIN', badge_info: 'Empresa · EUCERIN', active: 1 },
-  { id: 'u-garnier', email: 'equipo@garnier.demo', pw: 'empresa2026', name: 'Equipo Garnier', role: 'company', company_name: 'GARNIER DELIAL', badge_info: 'Empresa · GARNIER DELIAL', active: 1 }
+  { id: 'u-manager', email: 'gestor@verisol.muttulab.com', pw: 'verisol2026', name: 'Núria V. (Gestora)', role: 'manager', company_name: null, badge_info: 'Gestora VeriSol', active: 1 },
+  { id: 'u-ona', email: 'ona.benfatta@farmacia.verisol', pw: 'farmacia2026', name: 'Ona Benfatta Saiz', role: 'pharmacist', company_name: null, badge_info: 'Farmacéutica · Grup 8', active: 1 },
+  { id: 'u-carla', email: 'carla.raurell@isdin.verisol', pw: 'empresa2026', name: 'Carla Raurell Pont', role: 'company', company_name: 'ISDIN', badge_info: 'Empresa · ISDIN', active: 1 },
+  { id: 'u-elisabeth', email: 'elisabeth.duran@heliocare.verisol', pw: 'empresa2026', name: 'Elisabeth Duran Oliveras', role: 'company', company_name: 'HELIOCARE', badge_info: 'Empresa · HELIOCARE', active: 1 },
+  { id: 'u-raquel', email: 'raquel.rived@lrp.verisol', pw: 'empresa2026', name: 'Raquel Rived Martin', role: 'company', company_name: 'LA ROCHE-POSAY', badge_info: 'Empresa · LA ROCHE-POSAY', active: 1 },
+  { id: 'u-rita', email: 'rita.torrent@avene.verisol', pw: 'empresa2026', name: 'Rita Torrent Pons', role: 'company', company_name: 'AVÈNE', badge_info: 'Empresa · AVÈNE', active: 1 },
+  { id: 'u-eric', email: 'eric.botello@eucerin.verisol', pw: 'empresa2026', name: 'Eric Botello Papell', role: 'company', company_name: 'EUCERIN', badge_info: 'Empresa · EUCERIN', active: 1 },
+  { id: 'u-hassan', email: 'hassan.adraou@garnier.verisol', pw: 'empresa2026', name: 'Hassan Adraou Adraou', role: 'company', company_name: 'GARNIER DELIAL', badge_info: 'Empresa · GARNIER DELIAL', active: 1 }
 ];
 
 const SEED_REVIEWS = [
   {
     id: 1, product_id: 'P-01', product_name: 'ISDIN — Fotoprotector Fusion Water Magic SPF 50', company_name: 'ISDIN',
-    author_name: 'Elena G.', author_role: 'consumer', skin_type: 'Mixta / grasa', category: 'Tolerancia / Ojos', rating: 4,
-    comment: 'Muy cómodo para diario, pero si sudo mucho corriendo me escuece ligeramente en un ojo al reaplicar.',
-    company_reply: 'Gracias por compartirlo. Aunque está testado bajo control oftalmológico, el sudor intenso puede arrastrar producto al borde lagrimal; recomendamos evitar la línea directa del párpado o usar un stick en la frente al hacer deporte.',
-    replied_at: '2026-12-15', created_at: '2026-12-14'
+    author_name: 'Eric Botello Papell', author_role: 'consumer', skin_type: 'Mixta / grasa', category: 'Textura / Bolitas', rating: 4,
+    comment: 'Muy ligero para diario, aunque al reaplicar por la tarde sobre sérum me ha hecho algunas bolitas.',
+    company_reply: 'Gracias por tu comentario, Eric. Al reaplicar sobre otros sérums ayuda esperar 2 minutos entre capas y extender sin frotar en exceso.',
+    replied_at: '2026-12-16', created_at: '2026-12-15'
   },
   {
     id: 2, product_id: 'P-01', product_name: 'ISDIN — Fotoprotector Fusion Water Magic SPF 50', company_name: 'ISDIN',
-    author_name: 'Marc Soler', author_role: 'pharmacist', skin_type: 'Sensible', category: 'Bulo en redes', rating: 5,
-    comment: 'En mostrador varios pacientes preguntan por un vídeo viral que dice que los filtros orgánicos de esta fórmula «penetran y son tóxicos».',
+    author_name: 'Ona Benfatta Saiz', author_role: 'pharmacist', skin_type: 'Sensible', category: 'Bulo en redes', rating: 5,
+    comment: 'Varios pacientes en mostrador preguntan si los filtros orgánicos de esta fórmula son tóxicos tras ver un vídeo viral.',
     company_reply: '', replied_at: '', created_at: '2026-12-15'
   },
   {
     id: 3, product_id: 'P-02', product_name: 'HELIOCARE — 360° Gel Oil-Free SPF 50', company_name: 'HELIOCARE',
-    author_name: 'Carlos R.', author_role: 'consumer', skin_type: 'Grasa / acneica', category: 'Textura / Bolitas', rating: 4,
-    comment: 'Controla muy bien los brillos, pero si aplico sérum debajo me hace alguna bolita y el perfume se nota bastante.',
+    author_name: 'Rita Torrent Pons', author_role: 'consumer', skin_type: 'Grasa / acneica', category: 'Tolerancia / Ojos', rating: 4,
+    comment: 'Controla muy bien los brillos en verano, pero el perfume me resulta algo intenso al aplicarlo cerca de los ojos.',
     company_reply: '', replied_at: '', created_at: '2026-12-15'
   },
   {
     id: 4, product_id: 'P-03', product_name: 'LA ROCHE-POSAY — Anthelios UVMune 400 Fluido Invisible SPF 50+', company_name: 'LA ROCHE-POSAY',
-    author_name: 'Marc Soler', author_role: 'pharmacist', skin_type: 'Normal', category: 'Bulo en redes', rating: 5,
-    comment: 'Bulo en TikTok afirmando que «como es fluido invisible no protege frente al UVA largo». Conviene reforzar la explicación del filtro Mexoryl 400.',
-    company_reply: 'Correcto: la transparencia cosmética no reduce la cobertura. UVMune 400 incorpora Mexoryl 400 autorizado en la UE para cubrir el rango UVA ultra-largo (380–400 nm).',
-    replied_at: '2026-12-16', created_at: '2026-12-16'
+    author_name: 'Ona Benfatta Saiz', author_role: 'pharmacist', skin_type: 'Sensible', category: 'Duda de uso', rating: 5,
+    comment: 'Excelente cobertura UVA largo en pacientes con melasma; conviene recordar agitar bien antes de cada uso.',
+    company_reply: '', replied_at: '', created_at: '2026-12-16'
   }
 ];
 

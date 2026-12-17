@@ -105,11 +105,13 @@ const DAILY_QUIZZES = [
 ];
 
 const SEED_RANKING = [
-  { name: 'Marta V.', city: 'Barcelona', points: 470, days: 11, badge: 'Experto en fotoprotección' },
-  { name: 'Jordi P.', city: 'Girona', points: 410, days: 9, badge: 'Experto en fotoprotección' },
-  { name: 'Sofía L.', city: 'Valencia', points: 365, days: 8, badge: 'Reto completado' },
-  { name: 'Lucía R.', city: 'Madrid', points: 290, days: 6, badge: 'Reto completado' },
-  { name: 'Pau M.', city: 'Tarragona', points: 215, days: 5, badge: 'Piel protegida' }
+  { name: 'Ona Benfatta Saiz', city: 'Grup 8', points: 480, days: 11, badge: 'Experto en fotoprotección' },
+  { name: 'Carla Raurell Pont', city: 'Grup 8', points: 430, days: 10, badge: 'Experto en fotoprotección' },
+  { name: 'Elisabeth Duran Oliveras', city: 'Grup 8', points: 390, days: 9, badge: 'Reto completado' },
+  { name: 'Raquel Rived Martin', city: 'Grup 8', points: 365, days: 8, badge: 'Reto completado' },
+  { name: 'Rita Torrent Pons', city: 'Grup 8', points: 320, days: 7, badge: 'Reto completado' },
+  { name: 'Eric Botello Papell', city: 'Grup 8', points: 275, days: 6, badge: 'Piel protegida' },
+  { name: 'Hassan Adraou Adraou', city: 'Grup 8', points: 240, days: 5, badge: 'Piel protegida' }
 ];
 
 const REWARDS = [
