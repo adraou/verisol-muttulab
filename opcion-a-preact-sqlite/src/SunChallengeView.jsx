@@ -2,6 +2,14 @@ import { useState, useEffect, useMemo } from 'preact/hooks';
 
 const CHALLENGE_STORAGE_KEY = 'verisol_sun_challenge_v1';
 
+const REMINDER_CASES = [
+  { id: 'ciudad', label: 'Ciudad / vida diaria', min: 120, note: 'Aplica 2 dedos antes de salir y reaplica cada 2 h si estás en exterior o terraza.' },
+  { id: 'playa', label: 'Playa / piscina', min: 80, note: 'Reaplica cada 80 min y siempre al salir del agua o secarte con la toalla.' },
+  { id: 'deporte', label: 'Deporte al aire libre', min: 60, note: 'El sudor retira el filtro más rápido: aviso cada 60 min.' },
+  { id: 'trabajo', label: 'Trabajo en exterior', min: 120, note: 'Aprovecha cada pausa (2 h) para reaplicar rostro, cuello y antebrazos.' },
+  { id: 'nieve', label: 'Nieve / montaña', min: 90, note: 'La nieve refleja hasta un 80 % de UV: reaplica cada 90 min (rostro y labios).' }
+];
+
 const DAILY_HABITS = [
   { id: 'crema', label: 'Ponerse crema solar antes de salir a la calle', pts: 25 },
   { id: 'reaplicar', label: 'Recordar reaplicarla cuando sea necesario (cada 2 h / tras baño o sudor)', pts: 25 },
@@ -129,12 +137,67 @@ function loadChallengeState() {
   };
 }
 
-export default function SunChallengeView({ currentUser }) {
+export default function SunChallengeView({ currentUser, socialOrigin = '' }) {
   const [state, setState] = useState(loadChallengeState);
   const [subTab, setSubTab] = useState('hoy');
   const [aliasInput, setAliasInput] = useState('');
   const [selectedDay, setSelectedDay] = useState(7);
   const [feedback, setFeedback] = useState('');
+  const [remCaseId, setRemCaseId] = useState('ciudad');
+  const [remSec, setRemSec] = useState(0);
+  const [remRunning, setRemRunning] = useState(false);
+  const [remAlert, setRemAlert] = useState('');
+  const [linkCopied, setLinkCopied] = useState('');
+
+  useEffect(() => {
+    if (!remRunning || remSec <= 0) return;
+    const id = setInterval(() => {
+      setRemSec((s) => {
+        if (s <= 1) {
+          setRemRunning(false);
+          setRemAlert('¡Hora de reaplicar tu crema solar! Marca la misión diaria para sumar puntos.');
+          if (typeof Notification !== 'undefined' && Notification.permission === 'granted') {
+            new Notification('VeriSol · Sun Challenge', { body: '¡Hora de reaplicar tu fotoprotector!' });
+          }
+          return 0;
+        }
+        return s - 1;
+      });
+    }, 1000);
+    return () => clearInterval(id);
+  }, [remRunning, remSec]);
+
+  const activeRemCase = REMINDER_CASES.find((c) => c.id === remCaseId) || REMINDER_CASES[0];
+
+  function startCaseReminder() {
+    setRemAlert('');
+    setRemSec(activeRemCase.min * 60);
+    setRemRunning(true);
+    if (typeof Notification !== 'undefined' && Notification.permission === 'default') {
+      Notification.requestPermission().catch(() => {});
+    }
+    if (!state.completedHabits.includes('reaplicar')) {
+      setState((prev) => ({ ...prev, points: prev.points + 15 }));
+      setFeedback(`Recordatorio activado (${activeRemCase.label} · ${activeRemCase.min} min). +15 puntos por cuidar tu rutina.`);
+    } else {
+      setFeedback(`Recordatorio activado para ${activeRemCase.label} (${activeRemCase.min} min).`);
+    }
+  }
+
+  function formatCountdown(sec) {
+    const h = Math.floor(sec / 3600);
+    const m = Math.floor((sec % 3600) / 60);
+    const s = sec % 60;
+    const pad = (n) => String(n).padStart(2, '0');
+    return h > 0 ? `${h}:${pad(m)}:${pad(s)}` : `${pad(m)}:${pad(s)}`;
+  }
+
+  function copySocialDeepLink(platform) {
+    const base = window.location.href.split('?')[0].split('#')[0];
+    const url = `${base}?view=reto&from=${platform}`;
+    navigator.clipboard?.writeText(url);
+    setLinkCopied(`Enlace para ${platform === 'instagram' ? 'Instagram' : 'TikTok'} copiado: ${url}`);
+  }
 
   useEffect(() => {
     try { localStorage.setItem(CHALLENGE_STORAGE_KEY, JSON.stringify(state)); } catch { /* ignore */ }
@@ -223,8 +286,15 @@ export default function SunChallengeView({ currentUser }) {
     <section class="app-view active">
       <div class="view-header">
         <h1>Sun Challenge · Reto 21 días</h1>
-        <p>Completa pequeñas misiones diarias de fotoprotección, suma puntos, desbloquea medallas y sube en el ranking.</p>
+        <p>Completa pequeñas misiones diarias de fotoprotección, activa tu recordatorio según tu plan de hoy y sube en el ranking.</p>
       </div>
+
+      {socialOrigin && (
+        <div class="auditor-box auditor-ok" style={{ marginBottom: '16px', marginTop: 0 }}>
+          <strong>¡Bienvenido desde {socialOrigin === 'tiktok' ? 'TikTok' : socialOrigin === 'instagram' ? 'Instagram' : 'redes sociales'}!</strong>{' '}
+          Activa tu recordatorio de crema solar según tu plan de hoy y completa el reto para sumar puntos en tu cuenta.
+        </div>
+      )}
 
       {/* CABECERA PROGRESO SUN CHALLENGE */}
       <article class="card challenge-hero">
@@ -323,22 +393,57 @@ export default function SunChallengeView({ currentUser }) {
             )}
           </article>
 
-          <article class="card">
-            <h2 class="card-title">Misiones diarias de fotoprotección</h2>
-            <p class="muted" style={{ marginBottom: '14px' }}>Marca los hábitos que has cumplido hoy para sumar puntos extra.</p>
-            <div class="stack-col" style={{ gap: '8px' }}>
-              {DAILY_HABITS.map((h) => {
-                const isOn = state.completedHabits.includes(h.id);
-                return (
-                  <label key={h.id} class={`check-option ${isOn ? 'checked' : ''}`}>
-                    <input type="checkbox" checked={isOn} onChange={() => toggleHabit(h)} />
-                    <span style={{ flex: 1 }}>{h.label}</span>
-                    <strong style={{ color: 'var(--petrol)', whiteSpace: 'nowrap' }}>+{h.pts} pts</strong>
-                  </label>
-                );
-              })}
-            </div>
-          </article>
+          <div class="stack-col">
+            <article class="card">
+              <h2 class="card-title">Recordatorio de crema según tu caso</h2>
+              <p class="muted" style={{ marginBottom: '10px' }}>Elige dónde vas a estar hoy y te avisamos cuándo reaplicar.</p>
+              <div class="filter-pills" style={{ marginBottom: '12px' }}>
+                {REMINDER_CASES.map((c) => (
+                  <button key={c.id} type="button" class={`filter-pill ${remCaseId === c.id ? 'active' : ''}`} onClick={() => setRemCaseId(c.id)}>
+                    {c.label}
+                  </button>
+                ))}
+              </div>
+              <p style={{ fontSize: '0.88rem', margin: '0 0 12px' }}>{activeRemCase.note}</p>
+              <div class="timer-box" style={{ marginTop: 0 }}>
+                <div>
+                  <span class="scan-label" style={{ marginBottom: '2px' }}>Próximo aviso ({activeRemCase.label})</span>
+                  <div class="timer-readout">
+                    {remRunning ? formatCountdown(remSec) : `${activeRemCase.min} min`}
+                  </div>
+                  {remAlert && <small style={{ color: '#9A3412', fontWeight: 700 }}>{remAlert}</small>}
+                </div>
+                <div class="action-row" style={{ marginTop: 0 }}>
+                  {!remRunning ? (
+                    <button type="button" class="btn btn-primary btn-sm" onClick={startCaseReminder}>
+                      Activar recordatorio (+15 pts)
+                    </button>
+                  ) : (
+                    <button type="button" class="btn btn-danger-outline btn-sm" onClick={() => { setRemRunning(false); setRemSec(0); }}>
+                      Detener
+                    </button>
+                  )}
+                </div>
+              </div>
+            </article>
+
+            <article class="card">
+              <h2 class="card-title">Misiones diarias de fotoprotección</h2>
+              <p class="muted" style={{ marginBottom: '14px' }}>Marca los hábitos que has cumplido hoy para sumar puntos extra.</p>
+              <div class="stack-col" style={{ gap: '8px' }}>
+                {DAILY_HABITS.map((h) => {
+                  const isOn = state.completedHabits.includes(h.id);
+                  return (
+                    <label key={h.id} class={`check-option ${isOn ? 'checked' : ''}`}>
+                      <input type="checkbox" checked={isOn} onChange={() => toggleHabit(h)} />
+                      <span style={{ flex: 1 }}>{h.label}</span>
+                      <strong style={{ color: 'var(--petrol)', whiteSpace: 'nowrap' }}>+{h.pts} pts</strong>
+                    </label>
+                  );
+                })}
+              </div>
+            </article>
+          </div>
         </div>
       )}
 
@@ -434,9 +539,20 @@ export default function SunChallengeView({ currentUser }) {
               <a href="https://www.instagram.com/muttulab" target="_blank" rel="noopener noreferrer" class="social-btn" onClick={markSharedSocial}>Instagram @muttulab ↗</a>
               <a href="https://www.tiktok.com/@muttulab" target="_blank" rel="noopener noreferrer" class="social-btn" onClick={markSharedSocial}>TikTok @muttulab ↗</a>
             </div>
-            <div class="scan-card scan-verdict">
+            <div class="scan-card scan-verdict" style={{ marginBottom: '14px' }}>
               <span class="scan-label">Reto de esta semana en @muttulab</span>
               <p>Graba o comparte tu rutina de los «2 dedos» antes de salir a la calle mencionando <strong>@muttulab</strong> con <strong>#SunChallengeVeriSol</strong>.</p>
+            </div>
+            <div class="share-block">
+              <span class="share-block-title">Enlaces directos para Bio / Stories (Instagram y TikTok)</span>
+              <p class="muted" style={{ fontSize: '0.82rem', margin: '0 0 10px' }}>
+                Redirige a tus seguidores desde un Reel o Historia directamente a su reto diario y recordatorio de crema:
+              </p>
+              <div class="action-row" style={{ marginTop: 0 }}>
+                <button type="button" class="btn btn-outline btn-sm" onClick={() => copySocialDeepLink('instagram')}>Copiar enlace Instagram</button>
+                <button type="button" class="btn btn-outline btn-sm" onClick={() => copySocialDeepLink('tiktok')}>Copiar enlace TikTok</button>
+              </div>
+              {linkCopied && <p class="live-status">{linkCopied}</p>}
             </div>
           </article>
         </div>

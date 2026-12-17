@@ -392,6 +392,7 @@ function compressImageToDataUrl(file) {
 
 export default function App() {
   const [view, setView] = useState('pasaporte');
+  const [socialOrigin, setSocialOrigin] = useState('');
   const [lang, setLang] = useState('es');
   const [theme, setTheme] = useState('light');
   const [govOpen, setGovOpen] = useState(false);
@@ -576,6 +577,8 @@ export default function App() {
     const params = new URLSearchParams(window.location.search);
     const requestedProd = params.get('product');
     const requestedView = params.get('view');
+    const requestedFrom = params.get('from');
+    if (requestedFrom) setSocialOrigin(requestedFrom.toLowerCase());
     if (params.get('share') === '1') setShareCardOpen(true);
 
     refreshAccounts().then((accs) => {
@@ -609,6 +612,8 @@ export default function App() {
 
     refreshGlobalReports();
     if (requestedView === 'verificador') setView('verificador');
+    if (requestedView === 'guia') setView('guia');
+    if (requestedView === 'reto') setView('reto');
   }, []);
 
   useEffect(() => {
@@ -1640,7 +1645,7 @@ export default function App() {
         })()}
 
         {/* VISTA 2C: SUN CHALLENGE · RETO 21 DÍAS */}
-        {view === 'reto' && <SunChallengeView currentUser={currentUser} />}
+        {view === 'reto' && <SunChallengeView currentUser={currentUser} socialOrigin={socialOrigin} />}
 
         {/* VISTA 3: PANEL PRIVADO DE EMPRESA (SOLO SU PROPIA EMPRESA) */}
         {view === 'b2b' && currentUser?.role === 'company' && (() => {
