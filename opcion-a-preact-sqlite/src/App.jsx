@@ -473,7 +473,7 @@ export default function App() {
   const [obsFilter, setObsFilter] = useState('all');
 
   // Company Private Workspace
-  const [b2bSubTab, setB2bSubTab] = useState('reports');
+  const [b2bSubTab, setB2bSubTab] = useState('product');
   const [b2bStatusFilter, setB2bStatusFilter] = useState('all');
   const [companyReports, setCompanyReports] = useState([]);
   const [replyDrafts, setReplyDrafts] = useState({});
@@ -1708,11 +1708,11 @@ export default function App() {
             </div>
 
             <div class="subtabs" style={{ marginBottom: '20px' }}>
-              <button type="button" class={`subtab ${b2bSubTab === 'reports' ? 'active' : ''}`} onClick={() => setB2bSubTab('reports')}>
-                Bandeja privada ({companyReports.length})
-              </button>
               <button type="button" class={`subtab ${b2bSubTab === 'product' ? 'active' : ''}`} onClick={() => setB2bSubTab('product')}>
                 Fichas y códigos QR
+              </button>
+              <button type="button" class={`subtab ${b2bSubTab === 'reports' ? 'active' : ''}`} onClick={() => setB2bSubTab('reports')}>
+                Bandeja privada ({companyReports.length})
               </button>
             </div>
 
