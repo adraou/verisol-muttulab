@@ -351,20 +351,35 @@ async function generateShareCardPng(prod, myth, pageUrl = 'https://verisol.muttu
     ctx.fillStyle = '#3D423A'; ctx.font = '400 22px "Work Sans", Arial, sans-serif'; wrapCanvasText(ctx, text, bx + 28, boxY + 86, colW - 56, 33, 6);
   }
 
-  // 4. CLEAN FOOTER WITH PAGE LINK + FOLLOW US ON SOCIAL MEDIA
-  ctx.fillStyle = '#F4F6EE'; ctx.fillRect(0, H - 154, W, 154);
-  ctx.fillStyle = '#E3E6DE'; ctx.fillRect(0, H - 154, W, 2);
+  // 4. CLEAN FOOTER WITH REAL SCANNABLE QR + PAGE LINK + FOLLOW US ON SOCIAL MEDIA
+  ctx.fillStyle = '#F4F6EE'; ctx.fillRect(0, H - 178, W, 178);
+  ctx.fillStyle = '#E3E6DE'; ctx.fillRect(0, H - 178, W, 2);
+
+  // Real scannable QR pointing to the product on our page
+  try {
+    const qrDataUrl = await QRCode.toDataURL(pageUrl, {
+      margin: 1,
+      width: 128,
+      color: { dark: '#243C3B', light: '#FFFFFF' }
+    });
+    const qrImg = await new Promise((res, rej) => { const im = new Image(); im.onload = () => res(im); im.onerror = rej; im.src = qrDataUrl; });
+    ctx.fillStyle = '#FFFFFF';
+    ctx.beginPath(); ctx.roundRect(72, H - 154, 128, 128, 12); ctx.fill();
+    ctx.drawImage(qrImg, 76, H - 150, 120, 120);
+  } catch { /* ignore */ }
 
   const cleanUrl = String(pageUrl).replace(/^https?:\/\//, '');
-  ctx.fillStyle = '#425508'; ctx.font = '700 21px "Work Sans", Arial, sans-serif';
-  ctx.fillText(`Consulta la ficha completa: ${cleanUrl}`, 72, H - 102);
+  ctx.fillStyle = '#425508'; ctx.font = '700 20px "Work Sans", Arial, sans-serif';
+  ctx.fillText('Escanea el QR o abre la ficha del producto:', 224, H - 122);
+  ctx.fillStyle = '#1F261A'; ctx.font = '600 18px "Work Sans", Arial, sans-serif';
+  wrapCanvasText(ctx, cleanUrl, 224, H - 90, W - 296, 24, 1);
 
-  ctx.fillStyle = '#E3E6DE'; ctx.fillRect(72, H - 78, W - 144, 1);
+  ctx.fillStyle = '#E3E6DE'; ctx.fillRect(224, H - 68, W - 296, 1);
 
-  ctx.fillStyle = '#425508'; ctx.font = '700 19px "Work Sans", Arial, sans-serif';
-  ctx.fillText('Síguenos en redes:', 72, H - 38);
-  ctx.fillStyle = '#5A5E57'; ctx.font = '500 19px "Work Sans", Arial, sans-serif';
-  ctx.fillText('Instagram @muttulab  ·  TikTok @muttulab  ·  Facebook /muttulab', 274, H - 38);
+  ctx.fillStyle = '#425508'; ctx.font = '700 18px "Work Sans", Arial, sans-serif';
+  ctx.fillText('Síguenos en redes:', 224, H - 36);
+  ctx.fillStyle = '#5A5E57'; ctx.font = '500 18px "Work Sans", Arial, sans-serif';
+  ctx.fillText('IG @muttulab · TikTok @muttulab · FB /muttulab', 404, H - 36);
 
   return canvas.toDataURL('image/png');
 }
@@ -504,6 +519,11 @@ export default function App() {
   const [b2bExpiry, setB2bExpiry] = useState('09/2028');
   const [b2bImage, setB2bImage] = useState('');
   const [b2bClaims, setB2bClaims] = useState('Protección muy alta SPF 50+ de amplio espectro UVA y UVB para uso diario.');
+  const [b2bQrProdId, setB2bQrProdId] = useState('');
+  const [b2bQrTarget, setB2bQrTarget] = useState('card');
+  const [vsQrProdId, setVsQrProdId] = useState('P-01');
+  const [vsQrTarget, setVsQrTarget] = useState('card');
+  const [vsQrMsg, setVsQrMsg] = useState('');
   const [b2bResTab, setB2bResTab] = useState('script');
   const [b2bStatus, setB2bStatus] = useState('');
   const [qrMsg, setQrMsg] = useState('');
@@ -885,13 +905,27 @@ export default function App() {
     catch { setB2bStatus('No se pudo leer la imagen.'); }
   }
 
-  const b2bQrUrl = useMemo(() => {
-    const base = window.location.href.split('?')[0].split('#')[0];
-    return `${base}?product=custom`;
-  }, []);
+  const companyOwnProducts = useMemo(() => {
+    if (!currentUser?.company_name) return products;
+    const own = products.filter((p) => String(p.companyName || p.brand).toUpperCase().includes(currentUser.company_name.toUpperCase()));
+    return own.length ? own : products;
+  }, [products, currentUser]);
 
-  async function downloadQrSvg() {
-    const svg = await QRCode.toString(b2bQrUrl, {
+  const activeQrProduct = useMemo(() => {
+    if (b2bQrProdId === 'custom') return { id: 'custom', name: `${b2bBrand} — ${b2bName}`, spf: b2bSpf, batch: b2bBatch };
+    return companyOwnProducts.find((p) => p.id === b2bQrProdId) || companyOwnProducts[0] || { id: 'custom', name: `${b2bBrand} — ${b2bName}`, spf: b2bSpf, batch: b2bBatch };
+  }, [b2bQrProdId, companyOwnProducts, b2bBrand, b2bName, b2bSpf, b2bBatch]);
+
+  function buildProductQrUrl(prodId, mode = 'card') {
+    const base = window.location.href.split('?')[0].split('#')[0];
+    return `${base}?product=${encodeURIComponent(prodId)}${mode === 'card' ? '&share=1' : ''}`;
+  }
+
+  const b2bQrUrl = useMemo(() => buildProductQrUrl(activeQrProduct.id, b2bQrTarget), [activeQrProduct.id, b2bQrTarget]);
+
+  async function downloadProductQrSvg(prodId, label, mode = 'card', setMsg = setQrMsg) {
+    const targetUrl = buildProductQrUrl(prodId, mode);
+    const svg = await QRCode.toString(targetUrl, {
       type: 'svg',
       margin: 1,
       width: 320,
@@ -899,8 +933,10 @@ export default function App() {
     });
     const blob = new Blob([svg], { type: 'image/svg+xml;charset=utf-8' });
     const url = URL.createObjectURL(blob);
-    const a = document.createElement('a'); a.href = url; a.download = `qr-${b2bBatch.toLowerCase().replace(/[^a-z0-9-]+/g, '-')}.svg`; a.click();
-    URL.revokeObjectURL(url); setQrMsg('QR real escaneable descargado en SVG.');
+    const safeName = String(label || prodId).toLowerCase().replace(/[^a-z0-9-]+/g, '-');
+    const a = document.createElement('a'); a.href = url; a.download = `qr-verisol-${safeName}.svg`; a.click();
+    URL.revokeObjectURL(url);
+    setMsg(`QR escaneable descargado (${safeName}.svg).`);
   }
 
   async function saveB2bProduct(e) {
@@ -1891,14 +1927,38 @@ export default function App() {
 
                 <div class="stack-col">
                   <div class="card">
+                    <span class="fieldset-title">Generador de QR para envases</span>
+                    <div class="form-row-2" style={{ marginBottom: '12px' }}>
+                      <div class="control-group" style={{ marginBottom: 0 }}>
+                        <label class="field-label">Producto del cliente</label>
+                        <select value={activeQrProduct.id} onChange={(e) => setB2bQrProdId(e.target.value)}>
+                          {companyOwnProducts.map((p) => (
+                            <option key={p.id} value={p.id}>{p.name} ({p.spf})</option>
+                          ))}
+                          <option value="custom">Nuevo producto ({b2bName})</option>
+                        </select>
+                      </div>
+                      <div class="control-group" style={{ marginBottom: 0 }}>
+                        <label class="field-label">Al escanear abre</label>
+                        <select value={b2bQrTarget} onChange={(e) => setB2bQrTarget(e.target.value)}>
+                          <option value="card">Tarjeta del producto + enlace</option>
+                          <option value="passport">Ficha completa del producto</option>
+                        </select>
+                      </div>
+                    </div>
                     <div class="qr-label-preview">
                       <div class="qr-box"><QrSvg text={b2bQrUrl} /></div>
                       <div class="qr-info">
-                        <h3>{b2bName}</h3>
-                        <p class="muted">{b2bBrand} · {b2bSpf} · Lote {b2bBatch}</p>
+                        <h3>{activeQrProduct.name}</h3>
+                        <p class="muted">{activeQrProduct.spf} · {activeQrProduct.batch || `Ref. ${activeQrProduct.id}`}</p>
                         <small class="muted" style={{ display: 'block', wordBreak: 'break-all' }}>{b2bQrUrl}</small>
                         <div class="action-row" style={{ marginTop: '10px' }}>
-                          <button type="button" class="btn btn-secondary btn-sm" onClick={downloadQrSvg}>Descargar QR</button>
+                          <button type="button" class="btn btn-primary btn-sm" onClick={() => downloadProductQrSvg(activeQrProduct.id, activeQrProduct.id, b2bQrTarget, setQrMsg)}>
+                            Descargar QR (SVG)
+                          </button>
+                          <button type="button" class="btn btn-outline btn-sm" onClick={() => { navigator.clipboard?.writeText(b2bQrUrl); setQrMsg('Enlace del QR copiado.'); }}>
+                            Copiar enlace
+                          </button>
                         </div>
                         {qrMsg && <p class="live-status">{qrMsg}</p>}
                       </div>
@@ -1951,6 +2011,9 @@ export default function App() {
               </button>
               <button type="button" class={`subtab ${vsTab === 'myths' ? 'active' : ''}`} onClick={() => setVsTab('myths')}>
                 Publicar mito oficial
+              </button>
+              <button type="button" class={`subtab ${vsTab === 'qrs' ? 'active' : ''}`} onClick={() => setVsTab('qrs')}>
+                Códigos QR clientes
               </button>
               {currentUser.role === 'admin' && (
                 <button type="button" class={`subtab ${vsTab === 'users' ? 'active' : ''}`} onClick={() => setVsTab('users')}>
@@ -2049,6 +2112,55 @@ export default function App() {
                 </form>
               </div>
             )}
+
+            {vsTab === 'qrs' && (() => {
+              const selP = products.find((p) => p.id === vsQrProdId) || products[0];
+              if (!selP) return null;
+              const selUrl = buildProductQrUrl(selP.id, vsQrTarget);
+              return (
+                <div class="card">
+                  <h2 class="card-title">Generar código QR para productos de clientes</h2>
+                  <p class="muted" style={{ marginBottom: '14px' }}>
+                    Genera el QR oficial para el envase de cualquier cliente. Al escanearlo, el usuario accede a la tarjeta del producto y su enlace en VeriSol.
+                  </p>
+                  <div class="form-row-2" style={{ marginBottom: '14px' }}>
+                    <div class="control-group" style={{ marginBottom: 0 }}>
+                      <label class="field-label">Producto del cliente</label>
+                      <select value={selP.id} onChange={(e) => setVsQrProdId(e.target.value)}>
+                        {products.map((p) => <option key={p.id} value={p.id}>{p.name} ({p.spf})</option>)}
+                      </select>
+                    </div>
+                    <div class="control-group" style={{ marginBottom: 0 }}>
+                      <label class="field-label">Destino al escanear</label>
+                      <select value={vsQrTarget} onChange={(e) => setVsQrTarget(e.target.value)}>
+                        <option value="card">Tarjeta del producto + enlace</option>
+                        <option value="passport">Ficha completa del producto</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="qr-label-preview">
+                    <div class="qr-box"><QrSvg text={selUrl} /></div>
+                    <div class="qr-info">
+                      <h3>{selP.name}</h3>
+                      <p class="muted">{selP.spf} · {selP.scenario}</p>
+                      <small class="muted" style={{ display: 'block', wordBreak: 'break-all' }}>{selUrl}</small>
+                      <div class="action-row" style={{ marginTop: '10px' }}>
+                        <button type="button" class="btn btn-primary btn-sm" onClick={() => downloadProductQrSvg(selP.id, selP.id, vsQrTarget, setVsQrMsg)}>
+                          Descargar QR (SVG)
+                        </button>
+                        <button type="button" class="btn btn-secondary btn-sm" onClick={() => { setActiveProdId(selP.id); openShareModal('callo'); }}>
+                          Ver tarjeta del producto
+                        </button>
+                        <button type="button" class="btn btn-outline btn-sm" onClick={() => { navigator.clipboard?.writeText(selUrl); setVsQrMsg('Enlace copiado.'); }}>
+                          Copiar enlace
+                        </button>
+                      </div>
+                      {vsQrMsg && <p class="live-status">{vsQrMsg}</p>}
+                    </div>
+                  </div>
+                </div>
+              );
+            })()}
 
             {vsTab === 'users' && currentUser.role === 'admin' && (
               <div class="card">
@@ -2392,12 +2504,15 @@ export default function App() {
                     <div class="sp-no"><strong>Qué no hace</strong><p>{activeProd.doesNot?.[0]}</p></div>
                   </div>
                   <div class="sp-footer">
-                    <div class="sp-footer-row">
-                      <strong>Enlace: {cleanUrl}</strong>
-                      <span>Reg. (CE) 1223/2009 · 655/2013</span>
-                    </div>
-                    <div class="sp-footer-social">
-                      <strong>Síguenos en redes:</strong> Instagram @muttulab · TikTok @muttulab · Facebook /muttulab
+                    <div class="sp-footer-qr-wrap">
+                      <div class="sp-mini-qr"><QrSvg text={url} /></div>
+                      <div class="sp-footer-meta">
+                        <strong>Escanea el QR o abre el enlace del producto</strong>
+                        <a href={url} target="_blank" rel="noopener noreferrer" class="sp-footer-link">{cleanUrl}</a>
+                        <div class="sp-footer-social">
+                          <strong>Síguenos en redes:</strong> Instagram @muttulab · TikTok @muttulab · Facebook /muttulab
+                        </div>
+                      </div>
                     </div>
                   </div>
                 </div>

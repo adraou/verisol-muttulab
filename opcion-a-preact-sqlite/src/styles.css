@@ -1816,6 +1816,37 @@ input[type="range"] {
   color: #425508;
 }
 
+.sp-footer-qr-wrap {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.sp-mini-qr {
+  width: 62px;
+  height: 62px;
+  background: #FFFFFF;
+  border: 1px solid #DFE3DA;
+  border-radius: 8px;
+  padding: 3px;
+  flex-shrink: 0;
+}
+
+.sp-footer-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.sp-footer-link {
+  color: #243C3B;
+  font-size: 0.72rem;
+  font-weight: 600;
+  word-break: break-all;
+  text-decoration: underline;
+}
+
 .sp-footer span {
   color: #646860;
 }
