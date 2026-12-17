@@ -1,776 +1,584 @@
 {
   "products": [
     {
-      "id": "P-01",
-      "companyName": "ISDIN",
-      "shortTitle": "ISDIN · Fotoprotector Fusion W…",
-      "name": "ISDIN — Fotoprotector Fusion Water Magic SPF 50",
-      "brand": "ISDIN · Facial uso diario · Todo tipo de piel",
-      "scenario": "Vida diaria (urbano)",
+      "id": "T-01",
+      "companyName": "MARCA TEST A",
+      "shortTitle": "MARCA TEST A · Producto Test 01 S",
+      "name": "MARCA TEST A — Producto Test 01 SPF 50",
+      "brand": "MARCA TEST A · Piel mixta test",
+      "scenario": "Vida diaria",
       "spf": "SPF 50",
-      "uva": "UVA / Amplio espectro",
-      "batch": "Ref. P-01",
-      "rating": 4.8,
+      "uva": "UVA test / QA",
+      "batch": "Lote QA-T-01",
       "imageUrl": "./assets/products/P-01_ISDIN_Fusion_Water_Magic_SPF50.png",
-      "texture": "Textura acuosa ultraligera, rápida absorción",
-      "actives": "Ácido Hialurónico, Vitamina E, extracto de microalga antioxidante",
-      "realReviewNote": "Reseñas abiertas en España destacan su textura acuosa, aunque algunos usuarios reportan picor ocular puntual o bolitas al reaplicar.",
-      "realLinks": [
-        {
-          "name": "Farmacia Jiménez (opiniones)",
-          "url": "https://farmaciajimenez.com/nuestras-marcas/isdin-dermatologia/isdin-fotoproteccion/fotoprotector-isdin-fusion-water-spf-50-50ml/opiniones"
-        },
-        {
-          "name": "PromoFarma",
-          "url": "https://www.promofarma.com/es/isdin-fotoprotector-fusion-water-magic-spf50-50-ml/p-729350"
-        },
-        {
-          "name": "Sephora España",
-          "url": "https://www.sephora.es/p/fusion-water-magic-spf50---fotoprotector-facial-P10061199.html"
-        },
-        {
-          "name": "INCIDecoder (INCI real)",
-          "url": "https://incidecoder.com/products/isdin-fusion-water-magic-spf-50-2"
-        }
-      ],
+      "texture": "Fluido test aa abbb",
+      "actives": "Activo test A, Activo test B",
+      "realLinks": [],
       "tests": [
         {
           "label": "Estándar UVB / UVA",
-          "value": "UVA en círculo · ISO 24444",
-          "note": "Amplio espectro UVA/UVB (verificar ratio exacto en envase)"
+          "value": "ISO test QA",
+          "note": "Prueba qa cobertura aaa bbb"
         },
         {
           "label": "Textura y acabado",
-          "value": "Textura acuosa ultraligera, rápida absorción",
-          "note": "Orgánicos / químicos de amplio espectro + fotoestabilizadores"
+          "value": "Fluido test aa abbb",
+          "note": "Piel mixta test"
         },
         {
           "label": "Activos clave",
-          "value": "Ácido Hialurónico",
-          "note": "Ácido Hialurónico, Vitamina E, extracto de microalga antioxidante"
+          "value": "Activo test A",
+          "note": "Activo test A · Activo test B"
         }
       ],
       "sensory": [
         {
-          "label": "Textura ultraligera / absorción",
-          "pct": 96,
-          "text": "Muy alta"
+          "label": "Textura / absorción",
+          "pct": 88,
+          "text": "Test alto"
         },
         {
-          "label": "Cero residuo blanco",
-          "pct": 95,
-          "text": "Muy alto"
+          "label": "Residuo blanco",
+          "pct": 82,
+          "text": "Test bajo"
         },
         {
           "label": "Comodidad uso diario",
-          "pct": 94,
-          "text": "Muy alta"
-        }
-      ],
-      "pharmacy": [
-        "Perfil recomendado: Facial uso diario · Todo tipo de piel.",
-        "Escenario ideal: Vida diaria (urbano). Textura: Textura acuosa ultraligera, rápida absorción.",
-        "Nota regulatoria: Confirmar INCI completo y posibles variantes de la gama Magic según año/lote en envase oficial."
-      ],
-      "does": [
-        "Muy ligero y cómodo para reaplicar a diario; reduce la barrera sensorial que hace abandonar el protector fuera de la playa.",
-        "Filtros clave: Octisalato, Avobenzona, Tinosorb S, Uvinul T 150.",
-        "Activos complementarios: Ácido Hialurónico, Vitamina E, extracto de microalga antioxidante."
-      ],
-      "doesNot": [
-        "No es «pantalla total» ni dura todo el día; requiere cantidad suficiente (~2 dedos en rostro) y reaplicación periódica.",
-        "No sustituye sombra, gafas homologadas ni gorra en exposición solar prolongada."
-      ],
-      "filters": [
-        {
-          "name": "Octisalato (Ethylhexyl Salicylate)",
-          "type": "UVB",
-          "desc": "Refuerza la protección frente a quemaduras UVB y contribuye a solubilizar y hacer más agradables otros filtros en la fórmula. Autorizado en la UE con concentración máxima regulada en Anexo VI; evaluar siempre dentro de la fórmula total."
-        },
-        {
-          "name": "Avobenzona (Butyl Methoxydibenzoylmethane)",
-          "type": "UVA (incluye UVA largo)",
-          "desc": "Uno de los filtros UVA más utilizados. Se degrada más rápido con el sol si va solo, por eso se combina con estabilizadores. Autorizado en la UE bajo límites máximos específicos en CosIng; clave su fotoestabilización en laboratorio."
-        },
-        {
-          "name": "Tinosorb S (Bis-Ethylhexyloxyphenol Methoxyphenyl Triazine)",
-          "type": "Amplio espectro (UVA + UVB)",
-          "desc": "Filtro muy fotoestable que absorbe rayos UVA y UVB; ayuda además a estabilizar otros filtros como la avobenzona. Autorizado en el Anexo VI del Reglamento CE 1223/2009; consultar límite máximo vigente en CosIng."
-        },
-        {
-          "name": "Uvinul T 150 (Ethylhexyl Triazone)",
-          "type": "UVB",
-          "desc": "Filtro UVB muy potente y fotoestable que permite alcanzar SPF altos usando concentraciones relativamente bajas. Autorizado en la UE; perfil de baja penetración cutánea por su tamaño molecular."
-        }
-      ],
-      "usage": [
-        {
-          "title": "Cantidad de referencia",
-          "text": "Aprox. 2 líneas de dedo para rostro y cuello (referencia estándar 2 mg/cm²)."
-        },
-        {
-          "title": "Cuándo aplicar",
-          "text": "15–20 minutos antes de la exposición solar, sin olvidar orejas, cuello, párpados y labios."
-        },
-        {
-          "title": "Reaplicación",
-          "text": "Cada 2 horas en exposición continuada y siempre tras baño, sudor intenso o secado con toalla."
-        }
-      ],
-      "transparency": [
-        [
-          "ID / Estado",
-          "P-01 · Demo - Pendiente (Datos ilustrativos)"
-        ],
-        [
-          "Tipología de filtros",
-          "Orgánicos / químicos de amplio espectro + fotoestabilizadores"
-        ],
-        [
-          "Cobertura",
-          "Amplio espectro UVA/UVB (verificar ratio exacto en envase)"
-        ],
-        [
-          "Marco legal",
-          "Reg. (CE) 1223/2009 · Reg. (UE) 655/2013 · CosIng / AEMPS"
-        ],
-        [
-          "Nota regulatoria",
-          "Confirmar INCI completo y posibles variantes de la gama Magic según año/lote en envase oficial."
-        ]
-      ]
-    },
-    {
-      "id": "P-02",
-      "companyName": "HELIOCARE",
-      "shortTitle": "HELIOCARE · 360° Gel Oil-Free SPF …",
-      "name": "HELIOCARE — 360° Gel Oil-Free SPF 50",
-      "brand": "HELIOCARE · Facial · Piel mixta, grasa o con tendencia acneica",
-      "scenario": "Vida diaria / Deportes al aire libre",
-      "spf": "SPF 50",
-      "uva": "UVA / Amplio espectro",
-      "batch": "Ref. P-02",
-      "rating": 4.7,
-      "imageUrl": "./assets/products/P-02_Heliocare_360_Gel_Oil_Free_SPF50.png",
-      "texture": "Gel toque seco, acabado mate seborregulador",
-      "actives": "Fernblock® (Polypodium leucotomos), Vitaminas C y E, Té verde, Niacinamida",
-      "realReviewNote": "Muy valorado en pieles grasas o mixtas; varios usuarios señalan olor intenso o sensación distinta entre invierno y verano.",
-      "realLinks": [
-        {
-          "name": "Farmacia Jiménez (opiniones)",
-          "url": "https://farmaciajimenez.com/nuestras-marcas/cantabria-labs/heliocare/heliocare-360o-gel-oil-free-spf-50-50-ml/opiniones"
-        },
-        {
-          "name": "PromoFarma",
-          "url": "https://www.promofarma.com/es/heliocare-360o-gel-oil-free-protector-solar-spf50-50ml/p-46216"
-        }
-      ],
-      "tests": [
-        {
-          "label": "Estándar UVB / UVA",
-          "value": "UVA en círculo · ISO 24444",
-          "note": "Amplio espectro UVA/UVB + enfoque antioxidante"
-        },
-        {
-          "label": "Textura y acabado",
-          "value": "Gel toque seco, acabado mate seborregulador",
-          "note": "Orgánicos / químicos + complejo botánico antioxidante"
-        },
-        {
-          "label": "Activos clave",
-          "value": "Fernblock® (Polypodium leucotomos)",
-          "note": "Fernblock® (Polypodium leucotomos), Vitaminas C y E, Té verde, Niacinamida"
-        }
-      ],
-      "sensory": [
-        {
-          "label": "Control de brillos / mate",
-          "pct": 95,
-          "text": "Muy alto"
-        },
-        {
-          "label": "Toque seco seborregulador",
-          "pct": 93,
-          "text": "Muy alto"
-        },
-        {
-          "label": "Tolerancia en deporte",
-          "pct": 88,
-          "text": "Alta"
-        }
-      ],
-      "pharmacy": [
-        "Perfil recomendado: Facial · Piel mixta, grasa o con tendencia acneica.",
-        "Escenario ideal: Vida diaria / Deportes al aire libre. Textura: Gel toque seco, acabado mate seborregulador.",
-        "Nota regulatoria: Validar en envase si la fórmula comercial vigente incluye filtros adicionales o minerales."
-      ],
-      "does": [
-        "Buen control de brillos y soporte antioxidante complementario frente al estrés oxidativo asociado al sol.",
-        "Filtros clave: Tinosorb S, Uvinul A Plus, Octisalato.",
-        "Activos complementarios: Fernblock® (Polypodium leucotomos), Vitaminas C y E, Té verde, Niacinamida."
-      ],
-      "doesNot": [
-        "Los antioxidantes NO sustituyen al filtro UV ni permiten ampliar el tiempo sin reaplicar tras sudor o baño.",
-        "No sustituye sombra, gafas homologadas ni gorra en exposición solar prolongada."
-      ],
-      "filters": [
-        {
-          "name": "Tinosorb S (Bis-Ethylhexyloxyphenol Methoxyphenyl Triazine)",
-          "type": "Amplio espectro (UVA + UVB)",
-          "desc": "Filtro muy fotoestable que absorbe rayos UVA y UVB; ayuda además a estabilizar otros filtros como la avobenzona. Autorizado en el Anexo VI del Reglamento CE 1223/2009; consultar límite máximo vigente en CosIng."
-        },
-        {
-          "name": "Uvinul A Plus (Diethylamino Hydroxybenzoyl Hexyl Benzoate)",
-          "type": "UVA",
-          "desc": "Ofrece cobertura sostenida frente a la radiación UVA responsable del fotoenvejecimiento y se combina bien con filtros UVB. Autorizado en la UE con límite máximo regulado en Anexo VI / CosIng."
-        },
-        {
-          "name": "Octisalato (Ethylhexyl Salicylate)",
-          "type": "UVB",
-          "desc": "Refuerza la protección frente a quemaduras UVB y contribuye a solubilizar y hacer más agradables otros filtros en la fórmula. Autorizado en la UE con concentración máxima regulada en Anexo VI; evaluar siempre dentro de la fórmula total."
-        }
-      ],
-      "usage": [
-        {
-          "title": "Cantidad de referencia",
-          "text": "Aprox. 2 líneas de dedo para rostro y cuello (referencia estándar 2 mg/cm²)."
-        },
-        {
-          "title": "Cuándo aplicar",
-          "text": "15–20 minutos antes de la exposición solar, sin olvidar orejas, cuello, párpados y labios."
-        },
-        {
-          "title": "Reaplicación",
-          "text": "Cada 2 horas en exposición continuada y siempre tras baño, sudor intenso o secado con toalla."
-        }
-      ],
-      "transparency": [
-        [
-          "ID / Estado",
-          "P-02 · Demo - Pendiente (Datos ilustrativos)"
-        ],
-        [
-          "Tipología de filtros",
-          "Orgánicos / químicos + complejo botánico antioxidante"
-        ],
-        [
-          "Cobertura",
-          "Amplio espectro UVA/UVB + enfoque antioxidante"
-        ],
-        [
-          "Marco legal",
-          "Reg. (CE) 1223/2009 · Reg. (UE) 655/2013 · CosIng / AEMPS"
-        ],
-        [
-          "Nota regulatoria",
-          "Validar en envase si la fórmula comercial vigente incluye filtros adicionales o minerales."
-        ]
-      ]
-    },
-    {
-      "id": "P-03",
-      "companyName": "LA ROCHE-POSAY",
-      "shortTitle": "LA ROCHE-POSAY · Anthelios UVMune 400 S…",
-      "name": "LA ROCHE-POSAY — Anthelios UVMune 400 SPF 50+",
-      "brand": "LA ROCHE-POSAY · Facial · Piel sensible o propensa a manchas",
-      "scenario": "Playa / piscina / Nieve",
-      "spf": "SPF 50+",
-      "uva": "UVA / Amplio espectro",
-      "batch": "Ref. P-03",
-      "rating": 4.8,
-      "imageUrl": "./assets/products/P-03_La_Roche_Posay_Anthelios_UVMune400_SPF50plus.png",
-      "texture": "Fluido invisible de shake, absorción rápida",
-      "actives": "Glicerina, Agua Termal, agentes antioxidantes",
-      "realReviewNote": "Testimonios de deportistas destacan resistencia al sudor; hay quejas puntuales por olor o ligero escozor en piel muy sensible.",
-      "realLinks": [
-        {
-          "name": "Farmacia Jiménez (opiniones)",
-          "url": "https://farmaciajimenez.com/nuestras-marcas/la-roche-posay/la-roche-posay-anthelios/la-roche-posay-anthelios-shaka-fluid-spf50-50-ml/opiniones"
-        },
-        {
-          "name": "PromoFarma (Fluido Invisible)",
-          "url": "https://www.promofarma.com/es/la-roche-posay-anthelios-uvmune-400-fluido-invisible-spf50-sin-perfume-50-ml/p-625334"
-        }
-      ],
-      "tests": [
-        {
-          "label": "Estándar UVB / UVA",
-          "value": "UVA en círculo · ISO 24444",
-          "note": "UVA ultra-largo (hasta 400 nm) + UVA/UVB"
-        },
-        {
-          "label": "Textura y acabado",
-          "value": "Fluido invisible de shake, absorción rápida",
-          "note": "Orgánicos / químicos de última generación"
-        },
-        {
-          "label": "Activos clave",
-          "value": "Glicerina",
-          "note": "Glicerina, Agua Termal, agentes antioxidantes"
-        }
-      ],
-      "sensory": [
-        {
-          "label": "Cobertura UVA ultra-largo",
-          "pct": 98,
-          "text": "400 nm"
-        },
-        {
-          "label": "Acabado fluido invisible",
-          "pct": 92,
-          "text": "Muy alto"
-        },
-        {
-          "label": "Apto piel sensible / manchas",
-          "pct": 94,
-          "text": "Muy alto"
-        }
-      ],
-      "pharmacy": [
-        "Perfil recomendado: Facial · Piel sensible o propensa a manchas.",
-        "Escenario ideal: Playa / piscina / Nieve. Textura: Fluido invisible de shake, absorción rápida.",
-        "Nota regulatoria: Confirmar lista INCI completa (suelen coexistir otros filtros UVB/UVA en el fluido real)."
-      ],
-      "does": [
-        "Alta protección frente a UVA ultra-largo, relevante en piel sensible y prevención del fotoenvejecimiento y manchas.",
-        "Filtros clave: Mexoryl 400, Mexoryl XL, Tinosorb S.",
-        "Activos complementarios: Glicerina, Agua Termal, agentes antioxidantes."
-      ],
-      "doesNot": [
-        "No impide el daño solar si se aplica poca cantidad o se olvida cuello, orejas, párpados o labios.",
-        "No sustituye sombra, gafas homologadas ni gorra en exposición solar prolongada."
-      ],
-      "filters": [
-        {
-          "name": "Mexoryl 400 (Methoxypropylamino Cyclohexenylidene Ethoxyethylcyanoacetate)",
-          "type": "UVA ultra-largo (380–400 nm)",
-          "desc": "Diseñado específicamente para cubrir la franja más larga del espectro UVA, tradicionalmente más difícil de filtrar. Evaluado por el SCCS y autorizado en el Anexo VI de la UE; símbolo de innovación regulatoria."
-        },
-        {
-          "name": "Mexoryl XL (Drometrizole Trisiloxane)",
-          "type": "Amplio espectro (UVA + UVB)",
-          "desc": "Aporta protección equilibrada UVA y UVB y buena resistencia al agua en fluidos ligeros. Autorizado en Anexo VI del Reglamento CE 1223/2009; verificar límites vigentes en CosIng."
-        },
-        {
-          "name": "Tinosorb S (Bis-Ethylhexyloxyphenol Methoxyphenyl Triazine)",
-          "type": "Amplio espectro (UVA + UVB)",
-          "desc": "Filtro muy fotoestable que absorbe rayos UVA y UVB; ayuda además a estabilizar otros filtros como la avobenzona. Autorizado en el Anexo VI del Reglamento CE 1223/2009; consultar límite máximo vigente en CosIng."
-        }
-      ],
-      "usage": [
-        {
-          "title": "Cantidad de referencia",
-          "text": "Aprox. 2 líneas de dedo para rostro y cuello (referencia estándar 2 mg/cm²)."
-        },
-        {
-          "title": "Cuándo aplicar",
-          "text": "15–20 minutos antes de la exposición solar, sin olvidar orejas, cuello, párpados y labios."
-        },
-        {
-          "title": "Reaplicación",
-          "text": "Cada 2 horas en exposición continuada y siempre tras baño, sudor intenso o secado con toalla."
-        }
-      ],
-      "transparency": [
-        [
-          "ID / Estado",
-          "P-03 · Demo - Pendiente (Datos ilustrativos)"
-        ],
-        [
-          "Tipología de filtros",
-          "Orgánicos / químicos de última generación"
-        ],
-        [
-          "Cobertura",
-          "UVA ultra-largo (hasta 400 nm) + UVA/UVB"
-        ],
-        [
-          "Marco legal",
-          "Reg. (CE) 1223/2009 · Reg. (UE) 655/2013 · CosIng / AEMPS"
-        ],
-        [
-          "Nota regulatoria",
-          "Confirmar lista INCI completa (suelen coexistir otros filtros UVB/UVA en el fluido real)."
-        ]
-      ]
-    },
-    {
-      "id": "P-04",
-      "companyName": "AVÈNE",
-      "shortTitle": "AVÈNE · Ultra-Fluido Invisible…",
-      "name": "AVÈNE — Ultra-Fluido Invisible SPF 50+",
-      "brand": "AVÈNE · Facial · Piel sensible e intolerante",
-      "scenario": "Vida diaria / Piel sensible",
-      "spf": "SPF 50+",
-      "uva": "UVA / Amplio espectro",
-      "batch": "Ref. P-04",
-      "rating": 4.6,
-      "imageUrl": "./assets/products/P-04_Avene_Ultra_Fluido_Invisible_SPF50plus.png",
-      "texture": "Ultra-fluido ligero, acabado imperceptible",
-      "actives": "Agua Termal de Avène, Pre-tocoferil (antioxidante)",
-      "realReviewNote": "Buena tolerancia en piel sensible en reseñas de farmacia; la web de marca muestra una encuesta propia (68 mujeres), no reseñas abiertas.",
-      "realLinks": [
-        {
-          "name": "Farmacia Market (opiniones)",
-          "url": "https://www.farmaciamarket.es/avene-solar-spf50-ultra-fluid-invisible-50ml/opiniones"
-        },
-        {
-          "name": "Web oficial Avène España",
-          "url": "https://www.eau-thermale-avene.es/p/ultra-fluido-invisible-spf50-3282770397376-cdb6f609"
-        }
-      ],
-      "tests": [
-        {
-          "label": "Estándar UVB / UVA",
-          "value": "UVA en círculo · ISO 24444",
-          "note": "UVA/UVB + luz azul visible (HEV) vía TriAsorB™"
-        },
-        {
-          "label": "Textura y acabado",
-          "value": "Ultra-fluido ligero, acabado imperceptible",
-          "note": "Orgánicos / químicos de nueva generación"
-        },
-        {
-          "label": "Activos clave",
-          "value": "Agua Termal de Avène",
-          "note": "Agua Termal de Avène, Pre-tocoferil (antioxidante)"
-        }
-      ],
-      "sensory": [
-        {
-          "label": "Tolerancia piel intolerante",
-          "pct": 96,
-          "text": "Muy alta"
-        },
-        {
-          "label": "Acabado imperceptible",
-          "pct": 91,
-          "text": "Alto"
-        },
-        {
-          "label": "Cobertura luz azul (HEV)",
-          "pct": 92,
-          "text": "TriAsorB™"
-        }
-      ],
-      "pharmacy": [
-        "Perfil recomendado: Facial · Piel sensible e intolerante.",
-        "Escenario ideal: Vida diaria / Piel sensible. Textura: Ultra-fluido ligero, acabado imperceptible.",
-        "Nota regulatoria: Verificar presencia exacta de Avobenzona y resto de filtros en la referencia comercial vigente."
-      ],
-      "does": [
-        "Alta tolerancia cutánea destacada y acabado discreto que facilita el uso continuado fuera de verano.",
-        "Filtros clave: TriAsorB™, Tinosorb S, Avobenzona.",
-        "Activos complementarios: Agua Termal de Avène, Pre-tocoferil (antioxidante)."
-      ],
-      "doesNot": [
-        "No equivale a protección física completa; en nieve o exterior laboral conviene complementar con gafas, gorra y sombra.",
-        "No sustituye sombra, gafas homologadas ni gorra en exposición solar prolongada."
-      ],
-      "filters": [
-        {
-          "name": "TriAsorB™ (Phenylene Bis-Diphenyltriazine)",
-          "type": "UVA + UVB + Luz azul (HEV)",
-          "desc": "Filtro de amplio espectro que extiende la protección hacia la luz visible de alta energía (luz azul solar). Aprobado en el Anexo VI de la UE tras evaluación científica del SCCS."
-        },
-        {
-          "name": "Tinosorb S (Bis-Ethylhexyloxyphenol Methoxyphenyl Triazine)",
-          "type": "Amplio espectro (UVA + UVB)",
-          "desc": "Filtro muy fotoestable que absorbe rayos UVA y UVB; ayuda además a estabilizar otros filtros como la avobenzona. Autorizado en el Anexo VI del Reglamento CE 1223/2009; consultar límite máximo vigente en CosIng."
-        },
-        {
-          "name": "Avobenzona (Butyl Methoxydibenzoylmethane)",
-          "type": "UVA (incluye UVA largo)",
-          "desc": "Uno de los filtros UVA más utilizados. Se degrada más rápido con el sol si va solo, por eso se combina con estabilizadores. Autorizado en la UE bajo límites máximos específicos en CosIng; clave su fotoestabilización en laboratorio."
-        }
-      ],
-      "usage": [
-        {
-          "title": "Cantidad de referencia",
-          "text": "Aprox. 2 líneas de dedo para rostro y cuello (referencia estándar 2 mg/cm²)."
-        },
-        {
-          "title": "Cuándo aplicar",
-          "text": "15–20 minutos antes de la exposición solar, sin olvidar orejas, cuello, párpados y labios."
-        },
-        {
-          "title": "Reaplicación",
-          "text": "Cada 2 horas en exposición continuada y siempre tras baño, sudor intenso o secado con toalla."
-        }
-      ],
-      "transparency": [
-        [
-          "ID / Estado",
-          "P-04 · Demo - Pendiente (Datos ilustrativos)"
-        ],
-        [
-          "Tipología de filtros",
-          "Orgánicos / químicos de nueva generación"
-        ],
-        [
-          "Cobertura",
-          "UVA/UVB + luz azul visible (HEV) vía TriAsorB™"
-        ],
-        [
-          "Marco legal",
-          "Reg. (CE) 1223/2009 · Reg. (UE) 655/2013 · CosIng / AEMPS"
-        ],
-        [
-          "Nota regulatoria",
-          "Verificar presencia exacta de Avobenzona y resto de filtros en la referencia comercial vigente."
-        ]
-      ]
-    },
-    {
-      "id": "P-05",
-      "companyName": "EUCERIN",
-      "shortTitle": "EUCERIN · Sun Gel-Cream Oil Cont…",
-      "name": "EUCERIN — Sun Gel-Cream Oil Control SPF 50+",
-      "brand": "EUCERIN · Facial · Piel grasa / brillos persistentes",
-      "scenario": "Trabajo en exteriores / Vida diaria",
-      "spf": "SPF 50+",
-      "uva": "UVA / Amplio espectro",
-      "batch": "Ref. P-05",
-      "rating": 4.7,
-      "imageUrl": "./assets/products/P-05_Eucerin_Sun_Gel_Cream_Oil_Control_SPF50plus.png",
-      "texture": "Gel-crema toque seco, efecto matificante",
-      "actives": "Licochalcona A (antioxidante), Ácido glicirretínico, Carnitina",
-      "realReviewNote": "Apreciado para control de brillos en piel mixta/acneica; ojo en tiendas que mezclan reseñas del solar con otros productos de la gama.",
-      "realLinks": [
-        {
-          "name": "Notino España (verificadas)",
-          "url": "https://www.notino.es/opiniones/eucerin/sun-oil-control-gel-crema-protector-facial-spf-50/"
-        },
-        {
-          "name": "Farmacia Market (opiniones)",
-          "url": "https://www.farmaciamarket.es/eucerin-oil-control/opiniones"
-        }
-      ],
-      "tests": [
-        {
-          "label": "Estándar UVB / UVA",
-          "value": "UVA en círculo · ISO 24444",
-          "note": "Amplio espectro UVA/UVB (verificar símbolo UVA)"
-        },
-        {
-          "label": "Textura y acabado",
-          "value": "Gel-crema toque seco, efecto matificante",
-          "note": "Orgánicos / químicos + activos seborreguladores"
-        },
-        {
-          "label": "Activos clave",
-          "value": "Licochalcona A (antioxidante)",
-          "note": "Licochalcona A (antioxidante), Ácido glicirretínico, Carnitina"
-        }
-      ],
-      "sensory": [
-        {
-          "label": "Efecto matificante seco",
-          "pct": 94,
-          "text": "Muy alto"
-        },
-        {
-          "label": "No pegajoso en exterior",
-          "pct": 91,
-          "text": "Alto"
-        },
-        {
-          "label": "Cero residuo graso",
-          "pct": 93,
-          "text": "Muy alto"
-        }
-      ],
-      "pharmacy": [
-        "Perfil recomendado: Facial · Piel grasa / brillos persistentes.",
-        "Escenario ideal: Trabajo en exteriores / Vida diaria. Textura: Gel-crema toque seco, efecto matificante.",
-        "Nota regulatoria: Revisar concentración de Homosalato conforme a límites vigentes del Anexo VI (Reglamento CE 1223/2009 / CosIng)."
-      ],
-      "does": [
-        "Enfoque en acabado seco prolongado (la maqueta cita 8 h de control de grasa) y buena adherencia sin residuo pegajoso.",
-        "Filtros clave: Tinosorb S, Homosalato.",
-        "Activos complementarios: Licochalcona A (antioxidante), Ácido glicirretínico, Carnitina."
-      ],
-      "doesNot": [
-        "El «efecto mate 8 h» se refiere al control de grasa, NO a 8 h continuas de protección solar sin reaplicar.",
-        "No sustituye sombra, gafas homologadas ni gorra en exposición solar prolongada."
-      ],
-      "filters": [
-        {
-          "name": "Tinosorb S (Bis-Ethylhexyloxyphenol Methoxyphenyl Triazine)",
-          "type": "Amplio espectro (UVA + UVB)",
-          "desc": "Filtro muy fotoestable que absorbe rayos UVA y UVB; ayuda además a estabilizar otros filtros como la avobenzona. Autorizado en el Anexo VI del Reglamento CE 1223/2009; consultar límite máximo vigente en CosIng."
-        },
-        {
-          "name": "Homosalato (Homosalate)",
-          "type": "UVB",
-          "desc": "Filtro UVB que actúa como apoyo en texturas ligeras y ayuda a disolver filtros sólidos. En la UE su límite máximo fue revisado y restringido por el Anexo VI tras dictámenes del SCCS; verificar vigencia en CosIng."
-        }
-      ],
-      "usage": [
-        {
-          "title": "Cantidad de referencia",
-          "text": "Aprox. 2 líneas de dedo para rostro y cuello (referencia estándar 2 mg/cm²)."
-        },
-        {
-          "title": "Cuándo aplicar",
-          "text": "15–20 minutos antes de la exposición solar, sin olvidar orejas, cuello, párpados y labios."
-        },
-        {
-          "title": "Reaplicación",
-          "text": "Cada 2 horas en exposición continuada y siempre tras baño, sudor intenso o secado con toalla."
-        }
-      ],
-      "transparency": [
-        [
-          "ID / Estado",
-          "P-05 · Demo - Pendiente (Datos ilustrativos)"
-        ],
-        [
-          "Tipología de filtros",
-          "Orgánicos / químicos + activos seborreguladores"
-        ],
-        [
-          "Cobertura",
-          "Amplio espectro UVA/UVB (verificar símbolo UVA)"
-        ],
-        [
-          "Marco legal",
-          "Reg. (CE) 1223/2009 · Reg. (UE) 655/2013 · CosIng / AEMPS"
-        ],
-        [
-          "Nota regulatoria",
-          "Revisar concentración de Homosalato conforme a límites vigentes del Anexo VI (Reglamento CE 1223/2009 / CosIng)."
-        ]
-      ]
-    },
-    {
-      "id": "P-06",
-      "companyName": "GARNIER DELIAL",
-      "shortTitle": "GARNIER DELIAL · Super UV Fluido SPF 50…",
-      "name": "GARNIER DELIAL — Super UV Fluido SPF 50+",
-      "brand": "GARNIER DELIAL · Facial diario · Enfoque accesibilidad / calidad-precio",
-      "scenario": "Vida diaria (accesible)",
-      "spf": "SPF 50+",
-      "uva": "UVA / Amplio espectro",
-      "batch": "Ref. P-06",
-      "rating": 4.5,
-      "imageUrl": "./assets/products/P-06_Garnier_Delial_Super_UV_Fluido_SPF50plus.png",
-      "texture": "Fluido hidratante ligero de uso cotidiano",
-      "actives": "Ácido Hialurónico, Glicerina (entre otros; completar INCI)",
-      "realReviewNote": "Alternativa accesible (~11 € en variantes fluidas); en la web de marca algunas reseñas proceden de muestras gratuitas.",
-      "realLinks": [
-        {
-          "name": "Primor (variante Vitamina C)",
-          "url": "https://www.primor.eu/es_es/garnier-delial-super-uv-vitamina-c-fps50-crema-facial-fluida-anti-manchas-95398.html"
-        },
-        {
-          "name": "Druni (Sensitive Advanced)",
-          "url": "https://www.druni.es/sensitive-advanced-facial-super-uv-fluid-spf-50-delial-crema-solar-facial"
-        },
-        {
-          "name": "Web oficial Garnier España",
-          "url": "https://www.garnier.es/marcas/delial/rostro-super-uv/crema-anti-edad-acido-hialuronico-spf-50?bvstate=pg:4/ct:r"
-        }
-      ],
-      "tests": [
-        {
-          "label": "Estándar UVB / UVA",
-          "value": "UVA en círculo · ISO 24444",
-          "note": "Amplio espectro UVA/UVB"
-        },
-        {
-          "label": "Textura y acabado",
-          "value": "Fluido hidratante ligero de uso cotidiano",
-          "note": "Orgánicos / químicos de amplio espectro"
-        },
-        {
-          "label": "Activos clave",
-          "value": "Ácido Hialurónico",
-          "note": "Ácido Hialurónico, Glicerina (entre otros; completar INCI)"
-        }
-      ],
-      "sensory": [
-        {
-          "label": "Accesibilidad calidad-precio",
-          "pct": 95,
-          "text": "Muy alta"
-        },
-        {
-          "label": "Textura fluida hidratante",
-          "pct": 89,
-          "text": "Alta"
-        },
-        {
-          "label": "Comodidad uso cotidiano",
           "pct": 90,
-          "text": "Alta"
+          "text": "Test ok"
         }
       ],
       "pharmacy": [
-        "Perfil recomendado: Facial diario · Enfoque accesibilidad / calidad-precio.",
-        "Escenario ideal: Vida diaria (accesible). Textura: Fluido hidratante ligero de uso cotidiano.",
-        "Nota regulatoria: Completar activos recortados en la maqueta visual contrastando el envase oficial vigente."
+        "Nota QA farmacia para Producto Test 01 SPF 50.",
+        "Escenario test: Vida diaria. Texto prueba aa abbb."
       ],
       "does": [
-        "Alternativa más accesible económicamente para combatir la barrera del precio en el uso diario anual.",
-        "Filtros clave: Mexoryl SX, Mexoryl XL, Tinosorb S.",
-        "Activos complementarios: Ácido Hialurónico, Glicerina (entre otros; completar INCI)."
+        "Texto prueba QA «qué sí hace» para Producto Test 01 SPF 50 (aa abbb 123).",
+        "Filtros test incluidos para validar renderizado."
       ],
       "doesNot": [
-        "El texto de la maqueta está parcialmente recortado; no sustituye a un producto específico resistente al agua para baño prolongado.",
-        "No sustituye sombra, gafas homologadas ni gorra en exposición solar prolongada."
+        "Texto prueba QA «qué no hace» para Producto Test 01 SPF 50 (no pantalla total test).",
+        "Requiere reaplicación test cada 2 h."
       ],
       "filters": [
         {
-          "name": "Mexoryl SX (Terephthalylidene Dicamphor Sulfonic Acid)",
-          "type": "UVA corto",
-          "desc": "Filtro clásico soluble en fase acuosa que aporta sensación ligera y buena cobertura frente a rayos UVA cortos. Autorizado en la UE en Anexo VI; se utiliza habitualmente combinado con filtros liposolubles."
+          "name": "Filtro Test UV-A (QA-01)",
+          "type": "UVA test",
+          "desc": "Descripción de prueba QA para filtro UV autorizado test aa abbb."
         },
         {
-          "name": "Mexoryl XL (Drometrizole Trisiloxane)",
-          "type": "Amplio espectro (UVA + UVB)",
-          "desc": "Aporta protección equilibrada UVA y UVB y buena resistencia al agua en fluidos ligeros. Autorizado en Anexo VI del Reglamento CE 1223/2009; verificar límites vigentes en CosIng."
-        },
-        {
-          "name": "Tinosorb S (Bis-Ethylhexyloxyphenol Methoxyphenyl Triazine)",
-          "type": "Amplio espectro (UVA + UVB)",
-          "desc": "Filtro muy fotoestable que absorbe rayos UVA y UVB; ayuda además a estabilizar otros filtros como la avobenzona. Autorizado en el Anexo VI del Reglamento CE 1223/2009; consultar límite máximo vigente en CosIng."
+          "name": "Filtro Test UV-B (QA-02)",
+          "type": "UVB test",
+          "desc": "Descripción de prueba QA para comprobar listado de filtros."
         }
       ],
       "usage": [
         {
-          "title": "Cantidad de referencia",
-          "text": "Aprox. 2 líneas de dedo para rostro y cuello (referencia estándar 2 mg/cm²)."
+          "title": "Cantidad test",
+          "text": "Prueba qa 2 dedos rostro (texto improvisado test)."
         },
         {
-          "title": "Cuándo aplicar",
-          "text": "15–20 minutos antes de la exposición solar, sin olvidar orejas, cuello, párpados y labios."
-        },
-        {
-          "title": "Reaplicación",
-          "text": "Cada 2 horas en exposición continuada y siempre tras baño, sudor intenso o secado con toalla."
+          "title": "Reaplicación test",
+          "text": "Reaplicar cada 2 h en prueba qa."
         }
       ],
       "transparency": [
         [
-          "ID / Estado",
-          "P-06 · Demo - Pendiente (Datos ilustrativos)"
+          "ID / Lote QA",
+          "T-01 · Lote QA-T-01"
         ],
         [
-          "Tipología de filtros",
-          "Orgánicos / químicos de amplio espectro"
+          "Tipo de datos",
+          "Datos ficticios de pruebas QA (sin marcas reales)"
         ],
         [
-          "Cobertura",
-          "Amplio espectro UVA/UVB"
+          "Estado",
+          "Test activo aa abbb"
+        ]
+      ]
+    },
+    {
+      "id": "T-02",
+      "companyName": "MARCA TEST B",
+      "shortTitle": "MARCA TEST B · Producto Test 02 G",
+      "name": "MARCA TEST B — Producto Test 02 Gel aaabbb",
+      "brand": "MARCA TEST B · Piel grasa test",
+      "scenario": "Deportes al aire libre",
+      "spf": "SPF 50",
+      "uva": "UVA test / QA",
+      "batch": "Lote QA-T-02",
+      "imageUrl": "./assets/products/P-02_Heliocare_360_Gel_Oil_Free_SPF50.png",
+      "texture": "Gel prueba qa 123",
+      "actives": "Activo test A, Activo test B",
+      "realLinks": [],
+      "tests": [
+        {
+          "label": "Estándar UVB / UVA",
+          "value": "ISO test QA",
+          "note": "Prueba qa cobertura aaa bbb"
+        },
+        {
+          "label": "Textura y acabado",
+          "value": "Gel prueba qa 123",
+          "note": "Piel grasa test"
+        },
+        {
+          "label": "Activos clave",
+          "value": "Activo test A",
+          "note": "Activo test A · Activo test B"
+        }
+      ],
+      "sensory": [
+        {
+          "label": "Textura / absorción",
+          "pct": 88,
+          "text": "Test alto"
+        },
+        {
+          "label": "Residuo blanco",
+          "pct": 82,
+          "text": "Test bajo"
+        },
+        {
+          "label": "Comodidad uso diario",
+          "pct": 90,
+          "text": "Test ok"
+        }
+      ],
+      "pharmacy": [
+        "Nota QA farmacia para Producto Test 02 Gel aaabbb.",
+        "Escenario test: Deportes al aire libre. Texto prueba aa abbb."
+      ],
+      "does": [
+        "Texto prueba QA «qué sí hace» para Producto Test 02 Gel aaabbb (aa abbb 123).",
+        "Filtros test incluidos para validar renderizado."
+      ],
+      "doesNot": [
+        "Texto prueba QA «qué no hace» para Producto Test 02 Gel aaabbb (no pantalla total test).",
+        "Requiere reaplicación test cada 2 h."
+      ],
+      "filters": [
+        {
+          "name": "Filtro Test UV-A (QA-01)",
+          "type": "UVA test",
+          "desc": "Descripción de prueba QA para filtro UV autorizado test aa abbb."
+        },
+        {
+          "name": "Filtro Test UV-B (QA-02)",
+          "type": "UVB test",
+          "desc": "Descripción de prueba QA para comprobar listado de filtros."
+        }
+      ],
+      "usage": [
+        {
+          "title": "Cantidad test",
+          "text": "Prueba qa 2 dedos rostro (texto improvisado test)."
+        },
+        {
+          "title": "Reaplicación test",
+          "text": "Reaplicar cada 2 h en prueba qa."
+        }
+      ],
+      "transparency": [
+        [
+          "ID / Lote QA",
+          "T-02 · Lote QA-T-02"
         ],
         [
-          "Marco legal",
-          "Reg. (CE) 1223/2009 · Reg. (UE) 655/2013 · CosIng / AEMPS"
+          "Tipo de datos",
+          "Datos ficticios de pruebas QA (sin marcas reales)"
         ],
         [
-          "Nota regulatoria",
-          "Completar activos recortados en la maqueta visual contrastando el envase oficial vigente."
+          "Estado",
+          "Test activo aa abbb"
+        ]
+      ]
+    },
+    {
+      "id": "T-03",
+      "companyName": "MARCA TEST C",
+      "shortTitle": "MARCA TEST C · Crema Prueba QA 03",
+      "name": "MARCA TEST C — Crema Prueba QA 03 SPF 50+",
+      "brand": "MARCA TEST C · Todo tipo de piel test",
+      "scenario": "Playa / piscina",
+      "spf": "SPF 50+",
+      "uva": "UVA test / QA",
+      "batch": "Lote QA-T-03",
+      "imageUrl": "./assets/products/P-03_La_Roche_Posay_Anthelios_UVMune400_SPF50plus.png",
+      "texture": "Crema test xyz",
+      "actives": "Activo test A, Activo test B",
+      "realLinks": [],
+      "tests": [
+        {
+          "label": "Estándar UVB / UVA",
+          "value": "ISO test QA",
+          "note": "Prueba qa cobertura aaa bbb"
+        },
+        {
+          "label": "Textura y acabado",
+          "value": "Crema test xyz",
+          "note": "Todo tipo de piel test"
+        },
+        {
+          "label": "Activos clave",
+          "value": "Activo test A",
+          "note": "Activo test A · Activo test B"
+        }
+      ],
+      "sensory": [
+        {
+          "label": "Textura / absorción",
+          "pct": 88,
+          "text": "Test alto"
+        },
+        {
+          "label": "Residuo blanco",
+          "pct": 82,
+          "text": "Test bajo"
+        },
+        {
+          "label": "Comodidad uso diario",
+          "pct": 90,
+          "text": "Test ok"
+        }
+      ],
+      "pharmacy": [
+        "Nota QA farmacia para Crema Prueba QA 03 SPF 50+.",
+        "Escenario test: Playa / piscina. Texto prueba aa abbb."
+      ],
+      "does": [
+        "Texto prueba QA «qué sí hace» para Crema Prueba QA 03 SPF 50+ (aa abbb 123).",
+        "Filtros test incluidos para validar renderizado."
+      ],
+      "doesNot": [
+        "Texto prueba QA «qué no hace» para Crema Prueba QA 03 SPF 50+ (no pantalla total test).",
+        "Requiere reaplicación test cada 2 h."
+      ],
+      "filters": [
+        {
+          "name": "Filtro Test UV-A (QA-01)",
+          "type": "UVA test",
+          "desc": "Descripción de prueba QA para filtro UV autorizado test aa abbb."
+        },
+        {
+          "name": "Filtro Test UV-B (QA-02)",
+          "type": "UVB test",
+          "desc": "Descripción de prueba QA para comprobar listado de filtros."
+        }
+      ],
+      "usage": [
+        {
+          "title": "Cantidad test",
+          "text": "Prueba qa 2 dedos rostro (texto improvisado test)."
+        },
+        {
+          "title": "Reaplicación test",
+          "text": "Reaplicar cada 2 h en prueba qa."
+        }
+      ],
+      "transparency": [
+        [
+          "ID / Lote QA",
+          "T-03 · Lote QA-T-03"
+        ],
+        [
+          "Tipo de datos",
+          "Datos ficticios de pruebas QA (sin marcas reales)"
+        ],
+        [
+          "Estado",
+          "Test activo aa abbb"
+        ]
+      ]
+    },
+    {
+      "id": "T-04",
+      "companyName": "MARCA TEST D",
+      "shortTitle": "MARCA TEST D · Fluido Test 04 xyz",
+      "name": "MARCA TEST D — Fluido Test 04 xyz",
+      "brand": "MARCA TEST D · Piel sensible test",
+      "scenario": "Vida diaria",
+      "spf": "SPF 50+",
+      "uva": "UVA test / QA",
+      "batch": "Lote QA-T-04",
+      "imageUrl": "./assets/products/P-04_Avene_Ultra_Fluido_Invisible_SPF50plus.png",
+      "texture": "Fluido prueba aaa",
+      "actives": "Activo test A, Activo test B",
+      "realLinks": [],
+      "tests": [
+        {
+          "label": "Estándar UVB / UVA",
+          "value": "ISO test QA",
+          "note": "Prueba qa cobertura aaa bbb"
+        },
+        {
+          "label": "Textura y acabado",
+          "value": "Fluido prueba aaa",
+          "note": "Piel sensible test"
+        },
+        {
+          "label": "Activos clave",
+          "value": "Activo test A",
+          "note": "Activo test A · Activo test B"
+        }
+      ],
+      "sensory": [
+        {
+          "label": "Textura / absorción",
+          "pct": 88,
+          "text": "Test alto"
+        },
+        {
+          "label": "Residuo blanco",
+          "pct": 82,
+          "text": "Test bajo"
+        },
+        {
+          "label": "Comodidad uso diario",
+          "pct": 90,
+          "text": "Test ok"
+        }
+      ],
+      "pharmacy": [
+        "Nota QA farmacia para Fluido Test 04 xyz.",
+        "Escenario test: Vida diaria. Texto prueba aa abbb."
+      ],
+      "does": [
+        "Texto prueba QA «qué sí hace» para Fluido Test 04 xyz (aa abbb 123).",
+        "Filtros test incluidos para validar renderizado."
+      ],
+      "doesNot": [
+        "Texto prueba QA «qué no hace» para Fluido Test 04 xyz (no pantalla total test).",
+        "Requiere reaplicación test cada 2 h."
+      ],
+      "filters": [
+        {
+          "name": "Filtro Test UV-A (QA-01)",
+          "type": "UVA test",
+          "desc": "Descripción de prueba QA para filtro UV autorizado test aa abbb."
+        },
+        {
+          "name": "Filtro Test UV-B (QA-02)",
+          "type": "UVB test",
+          "desc": "Descripción de prueba QA para comprobar listado de filtros."
+        }
+      ],
+      "usage": [
+        {
+          "title": "Cantidad test",
+          "text": "Prueba qa 2 dedos rostro (texto improvisado test)."
+        },
+        {
+          "title": "Reaplicación test",
+          "text": "Reaplicar cada 2 h en prueba qa."
+        }
+      ],
+      "transparency": [
+        [
+          "ID / Lote QA",
+          "T-04 · Lote QA-T-04"
+        ],
+        [
+          "Tipo de datos",
+          "Datos ficticios de pruebas QA (sin marcas reales)"
+        ],
+        [
+          "Estado",
+          "Test activo aa abbb"
+        ]
+      ]
+    },
+    {
+      "id": "T-05",
+      "companyName": "MARCA TEST E",
+      "shortTitle": "MARCA TEST E · Stick Test 05 qate",
+      "name": "MARCA TEST E — Stick Test 05 qatest",
+      "brand": "MARCA TEST E · Zonas sensibles test",
+      "scenario": "Actividades en la nieve",
+      "spf": "SPF 50+",
+      "uva": "UVA test / QA",
+      "batch": "Lote QA-T-05",
+      "imageUrl": "./assets/products/P-05_Eucerin_Sun_Gel_Cream_Oil_Control_SPF50plus.png",
+      "texture": "Stick test bb cc",
+      "actives": "Activo test A, Activo test B",
+      "realLinks": [],
+      "tests": [
+        {
+          "label": "Estándar UVB / UVA",
+          "value": "ISO test QA",
+          "note": "Prueba qa cobertura aaa bbb"
+        },
+        {
+          "label": "Textura y acabado",
+          "value": "Stick test bb cc",
+          "note": "Zonas sensibles test"
+        },
+        {
+          "label": "Activos clave",
+          "value": "Activo test A",
+          "note": "Activo test A · Activo test B"
+        }
+      ],
+      "sensory": [
+        {
+          "label": "Textura / absorción",
+          "pct": 88,
+          "text": "Test alto"
+        },
+        {
+          "label": "Residuo blanco",
+          "pct": 82,
+          "text": "Test bajo"
+        },
+        {
+          "label": "Comodidad uso diario",
+          "pct": 90,
+          "text": "Test ok"
+        }
+      ],
+      "pharmacy": [
+        "Nota QA farmacia para Stick Test 05 qatest.",
+        "Escenario test: Actividades en la nieve. Texto prueba aa abbb."
+      ],
+      "does": [
+        "Texto prueba QA «qué sí hace» para Stick Test 05 qatest (aa abbb 123).",
+        "Filtros test incluidos para validar renderizado."
+      ],
+      "doesNot": [
+        "Texto prueba QA «qué no hace» para Stick Test 05 qatest (no pantalla total test).",
+        "Requiere reaplicación test cada 2 h."
+      ],
+      "filters": [
+        {
+          "name": "Filtro Test UV-A (QA-01)",
+          "type": "UVA test",
+          "desc": "Descripción de prueba QA para filtro UV autorizado test aa abbb."
+        },
+        {
+          "name": "Filtro Test UV-B (QA-02)",
+          "type": "UVB test",
+          "desc": "Descripción de prueba QA para comprobar listado de filtros."
+        }
+      ],
+      "usage": [
+        {
+          "title": "Cantidad test",
+          "text": "Prueba qa 2 dedos rostro (texto improvisado test)."
+        },
+        {
+          "title": "Reaplicación test",
+          "text": "Reaplicar cada 2 h en prueba qa."
+        }
+      ],
+      "transparency": [
+        [
+          "ID / Lote QA",
+          "T-05 · Lote QA-T-05"
+        ],
+        [
+          "Tipo de datos",
+          "Datos ficticios de pruebas QA (sin marcas reales)"
+        ],
+        [
+          "Estado",
+          "Test activo aa abbb"
+        ]
+      ]
+    },
+    {
+      "id": "T-06",
+      "companyName": "MARCA TEST F",
+      "shortTitle": "MARCA TEST F · Loción Test 06 abc",
+      "name": "MARCA TEST F — Loción Test 06 abcd",
+      "brand": "MARCA TEST F · Uso exterior test",
+      "scenario": "Trabajo en exterior",
+      "spf": "SPF 30",
+      "uva": "UVA test / QA",
+      "batch": "Lote QA-T-06",
+      "imageUrl": "./assets/products/P-06_Garnier_Delial_Super_UV_Fluido_SPF50plus.png",
+      "texture": "Loción prueba qa",
+      "actives": "Activo test A, Activo test B",
+      "realLinks": [],
+      "tests": [
+        {
+          "label": "Estándar UVB / UVA",
+          "value": "ISO test QA",
+          "note": "Prueba qa cobertura aaa bbb"
+        },
+        {
+          "label": "Textura y acabado",
+          "value": "Loción prueba qa",
+          "note": "Uso exterior test"
+        },
+        {
+          "label": "Activos clave",
+          "value": "Activo test A",
+          "note": "Activo test A · Activo test B"
+        }
+      ],
+      "sensory": [
+        {
+          "label": "Textura / absorción",
+          "pct": 88,
+          "text": "Test alto"
+        },
+        {
+          "label": "Residuo blanco",
+          "pct": 82,
+          "text": "Test bajo"
+        },
+        {
+          "label": "Comodidad uso diario",
+          "pct": 90,
+          "text": "Test ok"
+        }
+      ],
+      "pharmacy": [
+        "Nota QA farmacia para Loción Test 06 abcd.",
+        "Escenario test: Trabajo en exterior. Texto prueba aa abbb."
+      ],
+      "does": [
+        "Texto prueba QA «qué sí hace» para Loción Test 06 abcd (aa abbb 123).",
+        "Filtros test incluidos para validar renderizado."
+      ],
+      "doesNot": [
+        "Texto prueba QA «qué no hace» para Loción Test 06 abcd (no pantalla total test).",
+        "Requiere reaplicación test cada 2 h."
+      ],
+      "filters": [
+        {
+          "name": "Filtro Test UV-A (QA-01)",
+          "type": "UVA test",
+          "desc": "Descripción de prueba QA para filtro UV autorizado test aa abbb."
+        },
+        {
+          "name": "Filtro Test UV-B (QA-02)",
+          "type": "UVB test",
+          "desc": "Descripción de prueba QA para comprobar listado de filtros."
+        }
+      ],
+      "usage": [
+        {
+          "title": "Cantidad test",
+          "text": "Prueba qa 2 dedos rostro (texto improvisado test)."
+        },
+        {
+          "title": "Reaplicación test",
+          "text": "Reaplicar cada 2 h en prueba qa."
+        }
+      ],
+      "transparency": [
+        [
+          "ID / Lote QA",
+          "T-06 · Lote QA-T-06"
+        ],
+        [
+          "Tipo de datos",
+          "Datos ficticios de pruebas QA (sin marcas reales)"
+        ],
+        [
+          "Estado",
+          "Test activo aa abbb"
         ]
       ]
     }

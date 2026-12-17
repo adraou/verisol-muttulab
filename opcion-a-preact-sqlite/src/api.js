@@ -1,44 +1,44 @@
 import SEED_DATA from './seedData.json';
 
-const STORAGE_KEY = 'verisol_static_db_v2';
+const STORAGE_KEY = 'verisol_static_db_v3';
 
 const SEED_USERS = [
   { id: 'u-admin', email: 'admin@verisol.muttulab.com', pw: 'verisol2026', name: 'Admin VeriSol', role: 'admin', company_name: null, badge_info: 'Admin VeriSol', active: 1 },
   { id: 'u-manager', email: 'gestor@verisol.muttulab.com', pw: 'verisol2026', name: 'Núria V. (Gestora)', role: 'manager', company_name: null, badge_info: 'Gestora VeriSol', active: 1 },
   { id: 'u-ona', email: 'ona.benfatta@farmacia.verisol', pw: 'farmacia2026', name: 'Ona Benfatta Saiz', role: 'pharmacist', company_name: null, badge_info: 'Farmacéutica · Grup 8', active: 1 },
-  { id: 'u-carla', email: 'carla.raurell@isdin.verisol', pw: 'empresa2026', name: 'Carla Raurell Pont', role: 'company', company_name: 'ISDIN', badge_info: 'Empresa · ISDIN', active: 1 },
-  { id: 'u-elisabeth', email: 'elisabeth.duran@heliocare.verisol', pw: 'empresa2026', name: 'Elisabeth Duran Oliveras', role: 'company', company_name: 'HELIOCARE', badge_info: 'Empresa · HELIOCARE', active: 1 },
-  { id: 'u-raquel', email: 'raquel.rived@lrp.verisol', pw: 'empresa2026', name: 'Raquel Rived Martin', role: 'company', company_name: 'LA ROCHE-POSAY', badge_info: 'Empresa · LA ROCHE-POSAY', active: 1 },
-  { id: 'u-rita', email: 'rita.torrent@avene.verisol', pw: 'empresa2026', name: 'Rita Torrent Pons', role: 'company', company_name: 'AVÈNE', badge_info: 'Empresa · AVÈNE', active: 1 },
-  { id: 'u-eric', email: 'eric.botello@eucerin.verisol', pw: 'empresa2026', name: 'Eric Botello Papell', role: 'company', company_name: 'EUCERIN', badge_info: 'Empresa · EUCERIN', active: 1 },
-  { id: 'u-hassan', email: 'hassan.adraou@garnier.verisol', pw: 'empresa2026', name: 'Hassan Adraou Adraou', role: 'company', company_name: 'GARNIER DELIAL', badge_info: 'Empresa · GARNIER DELIAL', active: 1 }
+  { id: 'u-carla', email: 'carla.raurell@test-a.verisol', pw: 'empresa2026', name: 'Carla Raurell Pont', role: 'company', company_name: 'MARCA TEST A', badge_info: 'Empresa · MARCA TEST A', active: 1 },
+  { id: 'u-elisabeth', email: 'elisabeth.duran@test-b.verisol', pw: 'empresa2026', name: 'Elisabeth Duran Oliveras', role: 'company', company_name: 'MARCA TEST B', badge_info: 'Empresa · MARCA TEST B', active: 1 },
+  { id: 'u-raquel', email: 'raquel.rived@test-c.verisol', pw: 'empresa2026', name: 'Raquel Rived Martin', role: 'company', company_name: 'MARCA TEST C', badge_info: 'Empresa · MARCA TEST C', active: 1 },
+  { id: 'u-rita', email: 'rita.torrent@test-d.verisol', pw: 'empresa2026', name: 'Rita Torrent Pons', role: 'company', company_name: 'MARCA TEST D', badge_info: 'Empresa · MARCA TEST D', active: 1 },
+  { id: 'u-eric', email: 'eric.botello@test-e.verisol', pw: 'empresa2026', name: 'Eric Botello Papell', role: 'company', company_name: 'MARCA TEST E', badge_info: 'Empresa · MARCA TEST E', active: 1 },
+  { id: 'u-hassan', email: 'hassan.adraou@test-f.verisol', pw: 'empresa2026', name: 'Hassan Adraou Adraou', role: 'company', company_name: 'MARCA TEST F', badge_info: 'Empresa · MARCA TEST F', active: 1 }
 ];
 
 const SEED_REVIEWS = [
   {
-    id: 1, product_id: 'P-01', product_name: 'ISDIN — Fotoprotector Fusion Water Magic SPF 50', company_name: 'ISDIN',
+    id: 1, product_id: 'T-01', product_name: 'MARCA TEST A — Producto Test 01 SPF 50', company_name: 'MARCA TEST A',
     author_name: 'Eric Botello Papell', author_role: 'consumer', skin_type: 'Mixta / grasa', category: 'Textura / Bolitas', rating: 4,
-    comment: 'Muy ligero para diario, aunque al reaplicar por la tarde sobre sérum me ha hecho algunas bolitas.',
-    company_reply: 'Gracias por tu comentario, Eric. Al reaplicar sobre otros sérums ayuda esperar 2 minutos entre capas y extender sin frotar en exceso.',
-    replied_at: '2026-12-16', created_at: '2026-12-15'
+    comment: 'test aa abbb probando reseña producto test 01 textura ok 123',
+    company_reply: 'respuesta test empresa A aaabbb verificando guardado en bd',
+    replied_at: '2026-12-17', created_at: '2026-12-17'
   },
   {
-    id: 2, product_id: 'P-01', product_name: 'ISDIN — Fotoprotector Fusion Water Magic SPF 50', company_name: 'ISDIN',
+    id: 2, product_id: 'T-01', product_name: 'MARCA TEST A — Producto Test 01 SPF 50', company_name: 'MARCA TEST A',
     author_name: 'Ona Benfatta Saiz', author_role: 'pharmacist', skin_type: 'Sensible', category: 'Bulo en redes', rating: 5,
-    comment: 'Varios pacientes en mostrador preguntan si los filtros orgánicos de esta fórmula son tóxicos tras ver un vídeo viral.',
-    company_reply: '', replied_at: '', created_at: '2026-12-15'
+    comment: 'qa test farmacia bulo redes aaa bbb ccc comprobar filtro',
+    company_reply: '', replied_at: '', created_at: '2026-12-17'
   },
   {
-    id: 3, product_id: 'P-02', product_name: 'HELIOCARE — 360° Gel Oil-Free SPF 50', company_name: 'HELIOCARE',
-    author_name: 'Rita Torrent Pons', author_role: 'consumer', skin_type: 'Grasa / acneica', category: 'Tolerancia / Ojos', rating: 4,
-    comment: 'Controla muy bien los brillos en verano, pero el perfume me resulta algo intenso al aplicarlo cerca de los ojos.',
-    company_reply: '', replied_at: '', created_at: '2026-12-15'
+    id: 3, product_id: 'T-02', product_name: 'MARCA TEST B — Producto Test 02 Gel aaabbb', company_name: 'MARCA TEST B',
+    author_name: 'Rita Torrent Pons', author_role: 'consumer', skin_type: 'Grasa / acneica', category: 'Tolerancia / Ojos', rating: 3,
+    comment: 'prueba qa ojos test xyzz texto improvisado 456',
+    company_reply: '', replied_at: '', created_at: '2026-12-17'
   },
   {
-    id: 4, product_id: 'P-03', product_name: 'LA ROCHE-POSAY — Anthelios UVMune 400 Fluido Invisible SPF 50+', company_name: 'LA ROCHE-POSAY',
-    author_name: 'Ona Benfatta Saiz', author_role: 'pharmacist', skin_type: 'Sensible', category: 'Duda de uso', rating: 5,
-    comment: 'Excelente cobertura UVA largo en pacientes con melasma; conviene recordar agitar bien antes de cada uso.',
-    company_reply: '', replied_at: '', created_at: '2026-12-16'
+    id: 4, product_id: 'T-03', product_name: 'MARCA TEST C — Crema Prueba QA 03 SPF 50+', company_name: 'MARCA TEST C',
+    author_name: 'Ona Benfatta Saiz', author_role: 'pharmacist', skin_type: 'Normal', category: 'Duda de uso', rating: 5,
+    comment: 'test qa 03 comprobando aislamiento empresa C asdfgh',
+    company_reply: '', replied_at: '', created_at: '2026-12-17'
   }
 ];
 

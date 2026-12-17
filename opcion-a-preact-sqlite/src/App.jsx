@@ -434,7 +434,7 @@ export default function App() {
 
   // Products & Reviews
   const [products, setProducts] = useState([]);
-  const [activeProdId, setActiveProdId] = useState('P-01');
+  const [activeProdId, setActiveProdId] = useState('T-01');
   const [ppTab, setPpTab] = useState('resumen');
   const [pharmMode, setPharmMode] = useState(false);
   const [riskMode, setRiskMode] = useState('peligro');
@@ -460,8 +460,8 @@ export default function App() {
   const [timerSec, setTimerSec] = useState(0);
   const [timerRunning, setTimerRunning] = useState(false);
   const [timerAlert, setTimerAlert] = useState('');
-  const [cmpA, setCmpA] = useState('P-01');
-  const [cmpB, setCmpB] = useState('P-02');
+  const [cmpA, setCmpA] = useState('T-01');
+  const [cmpB, setCmpB] = useState('T-02');
 
   // Myths + Global Anonymized Reports Table
   const [myths, setMyths] = useState([]);
@@ -521,7 +521,7 @@ export default function App() {
   const [b2bClaims, setB2bClaims] = useState('Protección muy alta SPF 50+ de amplio espectro UVA y UVB para uso diario.');
   const [b2bQrProdId, setB2bQrProdId] = useState('');
   const [b2bQrTarget, setB2bQrTarget] = useState('card');
-  const [vsQrProdId, setVsQrProdId] = useState('P-01');
+  const [vsQrProdId, setVsQrProdId] = useState('T-01');
   const [vsQrTarget, setVsQrTarget] = useState('card');
   const [vsQrMsg, setVsQrMsg] = useState('');
   const [b2bResTab, setB2bResTab] = useState('script');

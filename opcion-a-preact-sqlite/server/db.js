@@ -78,38 +78,38 @@ export const SEED_USERS = [
   { id: 'u-admin', email: 'admin@verisol.muttulab.com', pw: 'verisol2026', name: 'Admin VeriSol', role: 'admin', company_name: 'VeriSol / MuttuLab', badge_info: 'Administrador VeriSol' },
   { id: 'u-manager', email: 'gestor@verisol.muttulab.com', pw: 'verisol2026', name: 'Núria V. (Gestora)', role: 'manager', company_name: 'VeriSol / MuttuLab', badge_info: 'Gestora VeriSol' },
   { id: 'u-ona', email: 'ona.benfatta@farmacia.verisol', pw: 'farmacia2026', name: 'Ona Benfatta Saiz', role: 'pharmacist', company_name: null, badge_info: 'Farmacéutica · Grup 8' },
-  { id: 'u-carla', email: 'carla.raurell@isdin.verisol', pw: 'empresa2026', name: 'Carla Raurell Pont', role: 'company', company_name: 'ISDIN', badge_info: 'Empresa · ISDIN' },
-  { id: 'u-elisabeth', email: 'elisabeth.duran@heliocare.verisol', pw: 'empresa2026', name: 'Elisabeth Duran Oliveras', role: 'company', company_name: 'HELIOCARE', badge_info: 'Empresa · HELIOCARE' },
-  { id: 'u-raquel', email: 'raquel.rived@lrp.verisol', pw: 'empresa2026', name: 'Raquel Rived Martin', role: 'company', company_name: 'LA ROCHE-POSAY', badge_info: 'Empresa · LA ROCHE-POSAY' },
-  { id: 'u-rita', email: 'rita.torrent@avene.verisol', pw: 'empresa2026', name: 'Rita Torrent Pons', role: 'company', company_name: 'AVÈNE', badge_info: 'Empresa · AVÈNE' },
-  { id: 'u-eric', email: 'eric.botello@eucerin.verisol', pw: 'empresa2026', name: 'Eric Botello Papell', role: 'company', company_name: 'EUCERIN', badge_info: 'Empresa · EUCERIN' },
-  { id: 'u-hassan', email: 'hassan.adraou@garnier.verisol', pw: 'empresa2026', name: 'Hassan Adraou Adraou', role: 'company', company_name: 'GARNIER DELIAL', badge_info: 'Empresa · GARNIER DELIAL' }
+  { id: 'u-carla', email: 'carla.raurell@test-a.verisol', pw: 'empresa2026', name: 'Carla Raurell Pont', role: 'company', company_name: 'MARCA TEST A', badge_info: 'Empresa · MARCA TEST A' },
+  { id: 'u-elisabeth', email: 'elisabeth.duran@test-b.verisol', pw: 'empresa2026', name: 'Elisabeth Duran Oliveras', role: 'company', company_name: 'MARCA TEST B', badge_info: 'Empresa · MARCA TEST B' },
+  { id: 'u-raquel', email: 'raquel.rived@test-c.verisol', pw: 'empresa2026', name: 'Raquel Rived Martin', role: 'company', company_name: 'MARCA TEST C', badge_info: 'Empresa · MARCA TEST C' },
+  { id: 'u-rita', email: 'rita.torrent@test-d.verisol', pw: 'empresa2026', name: 'Rita Torrent Pons', role: 'company', company_name: 'MARCA TEST D', badge_info: 'Empresa · MARCA TEST D' },
+  { id: 'u-eric', email: 'eric.botello@test-e.verisol', pw: 'empresa2026', name: 'Eric Botello Papell', role: 'company', company_name: 'MARCA TEST E', badge_info: 'Empresa · MARCA TEST E' },
+  { id: 'u-hassan', email: 'hassan.adraou@test-f.verisol', pw: 'empresa2026', name: 'Hassan Adraou Adraou', role: 'company', company_name: 'MARCA TEST F', badge_info: 'Empresa · MARCA TEST F' }
 ];
 
 export const SEED_REVIEWS = [
   {
-    product_id: 'P-01', product_name: 'ISDIN — Fotoprotector Fusion Water Magic SPF 50', company_name: 'ISDIN',
+    product_id: 'T-01', product_name: 'MARCA TEST A — Producto Test 01 SPF 50', company_name: 'MARCA TEST A',
     author_name: 'Eric Botello Papell', author_role: 'consumer', skin_type: 'Mixta / grasa', category: 'Textura / Bolitas', rating: 4,
-    comment: 'Muy ligero para diario, aunque al reaplicar por la tarde sobre sérum me ha hecho algunas bolitas.',
-    company_reply: 'Gracias por tu comentario, Eric. Al reaplicar sobre otros sérums ayuda esperar 2 minutos entre capas y extender sin frotar en exceso.',
-    replied_at: '2026-12-16'
+    comment: 'test aa abbb probando reseña producto test 01 textura ok 123',
+    company_reply: 'respuesta test empresa A aaabbb verificando guardado en bd',
+    replied_at: '2026-12-17'
   },
   {
-    product_id: 'P-01', product_name: 'ISDIN — Fotoprotector Fusion Water Magic SPF 50', company_name: 'ISDIN',
+    product_id: 'T-01', product_name: 'MARCA TEST A — Producto Test 01 SPF 50', company_name: 'MARCA TEST A',
     author_name: 'Ona Benfatta Saiz', author_role: 'pharmacist', skin_type: 'Sensible', category: 'Bulo en redes', rating: 5,
-    comment: 'Varios pacientes en mostrador preguntan si los filtros orgánicos de esta fórmula son tóxicos tras ver un vídeo viral.',
+    comment: 'qa test farmacia bulo redes aaa bbb ccc comprobar filtro',
     company_reply: '', replied_at: ''
   },
   {
-    product_id: 'P-02', product_name: 'HELIOCARE — 360° Gel Oil-Free SPF 50', company_name: 'HELIOCARE',
-    author_name: 'Rita Torrent Pons', author_role: 'consumer', skin_type: 'Grasa / acneica', category: 'Tolerancia / Ojos', rating: 4,
-    comment: 'Controla muy bien los brillos en verano, pero el perfume me resulta algo intenso al aplicarlo cerca de los ojos.',
+    product_id: 'T-02', product_name: 'MARCA TEST B — Producto Test 02 Gel aaabbb', company_name: 'MARCA TEST B',
+    author_name: 'Rita Torrent Pons', author_role: 'consumer', skin_type: 'Grasa / acneica', category: 'Tolerancia / Ojos', rating: 3,
+    comment: 'prueba qa ojos test xyzz texto improvisado 456',
     company_reply: '', replied_at: ''
   },
   {
-    product_id: 'P-03', product_name: 'LA ROCHE-POSAY — Anthelios UVMune 400 SPF 50+', company_name: 'LA ROCHE-POSAY',
-    author_name: 'Ona Benfatta Saiz', author_role: 'pharmacist', skin_type: 'Sensible', category: 'Duda de uso', rating: 5,
-    comment: 'Excelente cobertura UVA largo en pacientes con melasma; conviene recordar agitar bien antes de cada uso.',
+    product_id: 'T-03', product_name: 'MARCA TEST C — Crema Prueba QA 03 SPF 50+', company_name: 'MARCA TEST C',
+    author_name: 'Ona Benfatta Saiz', author_role: 'pharmacist', skin_type: 'Normal', category: 'Duda de uso', rating: 5,
+    comment: 'test qa 03 comprobando aislamiento empresa C asdfgh',
     company_reply: '', replied_at: ''
   }
 ];
@@ -278,7 +278,69 @@ function buildProductsFromPackage() {
   });
 }
 
-export const SEED_PRODUCTS = buildProductsFromPackage();
+function buildQaTestProducts() {
+  const qaSpecs = [
+    { id: 'T-01', brand: 'MARCA TEST A', name: 'Producto Test 01 SPF 50', scenario: 'Vida diaria', spf: 'SPF 50', texture: 'Fluido test aa abbb', img: './assets/products/P-01_ISDIN_Fusion_Water_Magic_SPF50.png', skin: 'Piel mixta test' },
+    { id: 'T-02', brand: 'MARCA TEST B', name: 'Producto Test 02 Gel aaabbb', scenario: 'Deportes al aire libre', spf: 'SPF 50', texture: 'Gel prueba qa 123', img: './assets/products/P-02_Heliocare_360_Gel_Oil_Free_SPF50.png', skin: 'Piel grasa test' },
+    { id: 'T-03', brand: 'MARCA TEST C', name: 'Crema Prueba QA 03 SPF 50+', scenario: 'Playa / piscina', spf: 'SPF 50+', texture: 'Crema test xyz', img: './assets/products/P-03_La_Roche_Posay_Anthelios_UVMune400_SPF50plus.png', skin: 'Todo tipo de piel test' },
+    { id: 'T-04', brand: 'MARCA TEST D', name: 'Fluido Test 04 xyz', scenario: 'Vida diaria', spf: 'SPF 50+', texture: 'Fluido prueba aaa', img: './assets/products/P-04_Avene_Ultra_Fluido_Invisible_SPF50plus.png', skin: 'Piel sensible test' },
+    { id: 'T-05', brand: 'MARCA TEST E', name: 'Stick Test 05 qatest', scenario: 'Actividades en la nieve', spf: 'SPF 50+', texture: 'Stick test bb cc', img: './assets/products/P-05_Eucerin_Sun_Gel_Cream_Oil_Control_SPF50plus.png', skin: 'Zonas sensibles test' },
+    { id: 'T-06', brand: 'MARCA TEST F', name: 'Loción Test 06 abcd', scenario: 'Trabajo en exterior', spf: 'SPF 30', texture: 'Loción prueba qa', img: './assets/products/P-06_Garnier_Delial_Super_UV_Fluido_SPF50plus.png', skin: 'Uso exterior test' }
+  ];
+
+  return qaSpecs.map((p) => ({
+    id: p.id,
+    companyName: p.brand,
+    shortTitle: `${p.brand} · ${p.name.slice(0, 18)}`,
+    name: `${p.brand} — ${p.name}`,
+    brand: `${p.brand} · ${p.skin}`,
+    scenario: p.scenario,
+    spf: p.spf,
+    uva: 'UVA test / QA',
+    batch: `Lote QA-${p.id}`,
+    imageUrl: p.img,
+    texture: p.texture,
+    actives: 'Activo test A, Activo test B',
+    realLinks: [],
+    tests: [
+      { label: 'Estándar UVB / UVA', value: 'ISO test QA', note: 'Prueba qa cobertura aaa bbb' },
+      { label: 'Textura y acabado', value: p.texture, note: p.skin },
+      { label: 'Activos clave', value: 'Activo test A', note: 'Activo test A · Activo test B' }
+    ],
+    sensory: [
+      { label: 'Textura / absorción', pct: 88, text: 'Test alto' },
+      { label: 'Residuo blanco', pct: 82, text: 'Test bajo' },
+      { label: 'Comodidad uso diario', pct: 90, text: 'Test ok' }
+    ],
+    pharmacy: [
+      `Nota QA farmacia para ${p.name}.`,
+      `Escenario test: ${p.scenario}. Texto prueba aa abbb.`
+    ],
+    does: [
+      `Texto prueba QA «qué sí hace» para ${p.name} (aa abbb 123).`,
+      'Filtros test incluidos para validar renderizado.'
+    ],
+    doesNot: [
+      `Texto prueba QA «qué no hace» para ${p.name} (no pantalla total test).`,
+      'Requiere reaplicación test cada 2 h.'
+    ],
+    filters: [
+      { name: 'Filtro Test UV-A (QA-01)', type: 'UVA test', desc: 'Descripción de prueba QA para filtro UV autorizado test aa abbb.' },
+      { name: 'Filtro Test UV-B (QA-02)', type: 'UVB test', desc: 'Descripción de prueba QA para comprobar listado de filtros.' }
+    ],
+    usage: [
+      { title: 'Cantidad test', text: 'Prueba qa 2 dedos rostro (texto improvisado test).' },
+      { title: 'Reaplicación test', text: 'Reaplicar cada 2 h en prueba qa.' }
+    ],
+    transparency: [
+      ['ID / Lote QA', `${p.id} · Lote QA-${p.id}`],
+      ['Tipo de datos', 'Datos ficticios de pruebas QA (sin marcas reales)'],
+      ['Estado', 'Test activo aa abbb']
+    ]
+  }));
+}
+
+export const SEED_PRODUCTS = buildQaTestProducts();
 
 export const SEED_MYTHS = [
   { id: 'callo', category: 'redes', label: '«El callo solar entrena tu piel para no quemarse»', badge: 'Bulo en redes', verdict: 'Falso: el bronceado no entrena ni protege tu piel; es la señal de que el sol ya ha dañado tus células.', evidence: 'Ponerse moreno solo aporta una defensa mínima (equivalente a un SPF de 2 a 4). El daño del sol se va acumulando en la piel con los años y aumenta el riesgo de manchas y cáncer cutáneo.', technique: 'Falsa analogía biológica («entrenar» la piel como un músculo).', incentive: 'Vídeos virales contraculturales, estética del bronceado y venta de programas «ancestrales».' },
@@ -300,16 +362,28 @@ export function seedIfEmpty() {
   // Ensure schema has category column on myths if upgrading existing DB
   try { db.exec("ALTER TABLE myths ADD COLUMN category TEXT DEFAULT 'redes'"); } catch { /* already exists */ }
 
-  const p01 = db.prepare("SELECT payload_json FROM products WHERE id = 'P-01'").get();
-  const needsProductRefresh = !p01 || !p01.payload_json.includes('realLinks') || p01.payload_json.includes('maqueta') || p01.payload_json.includes('(demo)');
-  if (needsProductRefresh) {
-    db.exec("DELETE FROM products WHERE id IN ('P-01','P-02','P-03','P-04','P-05','P-06')");
+  const t01 = db.prepare("SELECT id FROM products WHERE id = 'T-01'").get();
+  if (!t01) {
+    db.exec('DELETE FROM products');
     const insP = db.prepare(`
       INSERT OR REPLACE INTO products (id, short_title, name, brand, scenario, spf, uva, batch, payload_json)
       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
     `);
     for (const p of SEED_PRODUCTS) {
       insP.run(p.id, p.shortTitle, p.name, p.brand, p.scenario, p.spf, p.uva, p.batch, JSON.stringify(p));
+    }
+    db.exec('DELETE FROM users');
+    const insU = db.prepare('INSERT INTO users (id, email, password_hash, name, role, company_name, badge_info, active) VALUES (?, ?, ?, ?, ?, ?, ?, 1)');
+    for (const u of SEED_USERS) {
+      insU.run(u.id, u.email, hashPassword(u.pw), u.name, u.role, u.company_name, u.badge_info);
+    }
+    db.exec('DELETE FROM reviews_reports');
+    const insR = db.prepare(`
+      INSERT INTO reviews_reports (product_id, product_name, company_name, author_name, author_role, skin_type, category, rating, comment, company_reply, replied_at)
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+    `);
+    for (const r of SEED_REVIEWS) {
+      insR.run(r.product_id, r.product_name, r.company_name, r.author_name, r.author_role, r.skin_type, r.category, r.rating, r.comment, r.company_reply, r.replied_at);
     }
   }
 
