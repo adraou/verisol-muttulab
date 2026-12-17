@@ -1881,17 +1881,41 @@ input[type="range"] {
 .sp-footer-qr-wrap {
   display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: 12px;
 }
 
+.sp-qr-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  flex-shrink: 0;
+}
+
+.sp-qr-col span {
+  font-size: 0.62rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #425508;
+}
+
 .sp-mini-qr {
-  width: 62px;
-  height: 62px;
+  width: 60px;
+  height: 60px;
   background: #FFFFFF;
   border: 1px solid #DFE3DA;
   border-radius: 8px;
   padding: 3px;
   flex-shrink: 0;
+}
+
+.sp-qr-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
 }
 
 .sp-footer-meta {

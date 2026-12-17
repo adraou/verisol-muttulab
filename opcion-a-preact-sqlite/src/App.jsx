@@ -351,35 +351,47 @@ async function generateShareCardPng(prod, myth, pageUrl = 'https://verisol.muttu
     ctx.fillStyle = '#3D423A'; ctx.font = '400 22px "Work Sans", Arial, sans-serif'; wrapCanvasText(ctx, text, bx + 28, boxY + 86, colW - 56, 33, 6);
   }
 
-  // 4. CLEAN FOOTER WITH REAL SCANNABLE QR + PAGE LINK + FOLLOW US ON SOCIAL MEDIA
+  // 4. CLEAN FOOTER WITH PRODUCT QR + PAGE LINK + MUTTULAB QR
   ctx.fillStyle = '#F4F6EE'; ctx.fillRect(0, H - 178, W, 178);
   ctx.fillStyle = '#E3E6DE'; ctx.fillRect(0, H - 178, W, 2);
 
-  // Real scannable QR pointing to the product on our page
+  // Left: Product QR
   try {
     const qrDataUrl = await QRCode.toDataURL(pageUrl, {
       margin: 1,
-      width: 128,
+      width: 118,
       color: { dark: '#243C3B', light: '#FFFFFF' }
     });
     const qrImg = await new Promise((res, rej) => { const im = new Image(); im.onload = () => res(im); im.onerror = rej; im.src = qrDataUrl; });
     ctx.fillStyle = '#FFFFFF';
-    ctx.beginPath(); ctx.roundRect(72, H - 154, 128, 128, 12); ctx.fill();
-    ctx.drawImage(qrImg, 76, H - 150, 120, 120);
+    ctx.beginPath(); ctx.roundRect(64, H - 156, 118, 118, 10); ctx.fill();
+    ctx.drawImage(qrImg, 68, H - 152, 110, 110);
+    ctx.fillStyle = '#646860'; ctx.font = '700 13px "Work Sans", Arial, sans-serif';
+    ctx.fillText('PRODUCTO', 86, H - 20);
+  } catch { /* ignore */ }
+
+  // Right: Official MuttuLab QR
+  try {
+    const mlQr = await new Promise((res, rej) => { const im = new Image(); im.crossOrigin = 'anonymous'; im.onload = () => res(im); im.onerror = rej; im.src = './assets/qr-muttulab.jpg'; });
+    ctx.fillStyle = '#FFFFFF';
+    ctx.beginPath(); ctx.roundRect(W - 182, H - 156, 118, 118, 10); ctx.fill();
+    ctx.drawImage(mlQr, W - 178, H - 152, 110, 110);
+    ctx.fillStyle = '#425508'; ctx.font = '700 13px "Work Sans", Arial, sans-serif';
+    ctx.fillText('MUTTULAB', W - 160, H - 20);
   } catch { /* ignore */ }
 
   const cleanUrl = String(pageUrl).replace(/^https?:\/\//, '');
-  ctx.fillStyle = '#425508'; ctx.font = '700 20px "Work Sans", Arial, sans-serif';
-  ctx.fillText('Escanea el QR o abre la ficha del producto:', 224, H - 122);
-  ctx.fillStyle = '#1F261A'; ctx.font = '600 18px "Work Sans", Arial, sans-serif';
-  wrapCanvasText(ctx, cleanUrl, 224, H - 90, W - 296, 24, 1);
+  ctx.fillStyle = '#425508'; ctx.font = '700 19px "Work Sans", Arial, sans-serif';
+  ctx.fillText('Escanea el QR o abre el enlace:', 206, H - 122);
+  ctx.fillStyle = '#1F261A'; ctx.font = '600 17px "Work Sans", Arial, sans-serif';
+  wrapCanvasText(ctx, cleanUrl, 206, H - 90, W - 412, 23, 2);
 
-  ctx.fillStyle = '#E3E6DE'; ctx.fillRect(224, H - 68, W - 296, 1);
+  ctx.fillStyle = '#E3E6DE'; ctx.fillRect(206, H - 62, W - 412, 1);
 
-  ctx.fillStyle = '#425508'; ctx.font = '700 18px "Work Sans", Arial, sans-serif';
-  ctx.fillText('Síguenos en redes:', 224, H - 36);
-  ctx.fillStyle = '#5A5E57'; ctx.font = '500 18px "Work Sans", Arial, sans-serif';
-  ctx.fillText('IG @muttulab · TikTok @muttulab · FB /muttulab', 404, H - 36);
+  ctx.fillStyle = '#425508'; ctx.font = '700 17px "Work Sans", Arial, sans-serif';
+  ctx.fillText('Síguenos:', 206, H - 32);
+  ctx.fillStyle = '#5A5E57'; ctx.font = '500 17px "Work Sans", Arial, sans-serif';
+  ctx.fillText('IG @muttulab · TikTok @muttulab · FB /muttulab', 298, H - 32);
 
   return canvas.toDataURL('image/png');
 }
@@ -2536,13 +2548,20 @@ export default function App() {
                   </div>
                   <div class="sp-footer">
                     <div class="sp-footer-qr-wrap">
-                      <div class="sp-mini-qr"><QrSvg text={url} /></div>
+                      <div class="sp-qr-col">
+                        <div class="sp-mini-qr"><QrSvg text={url} /></div>
+                        <span>Producto</span>
+                      </div>
                       <div class="sp-footer-meta">
                         <strong>Escanea el QR o abre el enlace del producto</strong>
                         <a href={url} target="_blank" rel="noopener noreferrer" class="sp-footer-link">{cleanUrl}</a>
                         <div class="sp-footer-social">
-                          <strong>Síguenos en redes:</strong> Instagram @muttulab · TikTok @muttulab · Facebook /muttulab
+                          <strong>Síguenos:</strong> IG @muttulab · TikTok @muttulab · FB /muttulab
                         </div>
+                      </div>
+                      <div class="sp-qr-col">
+                        <div class="sp-mini-qr"><img src="./assets/qr-muttulab.jpg" alt="QR MuttuLab" class="sp-qr-img" /></div>
+                        <span>MuttuLab</span>
                       </div>
                     </div>
                   </div>
