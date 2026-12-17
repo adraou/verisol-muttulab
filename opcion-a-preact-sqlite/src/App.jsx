@@ -2,6 +2,7 @@ import { useState, useEffect, useMemo } from 'preact/hooks';
 import QRCode from 'qrcode';
 import { apiFetch } from './api.js';
 import QrScannerModal from './QrScannerModal.jsx';
+import SunChallengeView from './SunChallengeView.jsx';
 
 function normAssetUrl(u) {
   if (!u) return '';
@@ -11,7 +12,7 @@ function normAssetUrl(u) {
 const I18N = {
   es: {
     brandSub: 'by MuttuLab',
-    nav1: 'Productos', nav2: 'Mitos', navGuide: 'Guía solar', nav3: 'Mi Empresa', nav4: 'Panel VeriSol',
+    nav1: 'Productos', nav2: 'Mitos', navGuide: 'Guía solar', navReto: 'Reto 21 días', nav3: 'Mi Empresa', nav4: 'Panel VeriSol',
     govBtn: 'Neutralidad',
     v1Title: 'Pasaporte Solar',
     v1Sub: 'Consulta las pruebas, filtros, reseñas verificadas y limitaciones reales de cada fotoprotector.',
@@ -26,7 +27,7 @@ const I18N = {
   },
   ca: {
     brandSub: 'by MuttuLab',
-    nav1: 'Productes', nav2: 'Mites', navGuide: 'Guia solar', nav3: 'La meva Empresa', nav4: 'Panell VeriSol',
+    nav1: 'Productes', nav2: 'Mites', navGuide: 'Guia solar', navReto: 'Repte 21 dies', nav3: 'La meva Empresa', nav4: 'Panell VeriSol',
     govBtn: 'Neutralitat',
     v1Title: 'Passaport Solar',
     v1Sub: 'Consulta les proves, filtres, ressenyes verificades i limitacions reals de cada fotoprotector.',
@@ -1025,6 +1026,7 @@ export default function App() {
             <button type="button" class={`nav-btn ${view === 'pasaporte' ? 'active' : ''}`} onClick={() => setView('pasaporte')}>{t.nav1}</button>
             <button type="button" class={`nav-btn ${view === 'verificador' ? 'active' : ''}`} onClick={() => setView('verificador')}>{t.nav2}</button>
             <button type="button" class={`nav-btn ${view === 'guia' ? 'active' : ''}`} onClick={() => setView('guia')}>{t.navGuide}</button>
+            <button type="button" class={`nav-btn ${view === 'reto' ? 'active' : ''}`} onClick={() => setView('reto')}>{t.navReto}</button>
             {currentUser?.role === 'company' && (
               <button type="button" class={`nav-btn ${view === 'b2b' ? 'active' : ''}`} onClick={() => setView('b2b')}>
                 {t.nav3} ({currentUser.company_name})
@@ -1637,6 +1639,9 @@ export default function App() {
           );
         })()}
 
+        {/* VISTA 2C: SUN CHALLENGE · RETO 21 DÍAS */}
+        {view === 'reto' && <SunChallengeView currentUser={currentUser} />}
+
         {/* VISTA 3: PANEL PRIVADO DE EMPRESA (SOLO SU PROPIA EMPRESA) */}
         {view === 'b2b' && currentUser?.role === 'company' && (() => {
           const pendingCount = companyReports.filter((r) => !r.company_reply).length;
@@ -2161,7 +2166,7 @@ export default function App() {
         </div>
       </footer>
 
-      <nav class={`mobile-nav ${currentUser?.role === 'company' || isVeriSolStaff ? 'cols-4' : 'cols-3'}`}>
+      <nav class={`mobile-nav ${currentUser?.role === 'company' || isVeriSolStaff ? 'cols-5' : 'cols-4'}`}>
         <button type="button" class={`m-nav-btn ${view === 'pasaporte' ? 'active' : ''}`} onClick={() => setView('pasaporte')}>
           <span class="m-nav-pill" aria-hidden="true">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
@@ -2185,6 +2190,14 @@ export default function App() {
             </svg>
           </span>
           <span>{t.navGuide}</span>
+        </button>
+        <button type="button" class={`m-nav-btn ${view === 'reto' ? 'active' : ''}`} onClick={() => setView('reto')}>
+          <span class="m-nav-pill" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4zM7 6H4a2 2 0 0 0 0 4h3M17 6h3a2 2 0 0 1 0 4h-3" />
+            </svg>
+          </span>
+          <span>Reto 21d</span>
         </button>
         {currentUser?.role === 'company' && (
           <button type="button" class={`m-nav-btn ${view === 'b2b' ? 'active' : ''}`} onClick={() => setView('b2b')}>

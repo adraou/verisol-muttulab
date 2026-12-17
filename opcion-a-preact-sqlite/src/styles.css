@@ -2055,6 +2055,7 @@ input[type="range"] {
 .mobile-nav.cols-2 { grid-template-columns: repeat(2, 1fr); }
 .mobile-nav.cols-3 { grid-template-columns: repeat(3, 1fr); }
 .mobile-nav.cols-4 { grid-template-columns: repeat(4, 1fr); }
+.mobile-nav.cols-5 { grid-template-columns: repeat(5, 1fr); }
 
 .script-head {
   display: flex;
@@ -2761,6 +2762,171 @@ input[type="range"] {
     padding: 7px 9px;
     min-height: 34px;
   }
+}
+
+/* Sun Challenge · Reto 21 días */
+.challenge-hero {
+  margin-bottom: 20px;
+}
+
+.ch-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.ch-score-box {
+  background: var(--petrol);
+  color: #FFFFFF;
+  border-radius: 14px;
+  padding: 12px 18px;
+  text-align: center;
+  min-width: 112px;
+}
+
+[data-theme="dark"] .ch-score-box {
+  color: #10201F;
+}
+
+.ch-score-box strong {
+  display: block;
+  font-size: 1.55rem;
+  font-weight: 800;
+  line-height: 1.05;
+  font-variant-numeric: tabular-nums;
+}
+
+.ch-score-box span {
+  font-size: 0.74rem;
+  opacity: 0.9;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.ch-progress-wrap {
+  margin-top: 14px;
+}
+
+.ch-progress-head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.8rem;
+  color: var(--muted);
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.ch-question {
+  font-size: 1.02rem;
+  font-weight: 600;
+  color: var(--ink);
+  margin: 4px 0 14px;
+  line-height: 1.4;
+}
+
+.ch-options {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.ch-opt-btn {
+  width: 100%;
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  text-align: left;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 0.9rem;
+  line-height: 1.4;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.ch-opt-btn:hover:not(:disabled) {
+  border-color: var(--petrol);
+  background: var(--petrol-soft);
+}
+
+.ch-opt-letter {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--surface-soft);
+  border: 1px solid var(--border-strong);
+  color: var(--ink);
+  font-weight: 700;
+  font-size: 0.8rem;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.ch-opt-btn.is-correct {
+  border-color: var(--sage);
+  background: var(--sage-soft);
+}
+
+.ch-opt-btn.is-correct .ch-opt-letter {
+  background: var(--sage);
+  border-color: var(--sage);
+  color: #FFFFFF;
+}
+
+.ch-opt-btn.is-wrong {
+  border-color: var(--amber);
+  background: var(--amber-bg);
+}
+
+.badges-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 12px;
+}
+
+.badge-card {
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  opacity: 0.65;
+}
+
+.badge-card.unlocked {
+  background: var(--surface);
+  border-color: var(--petrol);
+  opacity: 1;
+}
+
+.badge-card strong {
+  font-size: 0.95rem;
+  color: var(--ink);
+}
+
+.rank-me-row {
+  background: var(--petrol-soft) !important;
+}
+
+.reward-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding: 14px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--surface-soft);
 }
 
 @media (max-width: 640px) {
