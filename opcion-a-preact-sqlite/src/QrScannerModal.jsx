@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from 'preact/hooks';
 import jsQR from 'jsqr';
+import { UI } from './i18n.js';
 
 function matchProductFromQr(rawCode, products) {
   const code = String(rawCode || '').trim();
@@ -29,7 +30,8 @@ function matchProductFromQr(rawCode, products) {
   ) || null;
 }
 
-export default function QrScannerModal({ open, onClose, products, onSelectProduct, onOpenShareCard }) {
+export default function QrScannerModal({ open, onClose, products, onSelectProduct, onOpenShareCard, lang = 'es' }) {
+  const t = UI[lang] || UI.es;
   const videoRef = useRef(null);
   const canvasRef = useRef(null);
   const streamRef = useRef(null);
@@ -161,15 +163,15 @@ export default function QrScannerModal({ open, onClose, products, onSelectProduc
       <div class="modal-card share-modal-card">
         <div class="modal-head">
           <div>
-            <h2>Escanear QR del producto</h2>
-            <small class="muted">Comprueba el envase con la cámara, sube una foto del QR o prueba un código.</small>
+            <h2>{t.qrModalTitle}</h2>
+            <small class="muted">{t.qrModalSub}</small>
           </div>
           <button type="button" class="icon-btn" onClick={onClose} aria-label="Cerrar">✕</button>
         </div>
 
         {foundProduct ? (
           <div class="qr-found-box">
-            <span class="tag tag-petrol">Producto verificado en VeriSol</span>
+            <span class="tag tag-petrol">{t.qrVerified}</span>
             <div class="qr-found-row">
               {foundProduct.imageUrl && <img src={foundProduct.imageUrl} alt={foundProduct.name} />}
               <div>
@@ -180,13 +182,13 @@ export default function QrScannerModal({ open, onClose, products, onSelectProduc
             </div>
             <div class="action-row" style={{ marginTop: '14px' }}>
               <button type="button" class="btn btn-primary btn-sm" onClick={() => { onSelectProduct(foundProduct.id); onClose(); }}>
-                Ver ficha completa
+                {t.qrViewFull}
               </button>
               <button type="button" class="btn btn-secondary btn-sm" onClick={() => { onOpenShareCard(foundProduct.id); onClose(); }}>
-                Ver tarjeta compartible
+                {t.qrViewCard}
               </button>
               <button type="button" class="btn btn-outline btn-sm" onClick={() => { setFoundProduct(null); setStatusMsg(''); }}>
-                Escanear otro
+                {t.qrScanOther}
               </button>
             </div>
           </div>
@@ -205,11 +207,11 @@ export default function QrScannerModal({ open, onClose, products, onSelectProduc
                     <path d="M4 7V4h3M17 4h3v3M20 17v3h-3M7 20H4v-3" />
                     <rect x="8" y="8" width="8" height="8" rx="1" />
                   </svg>
-                  <p>Apunta al código QR del envase solar</p>
+                  <p>{t.qrPointHint}</p>
                   <div class="action-row" style={{ marginTop: '6px', justifyContent: 'center' }}>
-                    <button type="button" class="btn btn-primary btn-sm" onClick={startCamera}>Abrir cámara</button>
+                    <button type="button" class="btn btn-primary btn-sm" onClick={startCamera}>{t.qrOpenCam}</button>
                     <label class="btn btn-outline btn-sm" style={{ cursor: 'pointer' }}>
-                      Subir foto QR
+                      {t.qrUploadImg}
                       <input type="file" accept="image/*" onChange={handleImageUpload} style={{ display: 'none' }} />
                     </label>
                   </div>
@@ -219,26 +221,26 @@ export default function QrScannerModal({ open, onClose, products, onSelectProduc
 
             {cameraActive && (
               <div class="action-row" style={{ marginTop: '10px', justifyContent: 'space-between' }}>
-                <small class="muted">Enfoca el QR dentro del recuadro…</small>
-                <button type="button" class="btn btn-outline btn-sm" onClick={stopCamera}>Detener cámara</button>
+                <small class="muted">{t.qrFocusHint}</small>
+                <button type="button" class="btn btn-outline btn-sm" onClick={stopCamera}>{t.qrStopCam}</button>
               </div>
             )}
 
             {statusMsg && <p class="live-status" style={{ marginTop: '10px' }}>{statusMsg}</p>}
-            {lastRaw && !foundProduct && <small class="muted">Leído: {lastRaw}</small>}
+            {lastRaw && !foundProduct && <small class="muted">{lastRaw}</small>}
 
             <form onSubmit={handleManualSubmit} class="qr-manual-row">
               <input
                 type="text"
                 value={manualCode}
                 onInput={(e) => setManualCode(e.target.value)}
-                placeholder="O escribe código / enlace (ej. P-01, ISDIN, Heliocare…)"
+                placeholder={t.qrManualPh}
               />
-              <button type="submit" class="btn btn-outline btn-sm">Buscar</button>
+              <button type="submit" class="btn btn-outline btn-sm">{t.searchBtn}</button>
             </form>
 
             <div class="qr-quick-demo">
-              <span class="scan-label" style={{ marginBottom: '6px' }}>Simular escaneo rápido</span>
+              <span class="scan-label" style={{ marginBottom: '6px' }}>{t.qrSimTitle}</span>
               <div class="filter-pills">
                 {products.slice(0, 6).map((p) => (
                   <button key={p.id} type="button" class="filter-pill" onClick={() => handleDecodedValue(p.id)}>

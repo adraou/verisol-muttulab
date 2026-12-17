@@ -3,6 +3,7 @@ import QRCode from 'qrcode';
 import { apiFetch } from './api.js';
 import QrScannerModal from './QrScannerModal.jsx';
 import SunChallengeView from './SunChallengeView.jsx';
+import { detectSystemLang, UI, localizeMyth, localizeProduct } from './i18n.js';
 
 function normAssetUrl(u) {
   if (!u) return '';
@@ -404,8 +405,17 @@ function compressImageToDataUrl(file) {
 export default function App() {
   const [view, setView] = useState('pasaporte');
   const [socialOrigin, setSocialOrigin] = useState('');
-  const [lang, setLang] = useState('es');
+  const [lang, setLangState] = useState(detectSystemLang);
   const [theme, setTheme] = useState('light');
+
+  function setLang(next) {
+    setLangState(next);
+    try { localStorage.setItem('verisol_lang', next); } catch { /* ignore */ }
+  }
+
+  useEffect(() => {
+    document.documentElement.lang = lang;
+  }, [lang]);
   const [govOpen, setGovOpen] = useState(false);
   const [authOpen, setAuthOpen] = useState(false);
   const [qrScanOpen, setQrScanOpen] = useState(false);
@@ -823,8 +833,11 @@ export default function App() {
     refreshAccounts();
   }
 
-  const t = I18N[lang];
-  const activeProd = products.find((p) => p.id === activeProdId) || products[0];
+  const t = UI[lang] || UI.es;
+  const localizedProducts = useMemo(() => products.map((p) => localizeProduct(p, lang)), [products, lang]);
+  const localizedMyths = useMemo(() => myths.map((m) => localizeMyth(m, lang)), [myths, lang]);
+  const activeProd = localizedProducts.find((p) => p.id === activeProdId) || localizedProducts[0];
+  const activeMythLoc = useMemo(() => localizeMyth(activeMyth, lang), [activeMyth, lang]);
   const auditFindings = useMemo(() => CLAIM_RULES.filter((r) => r.regex.test(b2bClaims)), [b2bClaims]);
   const b2bBrand = currentUser?.company_name || 'Solara Derm';
   const isVeriSolStaff = Boolean(currentUser && ['admin', 'manager'].includes(currentUser.role));
@@ -992,10 +1005,10 @@ export default function App() {
 
   function buildSharePayload() {
     if (!activeProd) return { text: '', url: window.location.href };
-    const myth = myths.find((m) => m.id === shareMythId) || myths[0];
+    const myth = localizedMyths.find((m) => m.id === shareMythId) || localizedMyths[0];
     const baseUrl = window.location.href.split('?')[0].split('#')[0];
     const url = `${baseUrl}?product=${encodeURIComponent(activeProd.id)}`;
-    const text = `Bulo: ${myth?.label || ''}\nVeredicto VeriSol: ${myth?.verdict || ''}\n\nFicha verificada (${activeProd.name} · ${activeProd.spf}): ${url}\nSíguenos en redes: Instagram @muttulab · TikTok @muttulab · Facebook /muttulab`;
+    const text = `${myth?.label || ''}\n${t.verdict}: ${myth?.verdict || ''}\n\n${activeProd.name} (${activeProd.spf}): ${url}\n${t.followUs} Instagram @muttulab · TikTok @muttulab · Facebook /muttulab`;
     return { text, url, myth };
   }
 
@@ -1078,15 +1091,15 @@ export default function App() {
           </nav>
 
           <div class="header-utils">
-            <button type="button" class="qr-scan-btn" onClick={() => setQrScanOpen(true)} title="Escanear código QR del producto" aria-label="Escanear QR">
+            <button type="button" class="qr-scan-btn" onClick={() => setQrScanOpen(true)} title={t.scanQr} aria-label={t.scanQr}>
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
                 <path d="M4 7V4h3M17 4h3v3M20 17v3h-3M7 20H4v-3" /><rect x="9" y="9" width="6" height="6" />
               </svg>
-              <span>Escanear QR</span>
+              <span>{t.scanQr}</span>
             </button>
             <button type="button" class="account-pill" onClick={() => { setAuthError(''); setAuthSuccess(''); setAuthOpen(true); }}>
               <span class={`role-dot role-${currentUser ? currentUser.role : 'consumer'}`} />
-              <span>{currentUser ? currentUser.name : 'Acceso'}</span>
+              <span>{currentUser ? currentUser.name : t.access}</span>
             </button>
           </div>
         </div>
@@ -1144,9 +1157,9 @@ export default function App() {
                       type="button"
                       class="passport-qr-dl"
                       onClick={() => downloadProductQrSvg(activeProd.id, activeProd.id, 'passport', () => {})}
-                      title="Descargar código QR del producto en SVG"
+                      title={t.downloadQr}
                     >
-                      Descargar QR
+                      {t.downloadQr}
                     </button>
                   </div>
                   <div class="spf-medallion">
@@ -1158,10 +1171,10 @@ export default function App() {
 
               <div class="subtabs">
                 {[
-                  ['resumen', 'Resumen'],
-                  ['resenas', `Reseñas (${prodReviews.length})`],
-                  ['filtros', 'Filtros y datos'],
-                  ['comparar', 'Comparar']
+                  ['resumen', t.tabSummary],
+                  ['resenas', `${t.tabReviews} (${prodReviews.length})`],
+                  ['filtros', t.tabFilters],
+                  ['comparar', t.tabCompare]
                 ].map(([tb, lbl]) => (
                   <button key={tb} type="button" class={`subtab ${ppTab === tb ? 'active' : ''}`} onClick={() => setPpTab(tb)}>{lbl}</button>
                 ))}
@@ -1173,31 +1186,31 @@ export default function App() {
                     {currentUser && ['pharmacist', 'admin', 'manager'].includes(currentUser.role) && (
                       <label class="toggle-chip">
                         <input type="checkbox" checked={pharmMode} onChange={(e) => setPharmMode(e.target.checked)} />
-                        <span>Vista farmacia</span>
+                        <span>{t.pharmacyView}</span>
                       </label>
                     )}
                     <div class="action-row" style={{ marginTop: 0 }}>
                       {currentUser?.role !== 'company' && (
                         <button type="button" class="btn btn-outline btn-sm" onClick={() => { setPpTab('resenas'); setShowReviewForm(true); }}>
-                          Valorar o reportar
+                          {t.rateOrReport}
                         </button>
                       )}
                       <button type="button" class="btn btn-primary btn-sm" onClick={() => openShareModal('callo')}>
-                        Compartir tarjeta
+                        {t.shareCard}
                       </button>
                     </div>
                   </div>
 
                   {pharmMode && (
                     <div class="pharmacy-panel">
-                      <strong>Ficha rápida de mostrador</strong>
+                      <strong>{t.pharmacyCard}</strong>
                       <ul>{(activeProd.pharmacy || []).map((line, i) => <li key={i}>{line}</li>)}</ul>
                     </div>
                   )}
 
                   <div class="honesty-grid">
-                    <div class="honesty-box honesty-does"><h3>Qué sí hace</h3><ul>{activeProd.does.map((d, i) => <li key={i}>{d}</li>)}</ul></div>
-                    <div class="honesty-box honesty-doesnot"><h3>Qué no hace</h3><ul>{activeProd.doesNot.map((d, i) => <li key={i}>{d}</li>)}</ul></div>
+                    <div class="honesty-box honesty-does"><h3>{t.doesTitle}</h3><ul>{activeProd.does.map((d, i) => <li key={i}>{d}</li>)}</ul></div>
+                    <div class="honesty-box honesty-doesnot"><h3>{t.doesNotTitle}</h3><ul>{activeProd.doesNot.map((d, i) => <li key={i}>{d}</li>)}</ul></div>
                   </div>
 
                   <div class="tests-grid">
@@ -1208,7 +1221,7 @@ export default function App() {
 
                   {activeProd.sensory && (
                     <div class="sensory-card">
-                      <span class="scan-label">Perfil sensorial</span>
+                      <span class="scan-label">{t.sensoryTitle}</span>
                       <div class="sensory-grid">
                         {activeProd.sensory.map((s, i) => (
                           <div key={i} class="sensory-item">
@@ -1227,15 +1240,15 @@ export default function App() {
                 <div>
                   <div class="section-toolbar">
                     <div>
-                      <h3>Reseñas e incidencias ({prodReviews.length})</h3>
-                      <small class="muted">Registro inmutable: las marcas solo pueden responder debajo del comentario.</small>
+                      <h3>{t.reviewsTitle} ({prodReviews.length})</h3>
+                      <small class="muted">{t.reviewsImmutable}</small>
                     </div>
                     {currentUser?.role !== 'company' ? (
                       <button type="button" class="btn btn-primary btn-sm" onClick={() => setShowReviewForm((v) => !v)}>
-                        {showReviewForm ? 'Cerrar formulario' : '+ Añadir reseña'}
+                        {showReviewForm ? t.closeForm : t.addReview}
                       </button>
                     ) : (
-                      <span class="tag tag-amber">Solo respuesta desde Mi Empresa</span>
+                      <span class="tag tag-amber">{t.replyFromB2b}</span>
                     )}
                   </div>
 
@@ -1365,13 +1378,13 @@ export default function App() {
                   </div>
                   <div class="translator-box">
                     <div class="translator-head">
-                      <h3>Peligro teórico vs. riesgo real</h3>
+                      <h3>{t.riskTitle}</h3>
                       <div class="segmented">
-                        <button type="button" class={`seg-btn ${riskMode === 'peligro' ? 'active' : ''}`} onClick={() => setRiskMode('peligro')}>Ingrediente aislado</button>
-                        <button type="button" class={`seg-btn ${riskMode === 'riesgo' ? 'active' : ''}`} onClick={() => setRiskMode('riesgo')}>En fórmula UE</button>
+                        <button type="button" class={`seg-btn ${riskMode === 'peligro' ? 'active' : ''}`} onClick={() => setRiskMode('peligro')}>{t.riskIso}</button>
+                        <button type="button" class={`seg-btn ${riskMode === 'riesgo' ? 'active' : ''}`} onClick={() => setRiskMode('riesgo')}>{t.riskEu}</button>
                       </div>
                     </div>
-                    <p>{RISK_TRANSLATOR[riskMode]}</p>
+                    <p>{riskMode === 'peligro' ? t.riskIsoText : t.riskEuText}</p>
                   </div>
                   <div class="usage-grid">
                     {activeProd.usage.map((u, i) => <div key={i} class="usage-tile"><strong>{u.title}</strong><p>{u.text}</p></div>)}
@@ -1433,7 +1446,7 @@ export default function App() {
         )}
 
         {/* VISTA 2: MITOS (2 SUBPESTAÑAS LIMPIAS: VERIFICADOR | OBSERVATORIO) */}
-        {view === 'verificador' && activeMyth && (
+        {view === 'verificador' && activeMythLoc && (
           <section class="app-view active">
             <div class="view-header">
               <h1>{t.v2Title}</h1>
@@ -1442,10 +1455,10 @@ export default function App() {
 
             <div class="subtabs" style={{ marginBottom: '20px' }}>
               <button type="button" class={`subtab ${mythSubTab === 'verificador' ? 'active' : ''}`} onClick={() => setMythSubTab('verificador')}>
-                Verificador
+                {t.tabVerifier}
               </button>
               <button type="button" class={`subtab ${mythSubTab === 'observatorio' ? 'active' : ''}`} onClick={() => setMythSubTab('observatorio')}>
-                Observatorio global ({globalReports.length})
+                {t.tabObservatory} ({globalReports.length})
               </button>
             </div>
 
@@ -1453,17 +1466,17 @@ export default function App() {
               <div class="myth-split">
                 <div class="card">
                   <div class="input-action-row" style={{ marginBottom: '12px' }}>
-                    <input type="search" value={mythQuery} onInput={(e) => setMythQuery(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && handleVerifySearch()} placeholder="Busca un mito o pega un titular..." />
-                    <button type="button" class="btn btn-primary btn-sm" onClick={handleVerifySearch}>Buscar</button>
+                    <input type="search" value={mythQuery} onInput={(e) => setMythQuery(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && handleVerifySearch()} placeholder={t.searchMythPh} />
+                    <button type="button" class="btn btn-primary btn-sm" onClick={handleVerifySearch}>{t.searchBtn}</button>
                   </div>
                   <div class="segmented" style={{ marginBottom: '12px', width: '100%' }}>
-                    <button type="button" class={`seg-btn ${mythCat === 'all' ? 'active' : ''}`} onClick={() => setMythCat('all')}>Todos</button>
-                    <button type="button" class={`seg-btn ${mythCat === 'redes' ? 'active' : ''}`} onClick={() => setMythCat('redes')}>Redes</button>
-                    <button type="button" class={`seg-btn ${mythCat === 'compras' ? 'active' : ''}`} onClick={() => setMythCat('compras')}>Reseñas</button>
+                    <button type="button" class={`seg-btn ${mythCat === 'all' ? 'active' : ''}`} onClick={() => setMythCat('all')}>{t.all}</button>
+                    <button type="button" class={`seg-btn ${mythCat === 'redes' ? 'active' : ''}`} onClick={() => setMythCat('redes')}>{t.redes}</button>
+                    <button type="button" class={`seg-btn ${mythCat === 'compras' ? 'active' : ''}`} onClick={() => setMythCat('compras')}>{t.resenas}</button>
                   </div>
                   <div class="myth-list">
-                    {myths.filter((m) => mythCat === 'all' || (m.category || 'redes') === mythCat).map((m) => (
-                      <button key={m.id} type="button" class={`myth-list-item ${activeMyth.id === m.id ? 'active' : ''}`} onClick={() => { setActiveMyth(m); setWaMsg(''); }}>
+                    {localizedMyths.filter((m) => mythCat === 'all' || (m.category || 'redes') === mythCat).map((m) => (
+                      <button key={m.id} type="button" class={`myth-list-item ${activeMythLoc.id === m.id ? 'active' : ''}`} onClick={() => { setActiveMyth(m); setWaMsg(''); }}>
                         {mythCat === 'all' && <small>{m.badge}</small>}
                         <span>{m.label}</span>
                       </button>
@@ -1473,18 +1486,18 @@ export default function App() {
 
                 <article class="card">
                   <div class="vo-head">
-                    <span class="tag tag-amber">{activeMyth.badge}</span>
-                    <h2>{activeMyth.label}</h2>
+                    <span class="tag tag-amber">{activeMythLoc.badge}</span>
+                    <h2>{activeMythLoc.label}</h2>
                   </div>
                   <div class="four-cards">
-                    <div class="scan-card scan-verdict"><span class="scan-label">Veredicto</span><p>{activeMyth.verdict}</p></div>
-                    <div class="scan-card scan-evidence"><span class="scan-label">Evidencia</span><p>{activeMyth.evidence}</p></div>
-                    <div class="scan-card scan-caution"><span class="scan-label">Por qué engaña</span><p>{activeMyth.technique}</p></div>
-                    <div class="scan-card scan-caution"><span class="scan-label">Interés detrás</span><p>{activeMyth.incentive}</p></div>
+                    <div class="scan-card scan-verdict"><span class="scan-label">{t.verdict}</span><p>{activeMythLoc.verdict}</p></div>
+                    <div class="scan-card scan-evidence"><span class="scan-label">{t.evidence}</span><p>{activeMythLoc.evidence}</p></div>
+                    <div class="scan-card scan-caution"><span class="scan-label">{t.whyMisleads}</span><p>{activeMythLoc.technique}</p></div>
+                    <div class="scan-card scan-caution"><span class="scan-label">{t.interestBehind}</span><p>{activeMythLoc.incentive}</p></div>
                   </div>
                   <div class="action-row">
-                    <button type="button" class="btn btn-primary btn-sm" onClick={() => openShareModal(activeMyth.id)}>Compartir tarjeta</button>
-                    <button type="button" class="btn btn-outline btn-sm" onClick={() => { navigator.clipboard?.writeText(`${activeMyth.label}\nVeredicto: ${activeMyth.verdict}`); setWaMsg('Texto copiado.'); }}>Copiar texto</button>
+                    <button type="button" class="btn btn-primary btn-sm" onClick={() => openShareModal(activeMythLoc.id)}>{t.shareCard}</button>
+                    <button type="button" class="btn btn-outline btn-sm" onClick={() => { navigator.clipboard?.writeText(`${activeMythLoc.label}\n${t.verdict}: ${activeMythLoc.verdict}`); setWaMsg(t.textCopied); }}>{t.copyText}</button>
                     {waMsg && <span class="live-status" style={{ margin: 0 }}>{waMsg}</span>}
                   </div>
                 </article>
@@ -1495,13 +1508,13 @@ export default function App() {
               <article class="card">
                 <div class="section-toolbar">
                   <div>
-                    <h2>Observatorio global anonimizado</h2>
-                    <small class="muted">Reportes públicos sin exponer marca ni producto.</small>
+                    <h2>{t.obsTitle}</h2>
+                    <small class="muted">{t.obsSub}</small>
                   </div>
                   <div class="filter-pills">
                     {['all', 'Bulo en redes', 'Tolerancia / Ojos', 'Textura / Bolitas', 'Duda de uso'].map((cat) => (
                       <button key={cat} type="button" class={`filter-pill ${obsFilter === cat ? 'active' : ''}`} onClick={() => setObsFilter(cat)}>
-                        {cat === 'all' ? `Todos (${globalReports.length})` : cat}
+                        {cat === 'all' ? `${t.all} (${globalReports.length})` : cat}
                       </button>
                     ))}
                   </div>
@@ -1510,12 +1523,12 @@ export default function App() {
                   <table class="data-table">
                     <thead>
                       <tr>
-                        <th>Categoría</th>
-                        <th>Perfil</th>
-                        <th>Tipo de piel</th>
-                        <th>Valoración</th>
-                        <th>Incidencia / bulo reportado</th>
-                        <th>Estado</th>
+                        <th>{t.colCat}</th>
+                        <th>{t.colProfile}</th>
+                        <th>{t.colSkin}</th>
+                        <th>{t.colRating}</th>
+                        <th>{t.colReport}</th>
+                        <th>{t.colStatus}</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -1523,12 +1536,12 @@ export default function App() {
                         .filter((r) => obsFilter === 'all' || r.category === obsFilter)
                         .map((r) => (
                           <tr key={r.id}>
-                            <td class="col-nowrap" data-label="Categoría"><span class="tag tag-amber">{r.category}</span></td>
-                            <td class="col-nowrap" data-label="Perfil">{r.author_role === 'pharmacist' ? 'Farmacia' : 'Consumidor'}</td>
-                            <td class="col-nowrap" data-label="Tipo de piel">{r.skin_type}</td>
-                            <td class="col-nowrap" data-label="Valoración"><Stars value={r.rating} /></td>
-                            <td class="col-text" data-label="Incidencia / bulo">{r.comment}</td>
-                            <td class="col-nowrap" data-label="Estado"><span class={`tag ${r.has_reply ? 'tag-petrol' : 'tag-soft'}`}>{r.has_reply ? 'Respondido' : 'Pendiente'}</span></td>
+                            <td class="col-nowrap" data-label={t.colCat}><span class="tag tag-amber">{r.category}</span></td>
+                            <td class="col-nowrap" data-label={t.colProfile}>{r.author_role === 'pharmacist' ? t.pharmacyShort : t.consumerRole}</td>
+                            <td class="col-nowrap" data-label={t.colSkin}>{r.skin_type}</td>
+                            <td class="col-nowrap" data-label={t.colRating}><Stars value={r.rating} /></td>
+                            <td class="col-text" data-label={t.colReport}>{r.comment}</td>
+                            <td class="col-nowrap" data-label={t.colStatus}><span class={`tag ${r.has_reply ? 'tag-petrol' : 'tag-soft'}`}>{r.has_reply ? t.replied : t.pending}</span></td>
                           </tr>
                         ))}
                     </tbody>
@@ -1725,7 +1738,7 @@ export default function App() {
         })()}
 
         {/* VISTA 2C: SUN CHALLENGE · RETO 21 DÍAS */}
-        {view === 'reto' && <SunChallengeView currentUser={currentUser} socialOrigin={socialOrigin} />}
+        {view === 'reto' && <SunChallengeView currentUser={currentUser} socialOrigin={socialOrigin} lang={lang} />}
 
         {/* VISTA 3: PANEL PRIVADO DE EMPRESA (SOLO SU PROPIA EMPRESA) */}
         {view === 'b2b' && currentUser?.role === 'company' && (() => {
@@ -2371,7 +2384,7 @@ export default function App() {
               <path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4zM7 6H4a2 2 0 0 0 0 4h3M17 6h3a2 2 0 0 1 0 4h-3" />
             </svg>
           </span>
-          <span>Reto 21d</span>
+          <span>{t.navRetoMob}</span>
         </button>
         {currentUser?.role === 'company' && (
           <button type="button" class={`m-nav-btn ${view === 'b2b' ? 'active' : ''}`} onClick={() => setView('b2b')}>
@@ -2400,13 +2413,13 @@ export default function App() {
         <div class="modal-backdrop" onClick={(e) => e.target === e.currentTarget && setAuthOpen(false)}>
           <div class="modal-card share-modal-card">
             <div class="modal-head">
-              <h2>Acceso y cuentas</h2>
+              <h2>{t.authTitle}</h2>
               <button type="button" class="icon-btn" onClick={() => setAuthOpen(false)} aria-label="Cerrar">✕</button>
             </div>
 
             <div class="segmented" style={{ marginBottom: '16px' }}>
-              <button type="button" class={`seg-btn ${authMode === 'login' ? 'active' : ''}`} onClick={() => { setAuthMode('login'); setAuthError(''); }}>Iniciar sesión</button>
-              <button type="button" class={`seg-btn ${authMode === 'register' ? 'active' : ''}`} onClick={() => { setAuthMode('register'); setAuthError(''); }}>Crear cuenta (Farmacia / Empresa)</button>
+              <button type="button" class={`seg-btn ${authMode === 'login' ? 'active' : ''}`} onClick={() => { setAuthMode('login'); setAuthError(''); }}>{t.loginTab}</button>
+              <button type="button" class={`seg-btn ${authMode === 'register' ? 'active' : ''}`} onClick={() => { setAuthMode('register'); setAuthError(''); }}>{t.registerTab}</button>
             </div>
 
             {authError && <div class="auditor-box auditor-warn" style={{ marginBottom: '12px' }}>{authError}</div>}
@@ -2523,13 +2536,13 @@ export default function App() {
         <div class="modal-backdrop" onClick={(e) => e.target === e.currentTarget && setShareCardOpen(false)}>
           <div class="modal-card share-modal-card">
             <div class="modal-head">
-              <h2>Compartir tarjeta</h2>
+              <h2>{t.shareModalTitle}</h2>
               <button type="button" class="icon-btn" onClick={() => setShareCardOpen(false)}>✕</button>
             </div>
             <div class="control-group">
-              <label class="field-label">Mito al que responde</label>
+              <label class="field-label">{t.mythRespondsTo}</label>
               <select value={shareMythId} onChange={(e) => setShareMythId(e.target.value)}>
-                {myths.map((m) => <option key={m.id} value={m.id}>{m.label}</option>)}
+                {localizedMyths.map((m) => <option key={m.id} value={m.id}>{m.label}</option>)}
               </select>
             </div>
             {(() => {
@@ -2546,7 +2559,7 @@ export default function App() {
                   </div>
                   {sm && (
                     <div class="sp-myth" style={{ marginTop: '16px', marginBottom: '0' }}>
-                      <span class="sp-myth-kicker">Bulo en redes · Qué dice la evidencia</span>
+                      <span class="sp-myth-kicker">{t.cardMythKicker}</span>
                       <p class="sp-myth-title" style={{ fontStyle: 'normal', fontWeight: 700, fontSize: '0.96rem', color: '#1F261A' }}>{sm.label}</p>
                       <p class="sp-myth-verdict">{sm.verdict}</p>
                       <small>{sm.evidence}</small>
@@ -2557,16 +2570,16 @@ export default function App() {
                     <div><span class="sp-spf-pill">{activeProd.spf}</span><h3>{activeProd.name}</h3><p class="sp-meta">{activeProd.scenario} · {activeProd.texture}</p></div>
                   </div>
                   <div class="sp-split">
-                    <div class="sp-yes"><strong>Qué sí hace</strong><p>{activeProd.does?.[0]}</p></div>
-                    <div class="sp-no"><strong>Qué no hace</strong><p>{activeProd.doesNot?.[0]}</p></div>
+                    <div class="sp-yes"><strong>{t.doesTitle}</strong><p>{activeProd.does?.[0]}</p></div>
+                    <div class="sp-no"><strong>{t.doesNotTitle}</strong><p>{activeProd.doesNot?.[0]}</p></div>
                   </div>
                   <div class="sp-footer">
                     <div class="sp-footer-qr-wrap">
                       <div class="sp-footer-meta">
-                        <strong>Ficha completa del producto</strong>
+                        <strong>{t.cardFullSheet}</strong>
                         <a href={url} target="_blank" rel="noopener noreferrer" class="sp-footer-link">{cleanUrl}</a>
                         <div class="sp-footer-social">
-                          <strong>Síguenos:</strong> IG @muttulab · TikTok @muttulab · FB /muttulab
+                          <strong>{t.followUs}</strong> IG @muttulab · TikTok @muttulab · FB /muttulab
                         </div>
                       </div>
                       <div class="sp-qr-col">
@@ -2585,9 +2598,9 @@ export default function App() {
               return (
                 <div class="share-sections">
                   <div class="share-block">
-                    <span class="share-block-title">Compartir como imagen o en redes</span>
+                    <span class="share-block-title">{t.shareImageBlock}</span>
                     <div class="social-share-row">
-                      <button type="button" class="btn btn-primary btn-sm" onClick={handleNativeShareCard}>Compartir imagen</button>
+                      <button type="button" class="btn btn-primary btn-sm" onClick={handleNativeShareCard}>{t.shareImageBtn}</button>
                       <a href={`https://wa.me/?text=${encText}`} target="_blank" rel="noopener noreferrer" class="social-btn social-btn-wa">WhatsApp</a>
                       <a href={`https://t.me/share/url?url=${encUrl}&text=${encText}`} target="_blank" rel="noopener noreferrer" class="social-btn social-btn-tg">Telegram</a>
                       <a href={`https://twitter.com/intent/tweet?text=${encText}`} target="_blank" rel="noopener noreferrer" class="social-btn social-btn-x">X / Twitter</a>
@@ -2595,10 +2608,10 @@ export default function App() {
                     </div>
                   </div>
                   <div class="share-block">
-                    <span class="share-block-title">Descargar o copiar (Instagram Stories / TikTok)</span>
+                    <span class="share-block-title">{t.dlBlock}</span>
                     <div class="action-row" style={{ marginTop: 0 }}>
-                      <button type="button" class="btn btn-secondary btn-sm" onClick={handleDownloadSharePng}>Descargar imagen PNG</button>
-                      <button type="button" class="btn btn-outline btn-sm" onClick={handleCopyShareText}>Copiar texto y enlace</button>
+                      <button type="button" class="btn btn-secondary btn-sm" onClick={handleDownloadSharePng}>{t.dlPng}</button>
+                      <button type="button" class="btn btn-outline btn-sm" onClick={handleCopyShareText}>{t.copyTextLink}</button>
                     </div>
                   </div>
                 </div>
@@ -2613,7 +2626,8 @@ export default function App() {
       <QrScannerModal
         open={qrScanOpen}
         onClose={() => setQrScanOpen(false)}
-        products={products}
+        products={localizedProducts}
+        lang={lang}
         onSelectProduct={(pid) => { setActiveProdId(pid); setPpTab('resumen'); setView('pasaporte'); }}
         onOpenShareCard={(pid) => { setActiveProdId(pid); openShareModal('callo'); }}
       />
@@ -2622,13 +2636,13 @@ export default function App() {
       {govOpen && (
         <div class="modal-backdrop" onClick={(e) => e.target === e.currentTarget && setGovOpen(false)}>
           <div class="modal-card">
-            <div class="modal-head"><h2>Neutralidad</h2><button type="button" class="icon-btn" onClick={() => setGovOpen(false)}>✕</button></div>
+            <div class="modal-head"><h2>{t.govTitle}</h2><button type="button" class="icon-btn" onClick={() => setGovOpen(false)}>✕</button></div>
             <ol class="gov-rules">
-              <li><strong>Criterios fijos para todas las marcas</strong><span>Ninguna empresa puede ocultar el bloque «Qué no hace» ni ver los reportes privados de otra marca.</span></li>
-              <li><strong>Evidencia externa y normativa UE</strong><span>Basado en ensayos ISO 24444/24443, SCCS/CosIng y el Reglamento (UE) 655/2013.</span></li>
-              <li><strong>Observatorio global anonimizado</strong><span>Los reportes públicos en Mitos nunca exponen la marca ni el producto; solo las tendencias generales.</span></li>
+              <li><strong>{t.govR1T}</strong><span>{t.govR1D}</span></li>
+              <li><strong>{t.govR2T}</strong><span>{t.govR2D}</span></li>
+              <li><strong>{t.govR3T}</strong><span>{t.govR3D}</span></li>
             </ol>
-            <div class="modal-footer"><button type="button" class="btn btn-primary btn-sm" onClick={() => setGovOpen(false)}>Entendido</button></div>
+            <div class="modal-footer"><button type="button" class="btn btn-primary btn-sm" onClick={() => setGovOpen(false)}>{t.govClose}</button></div>
           </div>
         </div>
       )}
