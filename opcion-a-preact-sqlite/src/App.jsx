@@ -15,30 +15,30 @@ const I18N = {
     nav1: 'Productos', nav2: 'Mitos', navGuide: 'Guía solar', navReto: 'Reto 21 días', nav3: 'Mi Empresa', nav4: 'Panel VeriSol',
     govBtn: 'Neutralidad',
     v1Title: 'Pasaporte Solar',
-    v1Sub: 'Consulta las pruebas, filtros, reseñas verificadas y limitaciones reales de cada fotoprotector.',
-    v2Title: 'Mitos y bulos solares',
-    v2Sub: 'Contrasta titulares virales con evidencia científica y consulta las incidencias globales anonimizadas.',
-    vGuideTitle: 'Guía solar y comparador',
-    vGuideSub: 'Calcula tu dosis según el escenario real, activa un aviso de reaplicación o compara dos solares cara a cara.',
-    v3Title: 'Panel privado de empresa',
-    v3Sub: 'Gestiona exclusivamente los reportes y reseñas de tus productos, responde con rigor y genera códigos QR.',
-    v4Title: 'Panel de gestión VeriSol',
-    v4Sub: 'Moderación de reseñas, publicación de mitos oficiales y control de cuentas registradas.'
+    v1Sub: 'Qué hace, qué no hace y qué opinan los usuarios de cada solar.',
+    v2Title: 'Mitos solares',
+    v2Sub: 'Respuestas claras frente a bulos de redes y reseñas engañosas.',
+    vGuideTitle: 'Guía solar',
+    vGuideSub: 'Dosis recomendada según dónde estés y comparador de productos.',
+    v3Title: 'Mi Empresa',
+    v3Sub: 'Responde a las reseñas de tus productos y genera sus códigos QR.',
+    v4Title: 'Panel VeriSol',
+    v4Sub: 'Moderación de reseñas, mitos oficiales y gestión de cuentas.'
   },
   ca: {
     brandSub: 'by MuttuLab',
     nav1: 'Productes', nav2: 'Mites', navGuide: 'Guia solar', navReto: 'Repte 21 dies', nav3: 'La meva Empresa', nav4: 'Panell VeriSol',
     govBtn: 'Neutralitat',
     v1Title: 'Passaport Solar',
-    v1Sub: 'Consulta les proves, filtres, ressenyes verificades i limitacions reals de cada fotoprotector.',
-    v2Title: 'Mites i notícies falses',
-    v2Sub: 'Contrasta titulars virals amb evidència científica i consulta les incidències globals anonimitzades.',
-    vGuideTitle: 'Guia solar i comparador',
-    vGuideSub: 'Calcula la dosi segons l’escenari real, activa un avís de reaplicació o compara dos solars cara a cara.',
-    v3Title: 'Panell privat d’empresa',
-    v3Sub: 'Gestiona exclusivament els reportes i ressenyes dels teus productes, respon amb rigor i genera codis QR.',
-    v4Title: 'Panell de gestió VeriSol',
-    v4Sub: 'Moderació de ressenyes, publicació de mites oficials i control de comptes registrats.'
+    v1Sub: 'Què fa, què no fa i què opinen els usuaris de cada solar.',
+    v2Title: 'Mites solars',
+    v2Sub: 'Respostes clares davant notícies falses i ressenyes enganyoses.',
+    vGuideTitle: 'Guia solar',
+    vGuideSub: 'Dosi recomanada segons on siguis i comparador de productes.',
+    v3Title: 'La meva Empresa',
+    v3Sub: 'Respon a les ressenyes dels teus productes i genera codis QR.',
+    v4Title: 'Panell VeriSol',
+    v4Sub: 'Moderació de ressenyes, mites oficials i gestió de comptes.'
   }
 };
 
@@ -1034,7 +1034,7 @@ export default function App() {
             <button type="button" class={`nav-btn ${view === 'reto' ? 'active' : ''}`} onClick={() => setView('reto')}>{t.navReto}</button>
             {currentUser?.role === 'company' && (
               <button type="button" class={`nav-btn ${view === 'b2b' ? 'active' : ''}`} onClick={() => setView('b2b')}>
-                {t.nav3} ({currentUser.company_name})
+                {t.nav3}
               </button>
             )}
             {isVeriSolStaff && (
@@ -1169,6 +1169,11 @@ export default function App() {
                     </div>
                   )}
 
+                  <div class="honesty-grid">
+                    <div class="honesty-box honesty-does"><h3>Qué sí hace</h3><ul>{activeProd.does.map((d, i) => <li key={i}>{d}</li>)}</ul></div>
+                    <div class="honesty-box honesty-doesnot"><h3>Qué no hace</h3><ul>{activeProd.doesNot.map((d, i) => <li key={i}>{d}</li>)}</ul></div>
+                  </div>
+
                   <div class="tests-grid">
                     {activeProd.tests.map((x, i) => (
                       <div key={i} class="test-tile"><span>{x.label}</span><strong>{x.value}</strong><small>{x.note}</small></div>
@@ -1188,11 +1193,6 @@ export default function App() {
                       </div>
                     </div>
                   )}
-
-                  <div class="honesty-grid">
-                    <div class="honesty-box honesty-does"><h3>Qué sí hace</h3><ul>{activeProd.does.map((d, i) => <li key={i}>{d}</li>)}</ul></div>
-                    <div class="honesty-box honesty-doesnot"><h3>Qué no hace</h3><ul>{activeProd.doesNot.map((d, i) => <li key={i}>{d}</li>)}</ul></div>
-                  </div>
                 </div>
               )}
 

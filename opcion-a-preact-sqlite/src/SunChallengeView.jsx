@@ -285,8 +285,8 @@ export default function SunChallengeView({ currentUser, socialOrigin = '' }) {
   return (
     <section class="app-view active">
       <div class="view-header">
-        <h1>Sun Challenge · Reto 21 días</h1>
-        <p>Completa pequeñas misiones diarias de fotoprotección, activa tu recordatorio según tu plan de hoy y sube en el ranking.</p>
+        <h1>Sun Challenge · 21 días</h1>
+        <p>Un reto diario, tu recordatorio de crema y premios por cuidar tu piel.</p>
       </div>
 
       {socialOrigin && (

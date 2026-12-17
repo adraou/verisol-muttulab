@@ -2917,6 +2917,111 @@ input[type="range"] {
   background: var(--petrol-soft) !important;
 }
 
+/* Limpieza global: menos cajas anidadas, más aire y jerarquía clara */
+.app-main {
+  padding: 24px 0 64px;
+}
+
+.view-header {
+  margin-bottom: 18px;
+}
+
+.view-header h1 {
+  font-size: 1.7rem;
+  letter-spacing: -0.02em;
+  margin-bottom: 4px;
+}
+
+.view-header p {
+  font-size: 0.94rem;
+  color: var(--muted);
+  max-width: 62ch;
+}
+
+.card {
+  padding: 24px;
+  border-color: var(--border);
+  box-shadow: 0 1px 8px rgba(31, 46, 44, 0.035);
+}
+
+/* Selector de productos compacto en 1 sola fila deslizable (ahorra espacio arriba) */
+.product-selector-bar {
+  display: flex !important;
+  overflow-x: auto;
+  gap: 10px;
+  padding: 2px 2px 10px;
+  margin-bottom: 18px;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
+}
+
+.product-selector-bar::-webkit-scrollbar {
+  height: 5px;
+}
+
+.product-selector-bar::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 999px;
+}
+
+.prod-select-card {
+  min-width: 230px;
+  max-width: 255px;
+  flex-shrink: 0;
+  scroll-snap-align: start;
+  padding: 9px 12px;
+  border-radius: 12px;
+}
+
+/* Quitar efecto «caja dentro de caja» en Perfil Sensorial */
+.sensory-card {
+  background: transparent;
+  border: none;
+  border-top: 1px solid var(--border);
+  border-radius: 0;
+  padding: 18px 0 4px;
+  margin: 18px 0 0;
+}
+
+/* Bloques Qué sí hace / Qué no hace más limpios y directos */
+.honesty-grid {
+  margin-bottom: 18px;
+}
+
+.honesty-box {
+  border-radius: 12px;
+  padding: 16px 18px;
+}
+
+/* Test tiles sobrios y respirables */
+.tests-grid {
+  margin-bottom: 4px;
+}
+
+.test-tile {
+  background: #FAF9F6;
+  border: 1px solid var(--border);
+  padding: 14px 16px;
+}
+
+[data-theme="dark"] .test-tile {
+  background: var(--surface-soft);
+}
+
+/* Cabecera más despejada */
+.header-inner {
+  gap: 12px;
+}
+
+.account-pill small {
+  display: none;
+}
+
+.account-pill {
+  padding: 7px 13px;
+}
+
 .reward-item {
   display: flex;
   justify-content: space-between;
@@ -2926,7 +3031,7 @@ input[type="range"] {
   padding: 14px;
   border-radius: 12px;
   border: 1px solid var(--border);
-  background: var(--surface-soft);
+  background: var(--surface);
 }
 
 @media (max-width: 640px) {
