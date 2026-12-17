@@ -1,0 +1,9 @@
+node_modules/
+opcion-a-preact-sqlite/node_modules/
+opcion-a-preact-sqlite/dist/
+*.db
+*.db-wal
+*.db-shm
+.DS_Store
+Thumbs.db
+*.log

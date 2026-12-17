@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 58" width="240" height="58" fill="none">
+  <g transform="translate(8, 12)" stroke="#2F4F4F" stroke-width="2.1" stroke-linecap="round">
+    <circle cx="16" cy="16" r="6" />
+    <path d="M16 3v4M16 25v4M3 16h4M25 16h4M6.8 6.8l2.8 2.8M22.4 22.4l2.8 2.8M6.8 25.2l2.8-2.8M22.4 9.6l2.8-2.8" />
+  </g>
+  <text x="50" y="34" font-family="'Fraunces', Georgia, serif" font-size="27" font-weight="600" fill="#2F4F4F">VeriSol</text>
+  <text x="51" y="49" font-family="'DM Sans', Arial, sans-serif" font-size="11" font-weight="500" fill="#6B7C7A">by MuttuLab · Reto 14</text>
+</svg>

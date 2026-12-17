@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Diagrama de Flujo — VeriSol by MuttuLab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:opsz,wght@9..144,600&family=Work+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: #FAF9F6;
+      color: #2F4F4F;
+      width: 1280px;
+      height: 800px;
+      overflow: hidden;
+      padding: 22px 28px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .top {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      border-bottom: 2px solid #E6E2D9;
+      padding-bottom: 12px;
+    }
+    .top-left h1 {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 26px;
+      color: #2F4F4F;
+      line-height: 1.1;
+    }
+    .top-left p {
+      font-size: 13px;
+      color: #6B7C7A;
+      margin-top: 4px;
+    }
+    .brand-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #FFFDF3;
+      border: 1.5px solid #B8CC0E;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-family: 'Work Sans', sans-serif;
+      font-weight: 700;
+      font-size: 12.5px;
+      color: #425508;
+    }
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #FFD100;
+      border: 2px solid #425508;
+    }
+    .flow-row {
+      display: grid;
+      grid-template-columns: 1fr 34px 1fr 34px 1fr 34px 1fr;
+      align-items: center;
+      gap: 0;
+      margin: 14px 0;
+      flex: 1;
+    }
+    .step-card {
+      background: #FFFFFF;
+      border: 1.5px solid #E6E2D9;
+      border-radius: 16px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      box-shadow: 0 8px 24px rgba(47, 79, 79, 0.06);
+    }
+    .step-card.b2b { border-top: 4px solid #425508; }
+    .step-card.b2c { border-top: 4px solid #2F4F4F; }
+    .step-card.myth { border-top: 4px solid #D9822B; }
+    .step-card.share { border-top: 4px solid #B8CC0E; }
+
+    .step-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .step-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #2F4F4F;
+      color: #FFFFFF;
+      font-weight: 700;
+      font-size: 12px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .step-card.b2b .step-num { background: #425508; }
+    .step-card.myth .step-num { background: #D9822B; }
+    .step-card.share .step-num { background: #FFD100; color: #425508; }
+
+    .step-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #2F4F4F;
+      line-height: 1.15;
+    }
+    .step-role {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #6B7C7A;
+    }
+    .shot-frame {
+      position: relative;
+      width: 100%;
+      height: 410px;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid #E6E2D9;
+      background: #FAF9F6;
+      margin: 6px 0 8px;
+    }
+    .shot-frame iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 500px;
+      height: 790px;
+      border: 0;
+      transform: scale(0.515);
+      transform-origin: top left;
+      pointer-events: none;
+    }
+    .step-desc {
+      font-size: 11.5px;
+      color: #424E4C;
+      line-height: 1.38;
+      margin-top: auto;
+    }
+    .arrow-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+    }
+    .arrow-tag {
+      font-size: 9.5px;
+      font-weight: 700;
+      color: #425508;
+      background: #FFFDF3;
+      border: 1px solid #C5D162;
+      border-radius: 999px;
+      padding: 2px 5px;
+      white-space: nowrap;
+    }
+    .bottom-bar {
+      background: #2F4F4F;
+      color: #FAF9F6;
+      border-radius: 12px;
+      padding: 10px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+    }
+    .bottom-bar strong { color: #FFD100; }
+    .arch-pills {
+      display: flex;
+      gap: 8px;
+    }
+    .arch-pill {
+      background: rgba(255, 255, 255, 0.12);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="top-left">
+      <h1>Flujo de funcionamiento · VeriSol by MuttuLab</h1>
+      <p>De la ficha auditada por la empresa cosmética al escaneo QR del consumidor y la respuesta visual frente a bulos en redes.</p>
+    </div>
+    <div class="brand-pill">
+      <span class="brand-dot"></span>
+      Reto 14 · 24h d'Innovació · B2B2C
+    </div>
+  </header>
+
+  <main class="flow-row">
+    <!-- PASO 1: EMPRESAS B2B -->
+    <article class="step-card b2b">
+      <div class="step-head">
+        <span class="step-num">1</span>
+        <div>
+          <div class="step-role">Empresa / MuttuLab (B2B)</div>
+          <div class="step-title">Alta, Auditoría UE y QR</div>
+        </div>
+      </div>
+      <div class="shot-frame">
+        <iframe src="/?view=b2b" title="Captura Empresas B2B"></iframe>
+      </div>
+      <p class="step-desc">La marca sube foto, filtros y «Qué no hace». El auditor revisa claims (Reg. UE 655/2013) y genera el <strong>QR (.svg)</strong>.</p>
+    </article>
+
+    <div class="arrow-col">
+      <span class="arrow-tag">QR</span>
+      <svg width="26" height="20" viewBox="0 0 26 20" fill="none"><path d="M2 10h20M16 4l6 6-6 6" stroke="#2F4F4F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+
+    <!-- PASO 2: PASAPORTE SOLAR -->
+    <article class="step-card b2c">
+      <div class="step-head">
+        <span class="step-num">2</span>
+        <div>
+          <div class="step-role">Consumidor / Farmacia</div>
+          <div class="step-title">Pasaporte Solar en envase</div>
+        </div>
+      </div>
+      <div class="shot-frame">
+        <iframe src="/?view=pasaporte&product=P-01" title="Captura Pasaporte Solar"></iframe>
+      </div>
+      <p class="step-desc">Al escanear el QR abre al instante SPF/UVA, perfil sensorial, filtros sin miedo, <strong>Vista farmacia</strong> y limitaciones reales.</p>
+    </article>
+
+    <div class="arrow-col">
+      <span class="arrow-tag">Bulo</span>
+      <svg width="26" height="20" viewBox="0 0 26 20" fill="none"><path d="M2 10h20M16 4l6 6-6 6" stroke="#D9822B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+
+    <!-- PASO 3: MITOS -->
+    <article class="step-card myth">
+      <div class="step-head">
+        <span class="step-num">3</span>
+        <div>
+          <div class="step-role">Público general (B2C)</div>
+          <div class="step-title">Verificador de Mitos</div>
+        </div>
+      </div>
+      <div class="shot-frame">
+        <iframe src="/?view=verificador" title="Captura Mitos"></iframe>
+      </div>
+      <p class="step-desc">Ante un vídeo viral en TikTok/IG, contrasta el mito en 20 s: veredicto claro, evidencia, técnica de engaño e interés detrás.</p>
+    </article>
+
+    <div class="arrow-col">
+      <span class="arrow-tag">PNG</span>
+      <svg width="26" height="20" viewBox="0 0 26 20" fill="none"><path d="M2 10h20M16 4l6 6-6 6" stroke="#425508" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+
+    <!-- PASO 4: TARJETA COMPARTIBLE -->
+    <article class="step-card share">
+      <div class="step-head">
+        <span class="step-num">4</span>
+        <div>
+          <div class="step-role">Difusión sin clickbait</div>
+          <div class="step-title">Tarjeta Editorial MuttuLab</div>
+        </div>
+      </div>
+      <div class="shot-frame">
+        <iframe src="/?view=pasaporte&product=P-01&share=1" title="Captura Tarjeta Compartible"></iframe>
+      </div>
+      <p class="step-desc">Genera una <strong>tarjeta PNG (1080×1350)</strong> o texto listo para responder bulos en WhatsApp, Instagram Stories o TikTok.</p>
+    </article>
+  </main>
+
+  <footer class="bottom-bar">
+    <div><strong>Arquitectura ligera:</strong> Preact (15 kB) + API REST Hono + Base de datos SQLite local (<code>verisol.db</code>) · Cumplimiento Reg. (CE) 1223/2009 y Reg. (UE) 655/2013</div>
+    <div class="arch-pills">
+      <span class="arch-pill">ES / CA</span>
+      <span class="arch-pill">Modo Claro / Oscuro</span>
+      <span class="arch-pill">Gobernanza Neutral</span>
+    </div>
+  </footer>
+</body>
+</html>

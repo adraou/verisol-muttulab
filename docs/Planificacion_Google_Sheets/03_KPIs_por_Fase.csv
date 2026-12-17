@@ -1,0 +1,10 @@
+﻿Fase,Área,Indicador (KPI),Meta,Fuente de medición
+"Fase 1 (Meses 1-3)","Lógica de negocio","Marcas socias piloto adheridas","3 a 5 marcas","Base de datos VeriSol (SQLite / WP)"
+"Fase 1 (Meses 1-3)","Lógica de negocio","Cumplimiento de claims auditados (Reg. UE 655/2013)","100% sin incidencias","Auditor B2B + Full Regulatory"
+"Fase 1 (Meses 1-3)","Marketing / QR","Escaneos o visitas al Pasaporte Solar","≥ 1.500 visitas","Analítica web / parámetro ?product="
+"Fase 1 (Meses 1-3)","Redes sociales","Tarjetas editoriales PNG descargadas / compartidas","≥ 500 comparticiones","Eventos en VeriSol + métricas IG/TikTok"
+"Fase 2 (Meses 4-9)","Lógica de negocio","Marcas activas con Pasaporte Solar","15 a 25 marcas","Panel B2B MuttuLab"
+"Fase 2 (Meses 4-9)","E-commerce","Tiendas online integradas con el widget VeriSol","≥ 10 tiendas","Conectores WooCommerce / Shopify"
+"Fase 2 (Meses 4-9)","Redes sociales","Consultas mensuales en el Verificador de Mitos","≥ 15.000 / mes","Analítica web VeriSol"
+"Fase 3 (Meses 10-18)","E-commerce","Marketplaces de parafarmacia integrados","2 a 3 plataformas","Acuerdos comerciales España / UE"
+"Fase 3 (Meses 10-18)","Marketing","Impactos de prensa del I Observatorio Solar","≥ 20 menciones en medios","Clipping de prensa y redes"

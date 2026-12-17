@@ -1,0 +1,582 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VeriSol · MuttuLab — Paquete Completo del Proyecto (Reto 14)</title>
+<style>
+  :root {
+    --dark: #233B3B;
+    --mid: #3A5A5A;
+    --sage: #EAF0EE;
+    --cream: #F7F5F0;
+    --card: #FFFFFF;
+    --amber: #C87D32;
+    --amber-bg: #FBF3E8;
+    --amber-txt: #8A5618;
+    --text: #22252A;
+    --muted: #62686E;
+    --border: #D4D1C8;
+    --ok-bg: #DCEBE3;
+    --ok-txt: #1B4D35;
+    --risk-bg: #F5E1D8;
+    --risk-txt: #8B3626;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+    background: var(--cream); color: var(--text); line-height: 1.5;
+  }
+  header {
+    background: linear-gradient(135deg, var(--dark) 0%, var(--mid) 100%);
+    color: #fff; padding: 28px 24px;
+  }
+  header .inner, main, nav .inner, footer .inner { max-width: 1180px; margin: 0 auto; }
+  header h1 { margin: 0 0 6px; font-size: 28px; letter-spacing: 0.2px; }
+  header p { margin: 0; color: #DCE4E2; font-size: 14.5px; }
+  nav {
+    background: #fff; border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 10;
+  }
+  nav .inner { display: flex; flex-wrap: wrap; gap: 6px; padding: 10px 24px; }
+  nav button {
+    background: var(--cream); color: var(--dark); border: 1px solid var(--border);
+    border-radius: 999px; padding: 7px 14px; font-size: 13px; font-weight: 600; cursor: pointer;
+  }
+  nav button:hover, nav button.active { background: var(--dark); color: #fff; border-color: var(--dark); }
+  nav button:focus-visible, .copy-btn:focus-visible, a:focus-visible { outline: 3px solid var(--amber); outline-offset: 2px; }
+  main { padding: 24px; }
+  section.tab { display: none; }
+  section.tab.active { display: block; }
+  .notice {
+    background: var(--amber-bg); border: 1px solid #E9CFA8; border-left: 4px solid var(--amber);
+    color: var(--amber-txt); padding: 12px 16px; border-radius: 8px; font-size: 13.5px; margin-bottom: 20px;
+  }
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; }
+  .card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 18px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+  }
+  .card h2, .card h3 { margin-top: 0; color: var(--dark); }
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin-bottom: 20px; }
+  .kpi { background: var(--sage); border: 1px solid var(--border); border-top: 3px solid var(--amber); border-radius: 10px; padding: 14px; text-align: center; }
+  .kpi .val { font-size: 26px; font-weight: 800; color: var(--dark); }
+  .kpi .lbl { font-size: 12px; font-weight: 600; color: var(--muted); text-transform: uppercase; margin-top: 2px; }
+  .file-list { list-style: none; padding: 0; margin: 0; }
+  .file-list li { padding: 8px 0; border-bottom: 1px solid #ECE9E2; font-size: 14px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+  .file-list li:last-child { border-bottom: none; }
+  a { color: var(--dark); font-weight: 600; text-decoration: none; border-bottom: 1px dotted var(--amber); }
+  a:hover { color: var(--amber); }
+  .prod-card { background: #fff; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; }
+  .prod-img-wrap { background: #FAF9F6; padding: 14px; text-align: center; border-bottom: 1px solid #ECE9E2; }
+  .prod-img-wrap img { width: 170px; height: 170px; object-fit: contain; border-radius: 10px; }
+  .prod-body { padding: 14px 16px; flex: 1; display: flex; flex-direction: column; }
+  .prod-meta { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+  .badge-spf { background: #E3EDF2; color: #1E4B68; font-size: 12px; font-weight: 700; padding: 3px 9px; border-radius: 999px; }
+  .rating { font-size: 13px; font-weight: 700; color: var(--dark); }
+  .rating small { font-weight: 400; color: var(--muted); }
+  .prod-body h4 { margin: 4px 0 2px; color: var(--dark); font-size: 15px; }
+  .prod-name { margin: 0 0 8px; font-size: 13.5px; color: var(--muted); font-weight: 600; }
+  .prod-detail { font-size: 12.5px; margin: 4px 0; }
+  .prod-detail.ok { background: var(--ok-bg); color: var(--ok-txt); padding: 6px 8px; border-radius: 6px; margin-top: 6px; }
+  .prod-detail.warn { background: var(--amber-bg); color: var(--amber-txt); padding: 6px 8px; border-radius: 6px; margin-top: 5px; }
+  .prod-links { margin-top: auto; padding-top: 10px; display: flex; gap: 12px; font-size: 12.5px; }
+  table { width: 100%; border-collapse: collapse; background: #fff; font-size: 13px; border: 1px solid var(--border); }
+  th { background: var(--dark); color: #fff; padding: 10px; text-align: left; font-weight: 600; }
+  td { padding: 9px 10px; border-top: 1px solid #ECE9E2; vertical-align: top; }
+  tr:nth-child(even) td { background: #FAF9F6; }
+  td.verdict { color: var(--risk-txt); font-weight: 600; }
+  td.center { text-align: center; }
+  .table-wrap { overflow-x: auto; border-radius: 10px; }
+  .muted { color: var(--muted); font-size: 12px; }
+  .gallery-img { width: 100%; border-radius: 10px; border: 1px solid var(--border); background: #fff; }
+  pre {
+    background: #1F2B2B; color: #EFF4F2; padding: 14px; border-radius: 10px;
+    overflow-x: auto; white-space: pre-wrap; font-size: 12.5px; line-height: 1.45;
+  }
+  .copy-btn {
+    background: var(--amber); color: #fff; border: none; border-radius: 8px;
+    padding: 7px 14px; font-size: 12.5px; font-weight: 700; cursor: pointer; margin-bottom: 8px;
+  }
+  footer { margin-top: 30px; padding: 18px 24px; border-top: 1px solid var(--border); color: var(--muted); font-size: 12.5px; background: #fff; }
+  @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="inner">
+    <h1>VeriSol · MuttuLab — Paquete Completo (Reto 14)</h1>
+    <p>24h d'Innovació · Plataforma web/PWA B2B2C de transparencia en fotoprotección frente al clickbait · Índice offline de archivos, datos y prompts</p>
+  </div>
+</header>
+<nav aria-label="Secciones del dossier">
+  <div class="inner">
+    <button class="active" onclick="showTab('indice', this)">Índice y Archivos</button>
+    <button onclick="showTab('productos', this)">6 Productos</button>
+    <button onclick="showTab('filtros', this)">Filtros UV y Mitos</button>
+    <button onclick="showTab('reto', this)">Reto y Estrategia</button>
+    <button onclick="showTab('maquetas', this)">Maquetas Visuales</button>
+    <button onclick="showTab('prompts', this)">Prompts (App y Canva)</button>
+  </div>
+</nav>
+<main>
+  <div class="notice">
+    <strong>Aviso de datos demo:</strong> Los filtros, activos y valoraciones de la muestra (4,5–4,8/5) proceden de la maqueta conceptual de VeriSol. Las imágenes individuales de los envases son mockups gráficos ilustrativos de referencia (no fotografías oficiales de marca). Antes de cualquier uso público o comercial, verifica el INCI completo, los ensayos ISO de SPF/UVA y los límites vigentes en CosIng (Reglamento CE 1223/2009).
+  </div>
+
+  <section id="indice" class="tab active">
+    <div class="kpis">
+      <div class="kpi"><div class="val">6</div><div class="lbl">Productos muestra</div></div>
+      <div class="kpi"><div class="val">4.68/5</div><div class="lbl">Valoración media demo</div></div>
+      <div class="kpi"><div class="val">10</div><div class="lbl">Filtros UV catalogados</div></div>
+      <div class="kpi"><div class="val">6</div><div class="lbl">Mitos anti-clickbait</div></div>
+      <div class="kpi"><div class="val">5</div><div class="lbl">Ámbitos de exposición</div></div>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <h2>01 · Excel y CSVs</h2>
+        <ul class="file-list">
+          <li><span>Excel principal (6 pestañas, 104 fórmulas, 2 gráficos, 9 imágenes)</span><a href="./01_Datos_Excel_y_CSV/VeriSol_MuttuLab_Base_Datos_Fotoprotectores.xlsx">Abrir .xlsx</a></li>
+          <li><span>Productos (tabla principal)</span><a href="./01_Datos_Excel_y_CSV/productos_verisol.csv">productos_verisol.csv</a></li>
+          <li><span>Filtros UV (con conteos evaluados)</span><a href="./01_Datos_Excel_y_CSV/filtros_uv_verisol.csv">filtros_uv_verisol.csv</a></li>
+          <li><span>Escenarios de exposición (5 ámbitos)</span><a href="./01_Datos_Excel_y_CSV/escenarios_exposicion_verisol.csv">escenarios_exposicion_verisol.csv</a></li>
+          <li><span>Matriz de idoneidad (6 × 5)</span><a href="./01_Datos_Excel_y_CSV/matriz_idoneidad_verisol.csv">matriz_idoneidad_verisol.csv</a></li>
+          <li><span>Simulador didáctico de dosis</span><a href="./01_Datos_Excel_y_CSV/simulador_dosis_verisol.csv">simulador_dosis_verisol.csv</a></li>
+          <li><span>Mitos anti-clickbait</span><a href="./01_Datos_Excel_y_CSV/mitos_anticlickbait_verisol.csv">mitos_anticlickbait_verisol.csv</a></li>
+        </ul>
+      </div>
+      <div class="card">
+        <h2>02–06 · Imágenes, PDFs y JSON</h2>
+        <ul class="file-list">
+          <li><span>Escena escaneo QR en envase (1752×2336)</span><a href="./02_Maquetas_Conceptuales/01_maqueta_escaneo_qr_envase.jpg">Ver JPG</a></li>
+          <li><span>Infografía ranking 3 pantallas (2720×1530)</span><a href="./02_Maquetas_Conceptuales/02_infografia_ranking_3_pantallas.jpg">Ver JPG</a></li>
+          <li><span>6 imágenes de producto (480×480 PNG)</span><span class="muted">03_Imagenes_Productos_PNG/</span></li>
+          <li><span>6 miniaturas cuadradas (280×280 PNG)</span><span class="muted">04_Miniaturas_Tabla_280px/</span></li>
+          <li><span>6 tarjetas vectoriales PDF</span><span class="muted">05_Tarjetas_Productos_PDF/</span></li>
+          <li><span>Base de datos unificada para desarrollo PWA</span><a href="./06_Datos_JSON/verisol_base_datos.json">verisol_base_datos.json</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="productos" class="tab">
+    <div class="grid-3">
+    <div class="prod-card">
+      <div class="prod-img-wrap">
+        <img src="./03_Imagenes_Productos_PNG/P-01_ISDIN_Fusion_Water_Magic_SPF50.png" alt="Mockup ISDIN Fotoprotector Fusion Water Magic SPF 50">
+      </div>
+      <div class="prod-body">
+        <div class="prod-meta"><span class="badge-spf">SPF 50</span><span class="rating">★ 4.8/5 <small>(demo)</small></span></div>
+        <h4>ISDIN</h4>
+        <p class="prod-name">Fotoprotector Fusion Water Magic SPF 50</p>
+        <p class="prod-detail"><strong>Escenario ideal:</strong> Vida diaria (urbano)</p>
+        <p class="prod-detail"><strong>Filtros UV clave:</strong> Octisalato, Avobenzona, Tinosorb S, Uvinul T 150</p>
+        <p class="prod-detail"><strong>Activos:</strong> Ácido Hialurónico, Vitamina E, extracto de microalga antioxidante</p>
+        <p class="prod-detail ok"><strong>Qué hace:</strong> Muy ligero y cómodo para reaplicar a diario; reduce la barrera sensorial que hace abandonar el protector fuera de la playa.</p>
+        <p class="prod-detail warn"><strong>Qué NO hace:</strong> No es «pantalla total» ni dura todo el día; requiere cantidad suficiente (~2 dedos en rostro) y reaplicación periódica.</p>
+        <div class="prod-links">
+          <a href="./03_Imagenes_Productos_PNG/P-01_ISDIN_Fusion_Water_Magic_SPF50.png" target="_blank">PNG 480px</a>
+          <a href="./05_Tarjetas_Productos_PDF/P-01_ISDIN_Fusion_Water_Magic_SPF50.pdf" target="_blank">PDF Vector</a>
+        </div>
+      </div>
+    </div>
+    <div class="prod-card">
+      <div class="prod-img-wrap">
+        <img src="./03_Imagenes_Productos_PNG/P-02_Heliocare_360_Gel_Oil_Free_SPF50.png" alt="Mockup HELIOCARE 360° Gel Oil-Free SPF 50">
+      </div>
+      <div class="prod-body">
+        <div class="prod-meta"><span class="badge-spf">SPF 50</span><span class="rating">★ 4.7/5 <small>(demo)</small></span></div>
+        <h4>HELIOCARE</h4>
+        <p class="prod-name">360° Gel Oil-Free SPF 50</p>
+        <p class="prod-detail"><strong>Escenario ideal:</strong> Vida diaria / Deportes al aire libre</p>
+        <p class="prod-detail"><strong>Filtros UV clave:</strong> Tinosorb S, Uvinul A Plus, Octisalato</p>
+        <p class="prod-detail"><strong>Activos:</strong> Fernblock® (Polypodium leucotomos), Vitaminas C y E, Té verde, Niacinamida</p>
+        <p class="prod-detail ok"><strong>Qué hace:</strong> Buen control de brillos y soporte antioxidante complementario frente al estrés oxidativo asociado al sol.</p>
+        <p class="prod-detail warn"><strong>Qué NO hace:</strong> Los antioxidantes NO sustituyen al filtro UV ni permiten ampliar el tiempo sin reaplicar tras sudor o baño.</p>
+        <div class="prod-links">
+          <a href="./03_Imagenes_Productos_PNG/P-02_Heliocare_360_Gel_Oil_Free_SPF50.png" target="_blank">PNG 480px</a>
+          <a href="./05_Tarjetas_Productos_PDF/P-02_Heliocare_360_Gel_Oil_Free_SPF50.pdf" target="_blank">PDF Vector</a>
+        </div>
+      </div>
+    </div>
+    <div class="prod-card">
+      <div class="prod-img-wrap">
+        <img src="./03_Imagenes_Productos_PNG/P-03_La_Roche_Posay_Anthelios_UVMune400_SPF50plus.png" alt="Mockup LA ROCHE-POSAY Anthelios UVMune 400 SPF 50+">
+      </div>
+      <div class="prod-body">
+        <div class="prod-meta"><span class="badge-spf">SPF 50+</span><span class="rating">★ 4.8/5 <small>(demo)</small></span></div>
+        <h4>LA ROCHE-POSAY</h4>
+        <p class="prod-name">Anthelios UVMune 400 SPF 50+</p>
+        <p class="prod-detail"><strong>Escenario ideal:</strong> Playa / piscina / Nieve</p>
+        <p class="prod-detail"><strong>Filtros UV clave:</strong> Mexoryl 400, Mexoryl XL, Tinosorb S</p>
+        <p class="prod-detail"><strong>Activos:</strong> Glicerina, Agua Termal, agentes antioxidantes</p>
+        <p class="prod-detail ok"><strong>Qué hace:</strong> Alta protección frente a UVA ultra-largo, relevante en piel sensible y prevención del fotoenvejecimiento y manchas.</p>
+        <p class="prod-detail warn"><strong>Qué NO hace:</strong> No impide el daño solar si se aplica poca cantidad o se olvida cuello, orejas, párpados o labios.</p>
+        <div class="prod-links">
+          <a href="./03_Imagenes_Productos_PNG/P-03_La_Roche_Posay_Anthelios_UVMune400_SPF50plus.png" target="_blank">PNG 480px</a>
+          <a href="./05_Tarjetas_Productos_PDF/P-03_La_Roche_Posay_Anthelios_UVMune400_SPF50plus.pdf" target="_blank">PDF Vector</a>
+        </div>
+      </div>
+    </div>
+    <div class="prod-card">
+      <div class="prod-img-wrap">
+        <img src="./03_Imagenes_Productos_PNG/P-04_Avene_Ultra_Fluido_Invisible_SPF50plus.png" alt="Mockup AVÈNE Ultra-Fluido Invisible SPF 50+">
+      </div>
+      <div class="prod-body">
+        <div class="prod-meta"><span class="badge-spf">SPF 50+</span><span class="rating">★ 4.6/5 <small>(demo)</small></span></div>
+        <h4>AVÈNE</h4>
+        <p class="prod-name">Ultra-Fluido Invisible SPF 50+</p>
+        <p class="prod-detail"><strong>Escenario ideal:</strong> Vida diaria / Piel sensible</p>
+        <p class="prod-detail"><strong>Filtros UV clave:</strong> TriAsorB™, Tinosorb S, Avobenzona</p>
+        <p class="prod-detail"><strong>Activos:</strong> Agua Termal de Avène, Pre-tocoferil (antioxidante)</p>
+        <p class="prod-detail ok"><strong>Qué hace:</strong> Alta tolerancia cutánea destacada y acabado discreto que facilita el uso continuado fuera de verano.</p>
+        <p class="prod-detail warn"><strong>Qué NO hace:</strong> No equivale a protección física completa; en nieve o exterior laboral conviene complementar con gafas, gorra y sombra.</p>
+        <div class="prod-links">
+          <a href="./03_Imagenes_Productos_PNG/P-04_Avene_Ultra_Fluido_Invisible_SPF50plus.png" target="_blank">PNG 480px</a>
+          <a href="./05_Tarjetas_Productos_PDF/P-04_Avene_Ultra_Fluido_Invisible_SPF50plus.pdf" target="_blank">PDF Vector</a>
+        </div>
+      </div>
+    </div>
+    <div class="prod-card">
+      <div class="prod-img-wrap">
+        <img src="./03_Imagenes_Productos_PNG/P-05_Eucerin_Sun_Gel_Cream_Oil_Control_SPF50plus.png" alt="Mockup EUCERIN Sun Gel-Cream Oil Control SPF 50+">
+      </div>
+      <div class="prod-body">
+        <div class="prod-meta"><span class="badge-spf">SPF 50+</span><span class="rating">★ 4.7/5 <small>(demo)</small></span></div>
+        <h4>EUCERIN</h4>
+        <p class="prod-name">Sun Gel-Cream Oil Control SPF 50+</p>
+        <p class="prod-detail"><strong>Escenario ideal:</strong> Trabajo en exteriores / Vida diaria</p>
+        <p class="prod-detail"><strong>Filtros UV clave:</strong> Tinosorb S, Homosalato</p>
+        <p class="prod-detail"><strong>Activos:</strong> Licochalcona A (antioxidante), Ácido glicirretínico, Carnitina</p>
+        <p class="prod-detail ok"><strong>Qué hace:</strong> Enfoque en acabado seco prolongado (la maqueta cita 8 h de control de grasa) y buena adherencia sin residuo pegajoso.</p>
+        <p class="prod-detail warn"><strong>Qué NO hace:</strong> El «efecto mate 8 h» se refiere al control de grasa, NO a 8 h continuas de protección solar sin reaplicar.</p>
+        <div class="prod-links">
+          <a href="./03_Imagenes_Productos_PNG/P-05_Eucerin_Sun_Gel_Cream_Oil_Control_SPF50plus.png" target="_blank">PNG 480px</a>
+          <a href="./05_Tarjetas_Productos_PDF/P-05_Eucerin_Sun_Gel_Cream_Oil_Control_SPF50plus.pdf" target="_blank">PDF Vector</a>
+        </div>
+      </div>
+    </div>
+    <div class="prod-card">
+      <div class="prod-img-wrap">
+        <img src="./03_Imagenes_Productos_PNG/P-06_Garnier_Delial_Super_UV_Fluido_SPF50plus.png" alt="Mockup GARNIER DELIAL Super UV Fluido SPF 50+">
+      </div>
+      <div class="prod-body">
+        <div class="prod-meta"><span class="badge-spf">SPF 50+</span><span class="rating">★ 4.5/5 <small>(demo)</small></span></div>
+        <h4>GARNIER DELIAL</h4>
+        <p class="prod-name">Super UV Fluido SPF 50+</p>
+        <p class="prod-detail"><strong>Escenario ideal:</strong> Vida diaria (accesible)</p>
+        <p class="prod-detail"><strong>Filtros UV clave:</strong> Mexoryl SX, Mexoryl XL, Tinosorb S</p>
+        <p class="prod-detail"><strong>Activos:</strong> Ácido Hialurónico, Glicerina (entre otros; completar INCI)</p>
+        <p class="prod-detail ok"><strong>Qué hace:</strong> Alternativa más accesible económicamente para combatir la barrera del precio en el uso diario anual.</p>
+        <p class="prod-detail warn"><strong>Qué NO hace:</strong> El texto de la maqueta está parcialmente recortado; no sustituye a un producto específico resistente al agua para baño prolongado.</p>
+        <div class="prod-links">
+          <a href="./03_Imagenes_Productos_PNG/P-06_Garnier_Delial_Super_UV_Fluido_SPF50plus.png" target="_blank">PNG 480px</a>
+          <a href="./05_Tarjetas_Productos_PDF/P-06_Garnier_Delial_Super_UV_Fluido_SPF50plus.pdf" target="_blank">PDF Vector</a>
+        </div>
+      </div>
+    </div></div>
+  </section>
+
+  <section id="filtros" class="tab">
+    <div class="card" style="margin-bottom:18px;">
+      <h2>Diccionario de Filtros UV (Marco UE / CosIng)</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Nombre común</th><th>INCI</th><th>Espectro</th><th>Explicación neutra</th><th>Marco UE</th><th>Muestra (n=6)</th></tr></thead>
+          <tbody>
+    <tr>
+      <td><strong>Tinosorb S</strong></td>
+      <td><span class="muted">Bis-Ethylhexyloxyphenol Methoxyphenyl Triazine</span></td>
+      <td>Amplio espectro (UVA + UVB)</td>
+      <td>Filtro muy fotoestable que absorbe rayos UVA y UVB; ayuda además a estabilizar otros filtros como la avobenzona.</td>
+      <td>Autorizado en el Anexo VI del Reglamento CE 1223/2009; consultar límite máximo vigente en CosIng.</td>
+      <td class="center"><strong>6</strong> (100%)</td>
+    </tr>
+    <tr>
+      <td><strong>Octisalato</strong></td>
+      <td><span class="muted">Ethylhexyl Salicylate</span></td>
+      <td>UVB</td>
+      <td>Refuerza la protección frente a quemaduras UVB y contribuye a solubilizar y hacer más agradables otros filtros en la fórmula.</td>
+      <td>Autorizado en la UE con concentración máxima regulada en Anexo VI; evaluar siempre dentro de la fórmula total.</td>
+      <td class="center"><strong>2</strong> (33%)</td>
+    </tr>
+    <tr>
+      <td><strong>Avobenzona</strong></td>
+      <td><span class="muted">Butyl Methoxydibenzoylmethane</span></td>
+      <td>UVA (incluye UVA largo)</td>
+      <td>Uno de los filtros UVA más utilizados. Se degrada más rápido con el sol si va solo, por eso se combina con estabilizadores.</td>
+      <td>Autorizado en la UE bajo límites máximos específicos en CosIng; clave su fotoestabilización en laboratorio.</td>
+      <td class="center"><strong>2</strong> (33%)</td>
+    </tr>
+    <tr>
+      <td><strong>Mexoryl XL</strong></td>
+      <td><span class="muted">Drometrizole Trisiloxane</span></td>
+      <td>Amplio espectro (UVA + UVB)</td>
+      <td>Aporta protección equilibrada UVA y UVB y buena resistencia al agua en fluidos ligeros.</td>
+      <td>Autorizado en Anexo VI del Reglamento CE 1223/2009; verificar límites vigentes en CosIng.</td>
+      <td class="center"><strong>2</strong> (33%)</td>
+    </tr>
+    <tr>
+      <td><strong>Uvinul T 150</strong></td>
+      <td><span class="muted">Ethylhexyl Triazone</span></td>
+      <td>UVB</td>
+      <td>Filtro UVB muy potente y fotoestable que permite alcanzar SPF altos usando concentraciones relativamente bajas.</td>
+      <td>Autorizado en la UE; perfil de baja penetración cutánea por su tamaño molecular.</td>
+      <td class="center"><strong>1</strong> (17%)</td>
+    </tr>
+    <tr>
+      <td><strong>Uvinul A Plus</strong></td>
+      <td><span class="muted">Diethylamino Hydroxybenzoyl Hexyl Benzoate</span></td>
+      <td>UVA</td>
+      <td>Ofrece cobertura sostenida frente a la radiación UVA responsable del fotoenvejecimiento y se combina bien con filtros UVB.</td>
+      <td>Autorizado en la UE con límite máximo regulado en Anexo VI / CosIng.</td>
+      <td class="center"><strong>1</strong> (17%)</td>
+    </tr>
+    <tr>
+      <td><strong>Mexoryl 400</strong></td>
+      <td><span class="muted">Methoxypropylamino Cyclohexenylidene Ethoxyethylcyanoacetate</span></td>
+      <td>UVA ultra-largo (380–400 nm)</td>
+      <td>Diseñado específicamente para cubrir la franja más larga del espectro UVA, tradicionalmente más difícil de filtrar.</td>
+      <td>Evaluado por el SCCS y autorizado en el Anexo VI de la UE; símbolo de innovación regulatoria.</td>
+      <td class="center"><strong>1</strong> (17%)</td>
+    </tr>
+    <tr>
+      <td><strong>Mexoryl SX</strong></td>
+      <td><span class="muted">Terephthalylidene Dicamphor Sulfonic Acid</span></td>
+      <td>UVA corto</td>
+      <td>Filtro clásico soluble en fase acuosa que aporta sensación ligera y buena cobertura frente a rayos UVA cortos.</td>
+      <td>Autorizado en la UE en Anexo VI; se utiliza habitualmente combinado con filtros liposolubles.</td>
+      <td class="center"><strong>1</strong> (17%)</td>
+    </tr>
+    <tr>
+      <td><strong>TriAsorB™</strong></td>
+      <td><span class="muted">Phenylene Bis-Diphenyltriazine</span></td>
+      <td>UVA + UVB + Luz azul (HEV)</td>
+      <td>Filtro de amplio espectro que extiende la protección hacia la luz visible de alta energía (luz azul solar).</td>
+      <td>Aprobado en el Anexo VI de la UE tras evaluación científica del SCCS.</td>
+      <td class="center"><strong>1</strong> (17%)</td>
+    </tr>
+    <tr>
+      <td><strong>Homosalato</strong></td>
+      <td><span class="muted">Homosalate</span></td>
+      <td>UVB</td>
+      <td>Filtro UVB que actúa como apoyo en texturas ligeras y ayuda a disolver filtros sólidos.</td>
+      <td>En la UE su límite máximo fue revisado y restringido por el Anexo VI tras dictámenes del SCCS; verificar vigencia en CosIng.</td>
+      <td class="center"><strong>1</strong> (17%)</td>
+    </tr></tbody>
+        </table>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Mitos Anti-Clickbait Desmontados</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>ID</th><th>Mito / Titular</th><th>Veredicto</th><th>Evidencia</th><th>Técnica clickbait</th><th>Posible incentivo</th><th>Gancho honesto (20 s)</th></tr></thead>
+          <tbody>
+    <tr>
+      <td><strong>M-01</strong></td>
+      <td><strong>«El callo solar entrena tu piel para no quemarse»</strong></td>
+      <td class="verdict">Falso: broncearse no sustituye al fotoprotector ni evita el daño celular.</td>
+      <td>El bronceado y el engrosamiento cutáneo aportan una defensa mínima natural, pero no frenan el daño acumulativo en el ADN ni el riesgo de cáncer de piel.</td>
+      <td>Falso secreto / atajo milagroso; simplificación extrema.</td>
+      <td>Viralidad y monetización de atención; venta de guías de «exposición ancestral» o suplementos.</td>
+      <td><em>«Tu piel no hace callo contra el sol: mira con cámara UV lo que pasa aunque no te pongas rojo».</em></td>
+    </tr>
+    <tr>
+      <td><strong>M-02</strong></td>
+      <td><strong>«Protector solar casero con aceite de coco y óxido de zinc»</strong></td>
+      <td class="verdict">No fiable: la eficacia solar real no se puede garantizar en una mezcla casera.</td>
+      <td>El óxido de zinc mal dispersado no crea una película uniforme; el SPF real cae de forma impredecible y los aceites vegetales aportan protección mínima.</td>
+      <td>Apelación a lo «natural» y sensación de autosuficiencia DIY.</td>
+      <td>Tráfico en redes, blogs con anuncios, afiliación de materias primas o cursos alternativos.</td>
+      <td><em>«¿Cuánto protege realmente una crema casera? La diferencia invisible entre mezclar en cocina y formular en laboratorio».</em></td>
+    </tr>
+    <tr>
+      <td><strong>M-03</strong></td>
+      <td><strong>«Tu crema solar es más tóxica que el sol»</strong></td>
+      <td class="verdict">Engañoso: confunde peligro teórico de un ingrediente con riesgo real en la fórmula.</td>
+      <td>La radiación UV es un carcinógeno conocido. Los filtros autorizados en la UE se evalúan por el SCCS según dosis y exposición real dentro del producto terminado.</td>
+      <td>Alarmismo emocional y conspiración («la verdad oculta»).</td>
+      <td>Venta de cosmética «alternativa», miedo rentable en clics y programas de detox/wellness.</td>
+      <td><em>«¿Te preocupa un filtro solar? Así se calcula la diferencia entre peligro teórico y riesgo real en la UE».</em></td>
+    </tr>
+    <tr>
+      <td><strong>M-04</strong></td>
+      <td><strong>«Si está nublado o hace frío en la nieve no hace falta protección»</strong></td>
+      <td class="verdict">Falso: el frío y las nubes no eliminan la radiación ultravioleta.</td>
+      <td>Parte importante de los rayos UVA/UVB atraviesa nubes ligeras; en montaña, la altitud incrementa la radiación y la nieve fresca refleja una gran proporción.</td>
+      <td>Sesgo cotidiano (confundir calor térmico con UV).</td>
+      <td>Desinformación orgánica y falta de educación estacional fuera del verano.</td>
+      <td><em>«Hace 0 °C pero te quemas igual: el error más repetido en días nublados y pistas de esquí».</em></td>
+    </tr>
+    <tr>
+      <td><strong>M-05</strong></td>
+      <td><strong>«El maquillaje con SPF 15 ya equivale a un protector solar»</strong></td>
+      <td class="verdict">Insuficiente: normalmente se aplica mucha menos cantidad de la necesaria.</td>
+      <td>Para alcanzar el SPF del envase se requeriría una capa de maquillaje mucho más gruesa de la habitual; funciona como extra, no como sustituto principal.</td>
+      <td>Falsa equivalencia / conveniencia comercial.</td>
+      <td>Claims ambiguos de cosmética de color para ganar atractivo de venta multifunción.</td>
+      <td><em>«¿Cuánta base de maquillaje haría falta para llegar al SPF 15 de verdad? Spoiler: mucha más de la que usas».</em></td>
+    </tr>
+    <tr>
+      <td><strong>M-06</strong></td>
+      <td><strong>«Las cremas minerales son las únicas seguras»</strong></td>
+      <td class="verdict">Incorrecto: tanto los filtros minerales como los orgánicos autorizados en la UE son seguros.</td>
+      <td>Ambos tipos cumplen los mismos controles de seguridad y eficacia europeos; elegir uno u otro depende de tolerancia cutánea, cosmética y preferencias personales.</td>
+      <td>Polarización artificial («buenos vs. malos»).</td>
+      <td>Estrategias de diferenciación por miedo o etiquetas ambiguas tipo «sin químicos».</td>
+      <td><em>«Mineral vs. químico: no hay buenos ni malos, sino cuál tolera mejor tu piel y vas a reaplicar de verdad».</em></td>
+    </tr></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="reto" class="tab">
+    <div class="grid-2" style="margin-bottom:16px;">
+      <div class="card">
+        <h2>Traducción del Reto 14 (MuttuLab)</h2>
+        <p><strong>Descripción:</strong> Analizar la comunicación actual sobre la importancia, riesgos y beneficios de la fotoprotección en distintos ámbitos (vida diaria, playa, trabajo en exteriores, deportes al aire libre, actividades en la nieve) en paralelo con el aumento de tendencias virales contrarias o que generan dudas (como el «callo solar» o los fotoprotectores caseros), identificando problemas de convivencia y posibles riesgos de salud pública.</p>
+        <p><strong>Pregunta central:</strong> ¿Cómo podríamos ayudar a transformar la comunicación actual de la fotoprotección para frenar el avance de teorías pseudocientíficas sustentadas en el <em>clickbait</em>?</p>
+        <p><strong>Marco clave:</strong> Consumidor medio (Reglamento UE 655/2013 y Directiva 2005/29/CE) y regulación de fotoprotectores como cosméticos en la UE (Reglamento CE 1223/2009).</p>
+      </div>
+      <div class="card">
+        <h2>Propuesta VeriSol (B2B2C QR/NFC)</h2>
+        <ul>
+          <li><strong>Pasaporte Solar del Producto:</strong> nivel de protección, «qué hace y qué NO hace», filtros UV neutrales y acceso a resumen verificable.</li>
+          <li><strong>Verificador Anti-Clickbait (20 s):</strong> veredicto, evidencia, técnica empleada y posible incentivo económico.</li>
+          <li><strong>Guía por 5 Escenarios Reales:</strong> vida diaria, playa/piscina, trabajo exterior, deporte y nieve.</li>
+          <li><strong>Simulador «Errores Invisibles»:</strong> impacto didáctico de la subdosificación y zonas olvidadas.</li>
+          <li><strong>Panel B2B:</strong> auditoría orientativa de claims, generador QR y guiones cortos (15–30 s).</li>
+        </ul>
+      </div>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <h2>3 Reglas de Gobernanza (Neutralidad)</h2>
+        <ol>
+          <li>Criterios fijos y obligatorios para todas las marcas adheridas.</li>
+          <li>Validación basada en evidencia externa / laboratorios acreditados sin comisión por venta.</li>
+          <li>Buscador anti-clickbait y guía de escenarios gratuitos sin obligación de compra.</li>
+        </ol>
+      </div>
+      <div class="card">
+        <h2>Socios y Clientes Públicos de MuttuLab</h2>
+        <ul>
+          <li><strong>Alianzas estratégicas / proyecto:</strong> Beauty Cluster, Inèdit y Marimón Abogados (<em>Beauty Beyond Green</em>, 2026); Devera (noviembre 2025, ACV con IA).</li>
+          <li><strong>Clientes en testimonios web:</strong> KRIIM (<em>Solito by Kriim</em>), VALY COSMETICS y SAB.solids.</li>
+          <li><strong>Colaboraciones formativas:</strong> IQS (Institut Químic de Sarrià) y Mentactiva.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="maquetas" class="tab">
+    <div class="card" style="margin-bottom:18px;">
+      <h2>Infografía Conceptual (3 Pantallas · 2720×1530)</h2>
+      <img class="gallery-img" src="./02_Maquetas_Conceptuales/02_infografia_ranking_3_pantallas.jpg" alt="Infografía VeriSol 3 pantallas">
+    </div>
+    <div class="card" style="max-width:680px;">
+      <h2>Experiencia Real de Escaneo QR en Envase (1752×2336)</h2>
+      <img class="gallery-img" src="./02_Maquetas_Conceptuales/01_maqueta_escaneo_qr_envase.jpg" alt="Escaneo QR en envase cosmético">
+    </div>
+  </section>
+
+  <section id="prompts" class="tab">
+    <div class="card" style="margin-bottom:16px;">
+      <h2>1. Prompt Maestro — Prototipo PWA Interactiva</h2>
+      <button class="copy-btn" onclick="copyText('p1', this)">Copiar prompt</button>
+      <pre id="p1">Actúa como un desarrollador full-stack sénior, diseñador UX/UI especializado en salud digital y consultor de comunicación cosmética europea.
+
+Tu tarea es diseñar y programar un prototipo funcional (MVP interactivo) de una **aplicación web progresiva (PWA) mobile-first, modelo B2B2C**, llamada provisionalmente **&quot;VeriSol&quot;** (impulsada desde **MuttuLab** como respuesta al **Reto 14 de las 24h d&#x27;Innovació**).
+
+### 1. Contexto y problema que resuelve
+En redes sociales proliferan el clickbait y las tendencias pseudocientíficas sobre fotoprotección (como el &quot;callo solar&quot;, los protectores caseros o la quimiofobia hacia filtros solares). El consumidor medio no sabe si creer a las marcas ni a los influencers, y gran parte de la comunicación se centra solo en la playa, descuidando la vida diaria, el trabajo exterior, el deporte al aire libre y la nieve.
+
+El objetivo de VeriSol es transformar esa comunicación en una experiencia transparente, rápida y sin alarmismos, accesible al instante mediante un **código QR o etiqueta NFC en el envase cosmético** (sin necesidad de descargar ninguna app) y desde enlaces en redes sociales.
+
+### 2. Marco de rigor y cumplimiento
+- Ten en cuenta que en la Unión Europea los fotoprotectores se regulan como **cosméticos** (Reglamento CE 1223/2009) y sus alegaciones se rigen por criterios comunes (Reglamento UE 655/2013), con el concepto de **consumidor medio**.
+- Evita hacer afirmaciones médicas absolutas en los textos del producto (ej. &quot;cura&quot; o &quot;previene el cáncer&quot;) y evita promesas irreales (&quot;pantalla total&quot;, &quot;protección 100% todo el día&quot;). Usa un tono riguroso, cercano y calibrado.
+- Incluye datos de ejemplo realistas (*mock data*) claramente etiquetados como **&quot;Datos de demostración&quot;** donde no haya integración real con laboratorio o API de índice UV.
+
+### 3. Módulos y funcionalidades obligatorias del prototipo
+Construye la app con navegación inferior clara (en móvil) / lateral o superior (en escritorio), selector de idioma **ES / CA** (Español por defecto, Catalán para los textos principales) y las siguientes 5 vistas operativas:
+1. Pasaporte Solar del Producto (3 productos demo, pestañas Resumen, Filtros UV, Cómo usarlo, Transparencia, bloque &quot;Qué hace y qué NO hace&quot;, mini-traductor &quot;Peligro teórico vs. riesgo real&quot; referenciando CosIng, datos de lote demo).
+2. Verificador Anti-Clickbait (buscador + campo para pegar titular + 6 mitos precargados, 4 tarjetas: Veredicto, Evidencia, Técnica de clickbait, Posible incentivo económico).
+3. Guía por Escenario Real (5 ámbitos del reto: Vida diaria, Playa/piscina, Trabajo en exterior, Deportes al aire libre, Actividades en la nieve; ajuste de fototipo I-VI, índice UV 1-11+, sudor/agua).
+4. Simulador Visual de &quot;Errores Invisibles&quot; (slider 25%-100% de 2 mg/cm², SPF 15/30/50+, zonas olvidadas interactivas).
+5. Panel B2B &quot;Comunicación Responsable&quot; (alta/edición demo, auditor orientativo de claims en tiempo real, vista previa QR en SVG/canvas, generador de guiones cortos 15-30 s).
+Bloque transversal de Gobernanza (&quot;Cómo garantizamos la neutralidad&quot;) con las 3 reglas.
+
+### 4. Diseño visual, UX y accesibilidad
+Fondo claro cálido (#FAF9F6), tarjetas blancas con bordes sutiles, acento verde salvia oscuro / azul pizarra y ámbar suave (nunca rojo estridente para ingredientes). Contraste WCAG AA, foco de teclado visible, etiquetas aria y prefers-reduced-motion.
+
+### 5. Requisitos técnicos y entrega
+Sin dependencias de backend externo (estado/mock en memoria o localStorage). Código completo listo para ejecutar y guía de demo de 2 minutos para el jurado de MuttuLab.</pre>
+    </div>
+    <div class="card" style="margin-bottom:16px;">
+      <h2>2. Prompt Complementario — Pitch y Presentación</h2>
+      <button class="copy-btn" onclick="copyText('p2', this)">Copiar prompt</button>
+      <pre id="p2">Actúa como estratega de innovación en salud pública y comunicación cosmética para el Reto 14 de MuttuLab (24h d&#x27;Innovació).
+
+Basándote en nuestra solución **VeriSol** (plataforma web/PWA B2B2C accesible mediante QR/NFC en envases cosméticos que combina pasaporte solar transparente, verificador anti-clickbait en 20 segundos, guía para los 5 ámbitos de exposición —vida diaria, playa, trabajo exterior, deporte y nieve—, simulador de dosis y panel B2B de comunicación responsable para marcas), genera:
+1. Resumen ejecutivo en 5 líneas orientado a un jurado no técnico.
+2. Estructura de 8 diapositivas (Problema y contexto, Intereses económicos y consumidor medio, Mapa de huecos frente a apps existentes, Solución VeriSol, Diferenciadores, Gobernanza, Modelo de negocio B2B2C para MuttuLab y KPIs).
+3. Guion de pitch de 3 minutos cerrando con un ejemplo concreto (&quot;callo solar&quot;).
+4. 3 posibles preguntas difíciles del jurado con respuestas breves y sólidas.</pre>
+    </div>
+    <div class="card" style="margin-bottom:16px;">
+      <h2>3. Prompt para Canva Code (Prototipo Clicable)</h2>
+      <button class="copy-btn" onclick="copyText('p3', this)">Copiar prompt</button>
+      <pre id="p3">Crea un prototipo interactivo mobile-first (simulando una app web / PWA a la que se accede al escanear un código QR en un envase solar) llamado &quot;VeriSol&quot; para el Reto 14 de MuttuLab (24h d&#x27;Innovació).
+
+ESTILO VISUAL: Editorial cosmético limpio y luminoso. Fondo cálido (#FAF9F6), tarjetas blancas con bordes sutiles, color principal verde salvia oscuro (#2F4F4F), acento ámbar suave (#D9822B). Prohibido usar semáforos rojos alarmistas sobre ingredientes. Aviso superior: &quot;Prototipo demo · Datos ilustrativos&quot;.
+
+Barra inferior fija con 5 pestañas interactivas y selector rápido ES / CA:
+1. Pasaporte (QR): 3 productos demo con pestañas Resumen (&quot;Qué hace y qué NO hace&quot;), Filtros UV (neutrales) y Uso.
+2. Mitos (Anti-Clickbait): Buscador + 4 botones rápidos (&quot;Callo solar&quot;, &quot;Protector casero con aceite de coco&quot;, &quot;La crema es tóxica&quot;, &quot;En la nieve/nublado no hace falta&quot;). Cada mito abre 4 tarjetas: Veredicto, Evidencia, Técnica de clickbait e Interés económico detrás.
+3. Escenarios: 5 ámbitos (Vida diaria, Playa/piscina, Trabajo exterior, Deporte, Nieve) + selector de índice UV simulado.
+4. Dosis: Slider de cantidad aplicada (25%, 50%, 75%, 100%) y SPF (15, 30, 50+) + checklist de zonas olvidadas.
+5. Marcas (B2B): Auditor de claims arriesgados, botón &quot;Generar QR demo&quot; y guion de 20 segundos para Reels/TikTok.
+Botón &quot;Neutralidad&quot; con modal de 3 reglas de gobernanza.</pre>
+    </div>
+    <div class="card">
+      <h2>4. Prompt para Canva Diseño Mágico (8 Diapositivas)</h2>
+      <button class="copy-btn" onclick="copyText('p4', this)">Copiar prompt</button>
+      <pre id="p4">Crea una presentación de 8 diapositivas minimalista y moderna (paleta crema #FAF9F6, verde salvia oscuro #2F4F4F, blanco y ámbar suave #D9822B) para presentar el prototipo &quot;VeriSol&quot;, una solución B2B2C de transparencia en fotoprotección para el Reto 14 de MuttuLab (24h d&#x27;Innovació).
+
+1. Portada: &quot;VeriSol — Protección solar clara frente al clickbait&quot;. Plataforma web QR/NFC B2B2C impulsada por MuttuLab.
+2. El problema: Clickbait y mitos virales, desconfianza marcas vs. influencers y riesgo invisible fuera de la playa.
+3. Qué es VeriSol: Flujo en 3 pasos (Escanear QR/NFC -&gt; Ver datos en 20 s -&gt; Protegerse según escenario).
+4. Pantalla 1 (Pasaporte Solar): Ficha limpia sin semáforos alarmistas y bloque &quot;Qué hace y qué NO hace&quot;.
+5. Pantalla 2 (Verificador Anti-Clickbait): Desmontando el &quot;callo solar&quot; en 4 bloques.
+6. Pantalla 3 (5 Escenarios + Simulador de dosis): Vida diaria, Playa, Trabajo exterior, Deporte y Nieve + caída por subdosificación.
+7. Pantalla 4 (Panel B2B): Auditoría de claims europeos y generador de guion corto para redes.
+8. Gobernanza e impacto: 3 pilares de confianza y llamada a piloto con marcas de MuttuLab.</pre>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="inner">VeriSol · Reto 14 de MuttuLab (24h d'Innovació) — Paquete offline generado en formato ZIP. Todas las rutas de descarga son locales respecto a esta carpeta.</div>
+</footer>
+<script>
+  function showTab(id, btn) {
+    document.querySelectorAll('section.tab').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    btn.classList.add('active');
+  }
+  function copyText(id, btn) {
+    const txt = document.getElementById(id).innerText;
+    navigator.clipboard.writeText(txt).then(() => {
+      const prev = btn.innerText;
+      btn.innerText = '¡Copiado!';
+      setTimeout(() => btn.innerText = prev, 1600);
+    }).catch(() => {
+      btn.innerText = 'Selecciona y copia manualmente';
+    });
+  }
+</script>
+</body>
+</html>

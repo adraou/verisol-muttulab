@@ -1,0 +1,463 @@
+{
+  "proyecto": "VeriSol",
+  "organizacion_reto": "MuttuLab — Reto 14 (24h d'Innovació)",
+  "modelo": "PWA / Web móvil B2B2C accesible por QR o NFC en envase",
+  "aviso_datos": "Datos y valoraciones ilustrativos basados en la maqueta conceptual; imágenes de productos generadas como mockups de referencia. Verificar INCI completo, SPF y límites vigentes en el envase oficial y en CosIng (Reglamento CE 1223/2009).",
+  "resumen_muestra": {
+    "total_productos": 6,
+    "valoracion_media": 4.68,
+    "valoracion_min": 4.5,
+    "valoracion_max": 4.8,
+    "productos_spf_50_plus": 4,
+    "productos_spf_50": 2,
+    "total_filtros_uv_unicos": 10,
+    "total_menciones_filtros": 18,
+    "total_mitos": 6
+  },
+  "gobernanza": [
+    "Criterios fijos y obligatorios para todas las marcas adheridas (sin ocultar limitaciones ni alterar el orden visual).",
+    "Verificación externa o de terceros basada en evidencia y laboratorios acreditados, sin comisión por venta.",
+    "Buscador anti-clickbait y guía por escenarios gratuitos y neutrales, sin obligación de compra."
+  ],
+  "socios_y_clientes_publicos_muttulab": {
+    "socios_estrategicos_y_proyecto": [
+      {
+        "nombre": "Beauty Cluster",
+        "relacion": "Coimpulsor de Beauty Beyond Green (2026) y eventos conjuntos como Beauty Sustainability Week 2026 y jornada IQS (octubre 2025)."
+      },
+      {
+        "nombre": "Inèdit",
+        "relacion": "Co-desarrollador técnico de Beauty Beyond Green (2026), consultoría de ecodiseño y sostenibilidad en Barcelona."
+      },
+      {
+        "nombre": "Marimón Abogados",
+        "relacion": "Socio jurídico en Beauty Beyond Green (2026) en torno al greenwashing y Directiva UE 2024/825."
+      },
+      {
+        "nombre": "Devera (devera.ai)",
+        "relacion": "Alianza estratégica (noviembre 2025) para evaluaciones de Análisis de Ciclo de Vida (ACV) e impacto ambiental con IA."
+      }
+    ],
+    "clientes_publicos_testimonios": [
+      "KRIIM (Solito by Kriim)",
+      "VALY COSMETICS",
+      "SAB.solids"
+    ],
+    "colaboraciones_formacion": [
+      "IQS (Institut Químic de Sarrià, Barcelona)",
+      "Mentactiva"
+    ]
+  },
+  "productos": [
+    {
+      "id": "P-01",
+      "imagen_png": "03_Imagenes_Productos_PNG/P-01_ISDIN_Fusion_Water_Magic_SPF50.png",
+      "miniatura_png": "04_Miniaturas_Tabla_280px/P-01_ISDIN_thumb_280px.png",
+      "tarjeta_pdf": "05_Tarjetas_Productos_PDF/P-01_ISDIN_Fusion_Water_Magic_SPF50.pdf",
+      "marca": "ISDIN",
+      "nombre": "Fotoprotector Fusion Water Magic SPF 50",
+      "categoria_perfil_piel": "Facial uso diario · Todo tipo de piel (Top 1 maqueta)",
+      "spf": "SPF 50",
+      "cobertura_uva_luz_azul": "Amplio espectro UVA/UVB (verificar ratio exacto en envase)",
+      "textura_acabado": "Textura acuosa ultraligera, rápida absorción",
+      "filtros_uv_clave": "Octisalato, Avobenzona, Tinosorb S, Uvinul T 150",
+      "tipologia_filtros": "Orgánicos / químicos de amplio espectro + fotoestabilizadores",
+      "activos_excipientes": "Ácido Hialurónico, Vitamina E, extracto de microalga antioxidante",
+      "valoracion_demo_sobre_5": 4.8,
+      "escenario_ideal": "Vida diaria (urbano)",
+      "que_hace": "Muy ligero y cómodo para reaplicar a diario; reduce la barrera sensorial que hace abandonar el protector fuera de la playa.",
+      "que_no_hace": "No es «pantalla total» ni dura todo el día; requiere cantidad suficiente (~2 dedos en rostro) y reaplicación periódica.",
+      "estado_verificacion": "Demo - Pendiente",
+      "notas_regulatorias": "Confirmar INCI completo y posibles variantes de la gama Magic según año/lote en envase oficial."
+    },
+    {
+      "id": "P-02",
+      "imagen_png": "03_Imagenes_Productos_PNG/P-02_Heliocare_360_Gel_Oil_Free_SPF50.png",
+      "miniatura_png": "04_Miniaturas_Tabla_280px/P-02_Heliocare_thumb_280px.png",
+      "tarjeta_pdf": "05_Tarjetas_Productos_PDF/P-02_Heliocare_360_Gel_Oil_Free_SPF50.pdf",
+      "marca": "HELIOCARE",
+      "nombre": "360° Gel Oil-Free SPF 50",
+      "categoria_perfil_piel": "Facial · Piel mixta, grasa o con tendencia acneica",
+      "spf": "SPF 50",
+      "cobertura_uva_luz_azul": "Amplio espectro UVA/UVB + enfoque antioxidante",
+      "textura_acabado": "Gel toque seco, acabado mate seborregulador",
+      "filtros_uv_clave": "Tinosorb S, Uvinul A Plus, Octisalato",
+      "tipologia_filtros": "Orgánicos / químicos + complejo botánico antioxidante",
+      "activos_excipientes": "Fernblock® (Polypodium leucotomos), Vitaminas C y E, Té verde, Niacinamida",
+      "valoracion_demo_sobre_5": 4.7,
+      "escenario_ideal": "Vida diaria / Deportes al aire libre",
+      "que_hace": "Buen control de brillos y soporte antioxidante complementario frente al estrés oxidativo asociado al sol.",
+      "que_no_hace": "Los antioxidantes NO sustituyen al filtro UV ni permiten ampliar el tiempo sin reaplicar tras sudor o baño.",
+      "estado_verificacion": "Demo - Pendiente",
+      "notas_regulatorias": "Validar en envase si la fórmula comercial vigente incluye filtros adicionales o minerales."
+    },
+    {
+      "id": "P-03",
+      "imagen_png": "03_Imagenes_Productos_PNG/P-03_La_Roche_Posay_Anthelios_UVMune400_SPF50plus.png",
+      "miniatura_png": "04_Miniaturas_Tabla_280px/P-03_La_Roche_Posay_thumb_280px.png",
+      "tarjeta_pdf": "05_Tarjetas_Productos_PDF/P-03_La_Roche_Posay_Anthelios_UVMune400_SPF50plus.pdf",
+      "marca": "LA ROCHE-POSAY",
+      "nombre": "Anthelios UVMune 400 SPF 50+",
+      "categoria_perfil_piel": "Facial · Piel sensible o propensa a manchas",
+      "spf": "SPF 50+",
+      "cobertura_uva_luz_azul": "UVA ultra-largo (hasta 400 nm) + UVA/UVB",
+      "textura_acabado": "Fluido invisible de shake, absorción rápida",
+      "filtros_uv_clave": "Mexoryl 400, Mexoryl XL, Tinosorb S",
+      "tipologia_filtros": "Orgánicos / químicos de última generación",
+      "activos_excipientes": "Glicerina, Agua Termal, agentes antioxidantes",
+      "valoracion_demo_sobre_5": 4.8,
+      "escenario_ideal": "Playa / piscina / Nieve",
+      "que_hace": "Alta protección frente a UVA ultra-largo, relevante en piel sensible y prevención del fotoenvejecimiento y manchas.",
+      "que_no_hace": "No impide el daño solar si se aplica poca cantidad o se olvida cuello, orejas, párpados o labios.",
+      "estado_verificacion": "Demo - Pendiente",
+      "notas_regulatorias": "Confirmar lista INCI completa (suelen coexistir otros filtros UVB/UVA en el fluido real)."
+    },
+    {
+      "id": "P-04",
+      "imagen_png": "03_Imagenes_Productos_PNG/P-04_Avene_Ultra_Fluido_Invisible_SPF50plus.png",
+      "miniatura_png": "04_Miniaturas_Tabla_280px/P-04_Avene_thumb_280px.png",
+      "tarjeta_pdf": "05_Tarjetas_Productos_PDF/P-04_Avene_Ultra_Fluido_Invisible_SPF50plus.pdf",
+      "marca": "AVÈNE",
+      "nombre": "Ultra-Fluido Invisible SPF 50+",
+      "categoria_perfil_piel": "Facial · Piel sensible e intolerante",
+      "spf": "SPF 50+",
+      "cobertura_uva_luz_azul": "UVA/UVB + luz azul visible (HEV) vía TriAsorB™",
+      "textura_acabado": "Ultra-fluido ligero, acabado imperceptible",
+      "filtros_uv_clave": "TriAsorB™, Tinosorb S, Avobenzona",
+      "tipologia_filtros": "Orgánicos / químicos de nueva generación",
+      "activos_excipientes": "Agua Termal de Avène, Pre-tocoferil (antioxidante)",
+      "valoracion_demo_sobre_5": 4.6,
+      "escenario_ideal": "Vida diaria / Piel sensible",
+      "que_hace": "Alta tolerancia cutánea destacada y acabado discreto que facilita el uso continuado fuera de verano.",
+      "que_no_hace": "No equivale a protección física completa; en nieve o exterior laboral conviene complementar con gafas, gorra y sombra.",
+      "estado_verificacion": "Demo - Pendiente",
+      "notas_regulatorias": "Verificar presencia exacta de Avobenzona y resto de filtros en la referencia comercial vigente."
+    },
+    {
+      "id": "P-05",
+      "imagen_png": "03_Imagenes_Productos_PNG/P-05_Eucerin_Sun_Gel_Cream_Oil_Control_SPF50plus.png",
+      "miniatura_png": "04_Miniaturas_Tabla_280px/P-05_Eucerin_thumb_280px.png",
+      "tarjeta_pdf": "05_Tarjetas_Productos_PDF/P-05_Eucerin_Sun_Gel_Cream_Oil_Control_SPF50plus.pdf",
+      "marca": "EUCERIN",
+      "nombre": "Sun Gel-Cream Oil Control SPF 50+",
+      "categoria_perfil_piel": "Facial · Piel grasa / brillos persistentes",
+      "spf": "SPF 50+",
+      "cobertura_uva_luz_azul": "Amplio espectro UVA/UVB (verificar símbolo UVA)",
+      "textura_acabado": "Gel-crema toque seco, efecto matificante",
+      "filtros_uv_clave": "Tinosorb S, Homosalato",
+      "tipologia_filtros": "Orgánicos / químicos + activos seborreguladores",
+      "activos_excipientes": "Licochalcona A (antioxidante), Ácido glicirretínico, Carnitina",
+      "valoracion_demo_sobre_5": 4.7,
+      "escenario_ideal": "Trabajo en exteriores / Vida diaria",
+      "que_hace": "Enfoque en acabado seco prolongado (la maqueta cita 8 h de control de grasa) y buena adherencia sin residuo pegajoso.",
+      "que_no_hace": "El «efecto mate 8 h» se refiere al control de grasa, NO a 8 h continuas de protección solar sin reaplicar.",
+      "estado_verificacion": "Demo - Pendiente",
+      "notas_regulatorias": "Revisar concentración de Homosalato conforme a límites vigentes del Anexo VI (Reglamento CE 1223/2009 / CosIng)."
+    },
+    {
+      "id": "P-06",
+      "imagen_png": "03_Imagenes_Productos_PNG/P-06_Garnier_Delial_Super_UV_Fluido_SPF50plus.png",
+      "miniatura_png": "04_Miniaturas_Tabla_280px/P-06_Garnier_Delial_thumb_280px.png",
+      "tarjeta_pdf": "05_Tarjetas_Productos_PDF/P-06_Garnier_Delial_Super_UV_Fluido_SPF50plus.pdf",
+      "marca": "GARNIER DELIAL",
+      "nombre": "Super UV Fluido SPF 50+",
+      "categoria_perfil_piel": "Facial diario · Enfoque accesibilidad / calidad-precio",
+      "spf": "SPF 50+",
+      "cobertura_uva_luz_azul": "Amplio espectro UVA/UVB",
+      "textura_acabado": "Fluido hidratante ligero de uso cotidiano",
+      "filtros_uv_clave": "Mexoryl SX, Mexoryl XL, Tinosorb S",
+      "tipologia_filtros": "Orgánicos / químicos de amplio espectro",
+      "activos_excipientes": "Ácido Hialurónico, Glicerina (entre otros; completar INCI)",
+      "valoracion_demo_sobre_5": 4.5,
+      "escenario_ideal": "Vida diaria (accesible)",
+      "que_hace": "Alternativa más accesible económicamente para combatir la barrera del precio en el uso diario anual.",
+      "que_no_hace": "El texto de la maqueta está parcialmente recortado; no sustituye a un producto específico resistente al agua para baño prolongado.",
+      "estado_verificacion": "Demo - Pendiente",
+      "notas_regulatorias": "Completar activos recortados en la maqueta visual contrastando el envase oficial vigente."
+    }
+  ],
+  "filtros_uv": [
+    {
+      "nombre_comun": "Tinosorb S",
+      "inci": "Bis-Ethylhexyloxyphenol Methoxyphenyl Triazine",
+      "espectro_principal": "Amplio espectro (UVA + UVB)",
+      "tipo_familia": "Orgánico de nueva generación",
+      "explicacion_neutra": "Filtro muy fotoestable que absorbe rayos UVA y UVB; ayuda además a estabilizar otros filtros como la avobenzona.",
+      "marco_regulatorio_ue": "Autorizado en el Anexo VI del Reglamento CE 1223/2009; consultar límite máximo vigente en CosIng.",
+      "productos_en_muestra": 6,
+      "porcentaje_muestra": 1.0
+    },
+    {
+      "nombre_comun": "Octisalato",
+      "inci": "Ethylhexyl Salicylate",
+      "espectro_principal": "UVB",
+      "tipo_familia": "Orgánico (salicilato)",
+      "explicacion_neutra": "Refuerza la protección frente a quemaduras UVB y contribuye a solubilizar y hacer más agradables otros filtros en la fórmula.",
+      "marco_regulatorio_ue": "Autorizado en la UE con concentración máxima regulada en Anexo VI; evaluar siempre dentro de la fórmula total.",
+      "productos_en_muestra": 2,
+      "porcentaje_muestra": 0.3333
+    },
+    {
+      "nombre_comun": "Avobenzona",
+      "inci": "Butyl Methoxydibenzoylmethane",
+      "espectro_principal": "UVA (incluye UVA largo)",
+      "tipo_familia": "Orgánico clásico de referencia",
+      "explicacion_neutra": "Uno de los filtros UVA más utilizados. Se degrada más rápido con el sol si va solo, por eso se combina con estabilizadores.",
+      "marco_regulatorio_ue": "Autorizado en la UE bajo límites máximos específicos en CosIng; clave su fotoestabilización en laboratorio.",
+      "productos_en_muestra": 2,
+      "porcentaje_muestra": 0.3333
+    },
+    {
+      "nombre_comun": "Mexoryl XL",
+      "inci": "Drometrizole Trisiloxane",
+      "espectro_principal": "Amplio espectro (UVA + UVB)",
+      "tipo_familia": "Orgánico fotoestable (grupo L'Oréal)",
+      "explicacion_neutra": "Aporta protección equilibrada UVA y UVB y buena resistencia al agua en fluidos ligeros.",
+      "marco_regulatorio_ue": "Autorizado en Anexo VI del Reglamento CE 1223/2009; verificar límites vigentes en CosIng.",
+      "productos_en_muestra": 2,
+      "porcentaje_muestra": 0.3333
+    },
+    {
+      "nombre_comun": "Uvinul T 150",
+      "inci": "Ethylhexyl Triazone",
+      "espectro_principal": "UVB",
+      "tipo_familia": "Orgánico de alta eficacia",
+      "explicacion_neutra": "Filtro UVB muy potente y fotoestable que permite alcanzar SPF altos usando concentraciones relativamente bajas.",
+      "marco_regulatorio_ue": "Autorizado en la UE; perfil de baja penetración cutánea por su tamaño molecular.",
+      "productos_en_muestra": 1,
+      "porcentaje_muestra": 0.1667
+    },
+    {
+      "nombre_comun": "Uvinul A Plus",
+      "inci": "Diethylamino Hydroxybenzoyl Hexyl Benzoate",
+      "espectro_principal": "UVA",
+      "tipo_familia": "Orgánico fotoestable",
+      "explicacion_neutra": "Ofrece cobertura sostenida frente a la radiación UVA responsable del fotoenvejecimiento y se combina bien con filtros UVB.",
+      "marco_regulatorio_ue": "Autorizado en la UE con límite máximo regulado en Anexo VI / CosIng.",
+      "productos_en_muestra": 1,
+      "porcentaje_muestra": 0.1667
+    },
+    {
+      "nombre_comun": "Mexoryl 400",
+      "inci": "Methoxypropylamino Cyclohexenylidene Ethoxyethylcyanoacetate",
+      "espectro_principal": "UVA ultra-largo (380–400 nm)",
+      "tipo_familia": "Orgánico de última generación",
+      "explicacion_neutra": "Diseñado específicamente para cubrir la franja más larga del espectro UVA, tradicionalmente más difícil de filtrar.",
+      "marco_regulatorio_ue": "Evaluado por el SCCS y autorizado en el Anexo VI de la UE; símbolo de innovación regulatoria.",
+      "productos_en_muestra": 1,
+      "porcentaje_muestra": 0.1667
+    },
+    {
+      "nombre_comun": "Mexoryl SX",
+      "inci": "Terephthalylidene Dicamphor Sulfonic Acid",
+      "espectro_principal": "UVA corto",
+      "tipo_familia": "Orgánico hidrosoluble",
+      "explicacion_neutra": "Filtro clásico soluble en fase acuosa que aporta sensación ligera y buena cobertura frente a rayos UVA cortos.",
+      "marco_regulatorio_ue": "Autorizado en la UE en Anexo VI; se utiliza habitualmente combinado con filtros liposolubles.",
+      "productos_en_muestra": 1,
+      "porcentaje_muestra": 0.1667
+    },
+    {
+      "nombre_comun": "TriAsorB™",
+      "inci": "Phenylene Bis-Diphenyltriazine",
+      "espectro_principal": "UVA + UVB + Luz azul (HEV)",
+      "tipo_familia": "Orgánico particulado ultrafino",
+      "explicacion_neutra": "Filtro de amplio espectro que extiende la protección hacia la luz visible de alta energía (luz azul solar).",
+      "marco_regulatorio_ue": "Aprobado en el Anexo VI de la UE tras evaluación científica del SCCS.",
+      "productos_en_muestra": 1,
+      "porcentaje_muestra": 0.1667
+    },
+    {
+      "nombre_comun": "Homosalato",
+      "inci": "Homosalate",
+      "espectro_principal": "UVB",
+      "tipo_familia": "Orgánico (salicilato)",
+      "explicacion_neutra": "Filtro UVB que actúa como apoyo en texturas ligeras y ayuda a disolver filtros sólidos.",
+      "marco_regulatorio_ue": "En la UE su límite máximo fue revisado y restringido por el Anexo VI tras dictámenes del SCCS; verificar vigencia en CosIng.",
+      "productos_en_muestra": 1,
+      "porcentaje_muestra": 0.1667
+    }
+  ],
+  "escenarios": [
+    {
+      "ambito": "Vida diaria (urbano)",
+      "percepcion_mito": "«Si no voy a la playa o está nublado, no hace falta». Confusión con el SPF del maquillaje.",
+      "barrera_real": "Pereza, textura cosmética pesada, coste anual y falta de hábito fuera de verano.",
+      "dosis_visual": "Rostro y cuello: ~2 líneas de dedo (≈ 2 mg/cm² de referencia).",
+      "reaplicacion": "Cada ~2 h si hay exposición exterior directa continuada.",
+      "recomendacion_practica": "Priorizar fluidos ligeros y accesibles; consultar índice UV aunque esté nublado."
+    },
+    {
+      "ambito": "Playa / piscina",
+      "percepcion_mito": "El bronceado se percibe como «salud»; falsa seguridad con «pantalla total» o «waterproof».",
+      "barrera_real": "Aplicar menos cantidad de la debida, olvidar zonas y no reaplicar tras el baño o toalla.",
+      "dosis_visual": "Rostro: ~2 dedos. Cuerpo adulto: referencia orientativa de ~6 cucharaditas (~30–35 ml).",
+      "reaplicacion": "Cada ~2 h y siempre tras baño prolongado, sudor o secado con toalla.",
+      "recomendacion_practica": "Combinar crema resistente al agua con sombra, gorra, gafas y evitar horas centrales."
+    },
+    {
+      "ambito": "Trabajo en exteriores",
+      "percepcion_mito": "«Ya estoy curtido / acostumbrado al sol». Baja percepción como riesgo laboral.",
+      "barrera_real": "Sudoración, polvo, incomodidad sensorial, falta de sombra o tiempo en obra/campo.",
+      "dosis_visual": "Rostro, orejas, nuca y antebrazos con capa uniforme antes de iniciar turno.",
+      "reaplicacion": "En descansos clave (~cada 2 h en exposición alta) según normativa PRL.",
+      "recomendacion_practica": "Integrar fotoprotección como EPI complementario junto a ropa técnica de manga larga y sombrero."
+    },
+    {
+      "ambito": "Deportes al aire libre",
+      "percepcion_mito": "El rendimiento y la ligereza desplazan la protección solar a segundo plano.",
+      "barrera_real": "Escozor ocular por el sudor, textura pegajosa y dificultad para reaplicar en ruta.",
+      "dosis_visual": "Aplicar 15–30 min antes de salir; llevar formato stick o compacto para retoques.",
+      "reaplicacion": "Cada ~2 h (antes si hay sudoración intensa o fricción).",
+      "recomendacion_practica": "Buscar fórmulas resistentes al sudor y complementar con gorra técnica y gafas deportivas UV."
+    },
+    {
+      "ambito": "Actividades en la nieve",
+      "percepcion_mito": "El frío reduce la sensación térmica y se confunde calor con radiación UV.",
+      "barrera_real": "Mayor altitud (+ radiación) y reflejo elevado de la nieve fresca (hasta ~80%).",
+      "dosis_visual": "Capa generosa en rostro, nariz, orejas, labios (bálsamo SPF) y zona bajo mentón.",
+      "reaplicacion": "Cada ~2 h (el viento y el sudor reducen la película protectora).",
+      "recomendacion_practica": "Formato stick de alta tolerancia + gafas/máscara homologadas para alta montaña."
+    }
+  ],
+  "matriz_idoneidad": [
+    {
+      "producto": "ISDIN — Fotoprotector Fusion Water Magic SPF 50",
+      "vida_diaria": "★ Ideal",
+      "playa_piscina": "✓ Apto",
+      "trabajo_exteriores": "○ Limitado",
+      "deportes_aire_libre": "✓ Apto",
+      "nieve_montana": "○ Limitado"
+    },
+    {
+      "producto": "HELIOCARE — 360° Gel Oil-Free SPF 50",
+      "vida_diaria": "★ Ideal",
+      "playa_piscina": "✓ Apto",
+      "trabajo_exteriores": "✓ Apto",
+      "deportes_aire_libre": "★ Ideal",
+      "nieve_montana": "○ Limitado"
+    },
+    {
+      "producto": "LA ROCHE-POSAY — Anthelios UVMune 400 SPF 50+",
+      "vida_diaria": "✓ Apto",
+      "playa_piscina": "★ Ideal",
+      "trabajo_exteriores": "✓ Apto",
+      "deportes_aire_libre": "✓ Apto",
+      "nieve_montana": "★ Ideal"
+    },
+    {
+      "producto": "AVÈNE — Ultra-Fluido Invisible SPF 50+",
+      "vida_diaria": "★ Ideal",
+      "playa_piscina": "✓ Apto",
+      "trabajo_exteriores": "○ Limitado",
+      "deportes_aire_libre": "○ Limitado",
+      "nieve_montana": "✓ Apto"
+    },
+    {
+      "producto": "EUCERIN — Sun Gel-Cream Oil Control SPF 50+",
+      "vida_diaria": "★ Ideal",
+      "playa_piscina": "✓ Apto",
+      "trabajo_exteriores": "★ Ideal",
+      "deportes_aire_libre": "✓ Apto",
+      "nieve_montana": "○ Limitado"
+    },
+    {
+      "producto": "GARNIER DELIAL — Super UV Fluido SPF 50+",
+      "vida_diaria": "★ Ideal",
+      "playa_piscina": "○ Limitado",
+      "trabajo_exteriores": "○ Limitado",
+      "deportes_aire_libre": "○ Limitado",
+      "nieve_montana": "○ Limitado"
+    }
+  ],
+  "simulador_dosis_didactico": [
+    {
+      "fraccion_aplicada": 0.25,
+      "mg_cm2": 0.5,
+      "spf_efectivo_sobre_15": 2.0,
+      "spf_efectivo_sobre_30": 2.3,
+      "spf_efectivo_sobre_50": 2.7,
+      "interpretacion": "Muy insuficiente: caída drástica de protección real."
+    },
+    {
+      "fraccion_aplicada": 0.5,
+      "mg_cm2": 1.0,
+      "spf_efectivo_sobre_15": 3.9,
+      "spf_efectivo_sobre_30": 5.5,
+      "spf_efectivo_sobre_50": 7.1,
+      "interpretacion": "Mitad de dosis (muy común): protección muy inferior al envase."
+    },
+    {
+      "fraccion_aplicada": 0.75,
+      "mg_cm2": 1.5,
+      "spf_efectivo_sobre_15": 7.6,
+      "spf_efectivo_sobre_30": 12.8,
+      "spf_efectivo_sobre_50": 18.8,
+      "interpretacion": "Cercano al estándar, pero por debajo de la prueba de laboratorio."
+    },
+    {
+      "fraccion_aplicada": 1.0,
+      "mg_cm2": 2.0,
+      "spf_efectivo_sobre_15": 15.0,
+      "spf_efectivo_sobre_30": 30.0,
+      "spf_efectivo_sobre_50": 50.0,
+      "interpretacion": "Dosis estándar de laboratorio ISO (≈ 2 mg/cm²)."
+    }
+  ],
+  "mitos_anticlickbait": [
+    {
+      "id": "M-01",
+      "mito_titular": "«El callo solar entrena tu piel para no quemarse»",
+      "veredicto": "Falso: broncearse no sustituye al fotoprotector ni evita el daño celular.",
+      "evidencia": "El bronceado y el engrosamiento cutáneo aportan una defensa mínima natural, pero no frenan el daño acumulativo en el ADN ni el riesgo de cáncer de piel.",
+      "tecnica_clickbait": "Falso secreto / atajo milagroso; simplificación extrema.",
+      "posible_incentivo": "Viralidad y monetización de atención; venta de guías de «exposición ancestral» o suplementos.",
+      "gancho_honesto_reels": "«Tu piel no hace callo contra el sol: mira con cámara UV lo que pasa aunque no te pongas rojo»."
+    },
+    {
+      "id": "M-02",
+      "mito_titular": "«Protector solar casero con aceite de coco y óxido de zinc»",
+      "veredicto": "No fiable: la eficacia solar real no se puede garantizar en una mezcla casera.",
+      "evidencia": "El óxido de zinc mal dispersado no crea una película uniforme; el SPF real cae de forma impredecible y los aceites vegetales aportan protección mínima.",
+      "tecnica_clickbait": "Apelación a lo «natural» y sensación de autosuficiencia DIY.",
+      "posible_incentivo": "Tráfico en redes, blogs con anuncios, afiliación de materias primas o cursos alternativos.",
+      "gancho_honesto_reels": "«¿Cuánto protege realmente una crema casera? La diferencia invisible entre mezclar en cocina y formular en laboratorio»."
+    },
+    {
+      "id": "M-03",
+      "mito_titular": "«Tu crema solar es más tóxica que el sol»",
+      "veredicto": "Engañoso: confunde peligro teórico de un ingrediente con riesgo real en la fórmula.",
+      "evidencia": "La radiación UV es un carcinógeno conocido. Los filtros autorizados en la UE se evalúan por el SCCS según dosis y exposición real dentro del producto terminado.",
+      "tecnica_clickbait": "Alarmismo emocional y conspiración («la verdad oculta»).",
+      "posible_incentivo": "Venta de cosmética «alternativa», miedo rentable en clics y programas de detox/wellness.",
+      "gancho_honesto_reels": "«¿Te preocupa un filtro solar? Así se calcula la diferencia entre peligro teórico y riesgo real en la UE»."
+    },
+    {
+      "id": "M-04",
+      "mito_titular": "«Si está nublado o hace frío en la nieve no hace falta protección»",
+      "veredicto": "Falso: el frío y las nubes no eliminan la radiación ultravioleta.",
+      "evidencia": "Parte importante de los rayos UVA/UVB atraviesa nubes ligeras; en montaña, la altitud incrementa la radiación y la nieve fresca refleja una gran proporción.",
+      "tecnica_clickbait": "Sesgo cotidiano (confundir calor térmico con UV).",
+      "posible_incentivo": "Desinformación orgánica y falta de educación estacional fuera del verano.",
+      "gancho_honesto_reels": "«Hace 0 °C pero te quemas igual: el error más repetido en días nublados y pistas de esquí»."
+    },
+    {
+      "id": "M-05",
+      "mito_titular": "«El maquillaje con SPF 15 ya equivale a un protector solar»",
+      "veredicto": "Insuficiente: normalmente se aplica mucha menos cantidad de la necesaria.",
+      "evidencia": "Para alcanzar el SPF del envase se requeriría una capa de maquillaje mucho más gruesa de la habitual; funciona como extra, no como sustituto principal.",
+      "tecnica_clickbait": "Falsa equivalencia / conveniencia comercial.",
+      "posible_incentivo": "Claims ambiguos de cosmética de color para ganar atractivo de venta multifunción.",
+      "gancho_honesto_reels": "«¿Cuánta base de maquillaje haría falta para llegar al SPF 15 de verdad? Spoiler: mucha más de la que usas»."
+    },
+    {
+      "id": "M-06",
+      "mito_titular": "«Las cremas minerales son las únicas seguras»",
+      "veredicto": "Incorrecto: tanto los filtros minerales como los orgánicos autorizados en la UE son seguros.",
+      "evidencia": "Ambos tipos cumplen los mismos controles de seguridad y eficacia europeos; elegir uno u otro depende de tolerancia cutánea, cosmética y preferencias personales.",
+      "tecnica_clickbait": "Polarización artificial («buenos vs. malos»).",
+      "posible_incentivo": "Estrategias de diferenciación por miedo o etiquetas ambiguas tipo «sin químicos».",
+      "gancho_honesto_reels": "«Mineral vs. químico: no hay buenos ni malos, sino cuál tolera mejor tu piel y vas a reaplicar de verdad»."
+    }
+  ]
+}

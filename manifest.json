@@ -1,0 +1,10 @@
+{
+  "name": "VeriSol by MuttuLab",
+  "short_name": "VeriSol",
+  "description": "Pasaporte solar transparente, verificador anti-clickbait y comunicación cosmética responsable (Reto 14 · 24h d'Innovació).",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#FAF9F6",
+  "theme_color": "#2F4F4F",
+  "lang": "es"
+}
