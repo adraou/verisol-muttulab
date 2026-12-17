@@ -146,6 +146,7 @@ export default function SunChallengeView({ currentUser, socialOrigin = '' }) {
   const [selectedDay, setSelectedDay] = useState(7);
   const [feedback, setFeedback] = useState('');
   const [remCaseId, setRemCaseId] = useState('ciudad');
+  const [remMinutes, setRemMinutes] = useState(120);
   const [remSec, setRemSec] = useState(0);
   const [remRunning, setRemRunning] = useState(false);
   const [remAlert, setRemAlert] = useState('');
@@ -171,18 +172,24 @@ export default function SunChallengeView({ currentUser, socialOrigin = '' }) {
 
   const activeRemCase = REMINDER_CASES.find((c) => c.id === remCaseId) || REMINDER_CASES[0];
 
+  function selectRemCase(c) {
+    setRemCaseId(c.id);
+    setRemMinutes(c.min);
+  }
+
   function startCaseReminder() {
+    const mins = Math.max(1, Math.min(360, Number(remMinutes) || activeRemCase.min));
     setRemAlert('');
-    setRemSec(activeRemCase.min * 60);
+    setRemSec(mins * 60);
     setRemRunning(true);
     if (typeof Notification !== 'undefined' && Notification.permission === 'default') {
       Notification.requestPermission().catch(() => {});
     }
     if (!state.completedHabits.includes('reaplicar')) {
       setState((prev) => ({ ...prev, points: prev.points + 15 }));
-      setFeedback(`Recordatorio activado (${activeRemCase.label} · ${activeRemCase.min} min). +15 puntos por cuidar tu rutina.`);
+      setFeedback(`Recordatorio activado (${activeRemCase.label} · ${mins} min). +15 puntos por cuidar tu rutina.`);
     } else {
-      setFeedback(`Recordatorio activado para ${activeRemCase.label} (${activeRemCase.min} min).`);
+      setFeedback(`Recordatorio activado para ${activeRemCase.label} (${mins} min).`);
     }
   }
 
@@ -399,19 +406,40 @@ export default function SunChallengeView({ currentUser, socialOrigin = '' }) {
             <article class="card">
               <h2 class="card-title">Recordatorio de crema según tu caso</h2>
               <p class="muted" style={{ marginBottom: '10px' }}>Elige dónde vas a estar hoy y te avisamos cuándo reaplicar.</p>
-              <div class="filter-pills" style={{ marginBottom: '12px' }}>
+              <div class="filter-pills" style={{ marginBottom: '10px' }}>
                 {REMINDER_CASES.map((c) => (
-                  <button key={c.id} type="button" class={`filter-pill ${remCaseId === c.id ? 'active' : ''}`} onClick={() => setRemCaseId(c.id)}>
+                  <button key={c.id} type="button" class={`filter-pill ${remCaseId === c.id ? 'active' : ''}`} onClick={() => selectRemCase(c)}>
                     {c.label}
                   </button>
                 ))}
               </div>
-              <p style={{ fontSize: '0.88rem', margin: '0 0 12px' }}>{activeRemCase.note}</p>
+              <p style={{ fontSize: '0.86rem', margin: '0 0 12px', color: 'var(--muted)' }}>{activeRemCase.note}</p>
+
+              <div class="control-group" style={{ marginBottom: '12px' }}>
+                <label class="field-label">Elige cada cuántos minutos quieres el aviso</label>
+                <div class="filter-pills" style={{ alignItems: 'center' }}>
+                  {[30, 45, 60, 80, 90, 120].map((m) => (
+                    <button key={m} type="button" class={`filter-pill ${Number(remMinutes) === m ? 'active' : ''}`} onClick={() => setRemMinutes(m)}>
+                      {m} min
+                    </button>
+                  ))}
+                  <input
+                    type="number"
+                    min="1"
+                    max="360"
+                    value={remMinutes}
+                    onInput={(e) => setRemMinutes(e.target.value)}
+                    style={{ width: '92px', padding: '6px 10px', fontSize: '0.84rem' }}
+                    aria-label="Minutos personalizados"
+                  />
+                </div>
+              </div>
+
               <div class="timer-box" style={{ marginTop: 0 }}>
                 <div>
                   <span class="scan-label" style={{ marginBottom: '2px' }}>Próximo aviso ({activeRemCase.label})</span>
                   <div class="timer-readout">
-                    {remRunning ? formatCountdown(remSec) : `${activeRemCase.min} min`}
+                    {remRunning ? formatCountdown(remSec) : `${Math.max(1, Number(remMinutes) || activeRemCase.min)} min`}
                   </div>
                   {remAlert && <small style={{ color: '#9A3412', fontWeight: 700 }}>{remAlert}</small>}
                 </div>

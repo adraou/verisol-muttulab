@@ -457,6 +457,7 @@ export default function App() {
   const [guideScenId, setGuideScenId] = useState('diaria');
   const [guidePhoto, setGuidePhoto] = useState('I-II');
   const [guideUv, setGuideUv] = useState('alto');
+  const [guideTimerMin, setGuideTimerMin] = useState(120);
   const [timerSec, setTimerSec] = useState(0);
   const [timerRunning, setTimerRunning] = useState(false);
   const [timerAlert, setTimerAlert] = useState('');
@@ -1564,7 +1565,7 @@ export default function App() {
                   <label class="field-label">1. ¿Dónde vas a estar?</label>
                   <div class="filter-pills">
                     {SCENARIO_GUIDES.map((sc) => (
-                      <button key={sc.id} type="button" class={`filter-pill ${guideScenId === sc.id ? 'active' : ''}`} onClick={() => setGuideScenId(sc.id)}>
+                      <button key={sc.id} type="button" class={`filter-pill ${guideScenId === sc.id ? 'active' : ''}`} onClick={() => { setGuideScenId(sc.id); setGuideTimerMin(sc.defaultTimerMin); }}>
                         {sc.label}
                       </button>
                     ))}
@@ -1600,24 +1601,39 @@ export default function App() {
 
                 <p class="footnote" style={{ marginTop: '12px' }}>{uvAdvice} {photoAdvice}</p>
 
+                <div class="control-group" style={{ marginTop: '14px', marginBottom: '10px' }}>
+                  <label class="field-label">Tiempo de recordatorio preferido (minutos)</label>
+                  <div class="filter-pills" style={{ alignItems: 'center' }}>
+                    {[30, 45, 60, 80, 90, 120].map((m) => (
+                      <button key={m} type="button" class={`filter-pill ${Number(guideTimerMin) === m ? 'active' : ''}`} onClick={() => setGuideTimerMin(m)}>
+                        {m} min
+                      </button>
+                    ))}
+                    <input
+                      type="number"
+                      min="1"
+                      max="360"
+                      value={guideTimerMin}
+                      onInput={(e) => setGuideTimerMin(e.target.value)}
+                      style={{ width: '92px', padding: '6px 10px', fontSize: '0.84rem' }}
+                      aria-label="Minutos personalizados"
+                    />
+                  </div>
+                </div>
+
                 <div class="timer-box">
                   <div>
                     <span class="scan-label" style={{ marginBottom: '2px' }}>Recordatorio de reaplicación</span>
                     <div class="timer-readout">
-                      {timerRunning ? formatTimer(timerSec) : `Listo (${activeScen.defaultTimerMin} min)`}
+                      {timerRunning ? formatTimer(timerSec) : `${Math.max(1, Number(guideTimerMin) || activeScen.defaultTimerMin)} min`}
                     </div>
                     {timerAlert && <small style={{ color: '#9A3412', fontWeight: 700 }}>{timerAlert}</small>}
                   </div>
                   <div class="action-row" style={{ marginTop: 0 }}>
                     {!timerRunning ? (
-                      <>
-                        <button type="button" class="btn btn-primary btn-sm" onClick={() => startReapplyTimer(activeScen.defaultTimerMin)}>
-                          Avisarme en {activeScen.defaultTimerMin} min
-                        </button>
-                        <button type="button" class="btn btn-outline btn-sm" onClick={() => startReapplyTimer(40)}>
-                          40 min (agua)
-                        </button>
-                      </>
+                      <button type="button" class="btn btn-primary btn-sm" onClick={() => startReapplyTimer(Math.max(1, Math.min(360, Number(guideTimerMin) || activeScen.defaultTimerMin)))}>
+                        Avisarme en {Math.max(1, Number(guideTimerMin) || activeScen.defaultTimerMin)} min
+                      </button>
                     ) : (
                       <button type="button" class="btn btn-danger-outline btn-sm" onClick={() => { setTimerRunning(false); setTimerSec(0); }}>
                         Detener aviso
