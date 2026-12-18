@@ -78,38 +78,35 @@ export const SEED_USERS = [
   { id: 'u-admin', email: 'admin@verisol.muttulab.com', pw: 'verisol2026', name: 'Admin VeriSol', role: 'admin', company_name: 'VeriSol / MuttuLab', badge_info: 'Administrador VeriSol' },
   { id: 'u-manager', email: 'gestor@verisol.muttulab.com', pw: 'verisol2026', name: 'Núria V. (Gestora)', role: 'manager', company_name: 'VeriSol / MuttuLab', badge_info: 'Gestora VeriSol' },
   { id: 'u-ona', email: 'ona.benfatta@farmacia.verisol', pw: 'farmacia2026', name: 'Ona Benfatta Saiz', role: 'pharmacist', company_name: null, badge_info: 'Farmacéutica · Grup 8' },
-  { id: 'u-carla', email: 'carla.raurell@test-a.verisol', pw: 'empresa2026', name: 'Carla Raurell Pont', role: 'company', company_name: 'MARCA TEST A', badge_info: 'Empresa · MARCA TEST A' },
-  { id: 'u-elisabeth', email: 'elisabeth.duran@test-b.verisol', pw: 'empresa2026', name: 'Elisabeth Duran Oliveras', role: 'company', company_name: 'MARCA TEST B', badge_info: 'Empresa · MARCA TEST B' },
-  { id: 'u-raquel', email: 'raquel.rived@test-c.verisol', pw: 'empresa2026', name: 'Raquel Rived Martin', role: 'company', company_name: 'MARCA TEST C', badge_info: 'Empresa · MARCA TEST C' },
-  { id: 'u-rita', email: 'rita.torrent@test-d.verisol', pw: 'empresa2026', name: 'Rita Torrent Pons', role: 'company', company_name: 'MARCA TEST D', badge_info: 'Empresa · MARCA TEST D' },
-  { id: 'u-eric', email: 'eric.botello@test-e.verisol', pw: 'empresa2026', name: 'Eric Botello Papell', role: 'company', company_name: 'MARCA TEST E', badge_info: 'Empresa · MARCA TEST E' },
-  { id: 'u-hassan', email: 'hassan.adraou@test-f.verisol', pw: 'empresa2026', name: 'Hassan Adraou Adraou', role: 'company', company_name: 'MARCA TEST F', badge_info: 'Empresa · MARCA TEST F' }
+  { id: 'u-carla', email: 'carla.raurell@soliaderm.verisol', pw: 'empresa2026', name: 'Carla Raurell Pont', role: 'company', company_name: 'SOLIA DERM', badge_info: 'Empresa · SOLIA DERM' },
+  { id: 'u-elisabeth', email: 'elisabeth.duran@briosport.verisol', pw: 'empresa2026', name: 'Elisabeth Duran Oliveras', role: 'company', company_name: 'BRIOSPORT LAB', badge_info: 'Empresa · BRIOSPORT LAB' },
+  { id: 'u-raquel', email: 'raquel.rived@alpicare.verisol', pw: 'empresa2026', name: 'Raquel Rived Martin', role: 'company', company_name: 'ALPICARE DERM', badge_info: 'Empresa · ALPICARE DERM' }
 ];
 
 export const SEED_REVIEWS = [
   {
-    product_id: 'T-01', product_name: 'MARCA TEST A — Producto Test 01 SPF 50', company_name: 'MARCA TEST A',
-    author_name: 'Eric Botello Papell', author_role: 'consumer', skin_type: 'Mixta / grasa', category: 'Textura / Bolitas', rating: 4,
-    comment: 'test aa abbb probando reseña producto test 01 textura ok 123',
-    company_reply: 'respuesta test empresa A aaabbb verificando guardado en bd',
-    replied_at: '2026-12-17'
+    product_id: 'M-01', product_name: 'Solia Derm — Fluido Facial Diario Invisible SPF 50+', company_name: 'SOLIA DERM',
+    author_name: 'Eric Botello Papell', author_role: 'consumer', skin_type: 'Mixta / grasa', category: 'Textura / Bolitas', rating: 5,
+    comment: 'Se absorbe en segundos y no deja nada de brillo para ir a trabajar. Si pongo sérum muy denso debajo hay que esperar 2 minutos para evitar bolitas.',
+    company_reply: 'Gracias por tu comentario. Recomendamos dejar absorber el sérum hidratante 1–2 minutos antes de aplicar los dos dedos de fluido para un acabado uniforme.',
+    replied_at: '2026-12-18'
   },
   {
-    product_id: 'T-01', product_name: 'MARCA TEST A — Producto Test 01 SPF 50', company_name: 'MARCA TEST A',
+    product_id: 'M-01', product_name: 'Solia Derm — Fluido Facial Diario Invisible SPF 50+', company_name: 'SOLIA DERM',
     author_name: 'Ona Benfatta Saiz', author_role: 'pharmacist', skin_type: 'Sensible', category: 'Bulo en redes', rating: 5,
-    comment: 'qa test farmacia bulo redes aaa bbb ccc comprobar filtro',
+    comment: 'Varios pacientes preguntan en farmacia si sus filtros orgánicos son tóxicos por un vídeo viral; explicamos que todos están evaluados y autorizados en la UE.',
     company_reply: '', replied_at: ''
   },
   {
-    product_id: 'T-02', product_name: 'MARCA TEST B — Producto Test 02 Gel aaabbb', company_name: 'MARCA TEST B',
-    author_name: 'Rita Torrent Pons', author_role: 'consumer', skin_type: 'Grasa / acneica', category: 'Tolerancia / Ojos', rating: 3,
-    comment: 'prueba qa ojos test xyzz texto improvisado 456',
+    product_id: 'M-02', product_name: 'BrioSport Lab — Gel-Crema Deporte Toque Seco SPF 50', company_name: 'BRIOSPORT LAB',
+    author_name: 'Rita Torrent Pons', author_role: 'consumer', skin_type: 'Grasa / acneica', category: 'Tolerancia / Ojos', rating: 4,
+    comment: 'Muy buen toque seco saliendo a correr 1 hora. No deja sensación pegajosa, aunque si sudas mucho conviene reaplicar al secarte con toalla.',
     company_reply: '', replied_at: ''
   },
   {
-    product_id: 'T-03', product_name: 'MARCA TEST C — Crema Prueba QA 03 SPF 50+', company_name: 'MARCA TEST C',
-    author_name: 'Ona Benfatta Saiz', author_role: 'pharmacist', skin_type: 'Normal', category: 'Duda de uso', rating: 5,
-    comment: 'test qa 03 comprobando aislamiento empresa C asdfgh',
+    product_id: 'M-03', product_name: 'AlpiCare Derm — Stick Alta Montaña y Nieve SPF 50+', company_name: 'ALPICARE DERM',
+    author_name: 'Hassan Adraou Adraou', author_role: 'consumer', skin_type: 'Normal', category: 'Duda de uso', rating: 5,
+    comment: 'Muy práctico para llevar en la chaqueta en la nieve y reaplicar en nariz y pómulos sin manchar los guantes. Deja un ligero velo blanco al dar varias pasadas.',
     company_reply: '', replied_at: ''
   }
 ];
@@ -340,7 +337,9 @@ function buildQaTestProducts() {
   }));
 }
 
-export const SEED_PRODUCTS = buildQaTestProducts();
+export const SEED_PRODUCTS = JSON.parse(
+  fs.readFileSync(path.join(__dirname, '..', 'src', 'seedData.json'), 'utf8')
+).products;
 
 export const SEED_MYTHS = [
   { id: 'callo', category: 'redes', label: '«El callo solar entrena tu piel para no quemarse»', badge: 'Bulo en redes', verdict: 'Falso: el bronceado no entrena ni protege tu piel; es la señal de que el sol ya ha dañado tus células.', evidence: 'Ponerse moreno solo aporta una defensa mínima (equivalente a un SPF de 2 a 4). El daño del sol se va acumulando en la piel con los años y aumenta el riesgo de manchas y cáncer cutáneo.', technique: 'Falsa analogía biológica («entrenar» la piel como un músculo).', incentive: 'Vídeos virales contraculturales, estética del bronceado y venta de programas «ancestrales».' },
@@ -362,8 +361,8 @@ export function seedIfEmpty() {
   // Ensure schema has category column on myths if upgrading existing DB
   try { db.exec("ALTER TABLE myths ADD COLUMN category TEXT DEFAULT 'redes'"); } catch { /* already exists */ }
 
-  const t01 = db.prepare("SELECT id FROM products WHERE id = 'T-01'").get();
-  if (!t01) {
+  const m01 = db.prepare("SELECT id FROM products WHERE id = 'M-01'").get();
+  if (!m01) {
     db.exec('DELETE FROM products');
     const insP = db.prepare(`
       INSERT OR REPLACE INTO products (id, short_title, name, brand, scenario, spf, uva, batch, payload_json)

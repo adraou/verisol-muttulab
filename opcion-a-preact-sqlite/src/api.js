@@ -1,44 +1,41 @@
 import SEED_DATA from './seedData.json';
 
-const STORAGE_KEY = 'verisol_static_db_v3';
+const STORAGE_KEY = 'verisol_static_db_v4';
 
 const SEED_USERS = [
   { id: 'u-admin', email: 'admin@verisol.muttulab.com', pw: 'verisol2026', name: 'Admin VeriSol', role: 'admin', company_name: null, badge_info: 'Admin VeriSol', active: 1 },
   { id: 'u-manager', email: 'gestor@verisol.muttulab.com', pw: 'verisol2026', name: 'Núria V. (Gestora)', role: 'manager', company_name: null, badge_info: 'Gestora VeriSol', active: 1 },
   { id: 'u-ona', email: 'ona.benfatta@farmacia.verisol', pw: 'farmacia2026', name: 'Ona Benfatta Saiz', role: 'pharmacist', company_name: null, badge_info: 'Farmacéutica · Grup 8', active: 1 },
-  { id: 'u-carla', email: 'carla.raurell@test-a.verisol', pw: 'empresa2026', name: 'Carla Raurell Pont', role: 'company', company_name: 'MARCA TEST A', badge_info: 'Empresa · MARCA TEST A', active: 1 },
-  { id: 'u-elisabeth', email: 'elisabeth.duran@test-b.verisol', pw: 'empresa2026', name: 'Elisabeth Duran Oliveras', role: 'company', company_name: 'MARCA TEST B', badge_info: 'Empresa · MARCA TEST B', active: 1 },
-  { id: 'u-raquel', email: 'raquel.rived@test-c.verisol', pw: 'empresa2026', name: 'Raquel Rived Martin', role: 'company', company_name: 'MARCA TEST C', badge_info: 'Empresa · MARCA TEST C', active: 1 },
-  { id: 'u-rita', email: 'rita.torrent@test-d.verisol', pw: 'empresa2026', name: 'Rita Torrent Pons', role: 'company', company_name: 'MARCA TEST D', badge_info: 'Empresa · MARCA TEST D', active: 1 },
-  { id: 'u-eric', email: 'eric.botello@test-e.verisol', pw: 'empresa2026', name: 'Eric Botello Papell', role: 'company', company_name: 'MARCA TEST E', badge_info: 'Empresa · MARCA TEST E', active: 1 },
-  { id: 'u-hassan', email: 'hassan.adraou@test-f.verisol', pw: 'empresa2026', name: 'Hassan Adraou Adraou', role: 'company', company_name: 'MARCA TEST F', badge_info: 'Empresa · MARCA TEST F', active: 1 }
+  { id: 'u-carla', email: 'carla.raurell@soliaderm.verisol', pw: 'empresa2026', name: 'Carla Raurell Pont', role: 'company', company_name: 'SOLIA DERM', badge_info: 'Empresa · SOLIA DERM', active: 1 },
+  { id: 'u-elisabeth', email: 'elisabeth.duran@briosport.verisol', pw: 'empresa2026', name: 'Elisabeth Duran Oliveras', role: 'company', company_name: 'BRIOSPORT LAB', badge_info: 'Empresa · BRIOSPORT LAB', active: 1 },
+  { id: 'u-raquel', email: 'raquel.rived@alpicare.verisol', pw: 'empresa2026', name: 'Raquel Rived Martin', role: 'company', company_name: 'ALPICARE DERM', badge_info: 'Empresa · ALPICARE DERM', active: 1 }
 ];
 
 const SEED_REVIEWS = [
   {
-    id: 1, product_id: 'T-01', product_name: 'MARCA TEST A — Producto Test 01 SPF 50', company_name: 'MARCA TEST A',
-    author_name: 'Eric Botello Papell', author_role: 'consumer', skin_type: 'Mixta / grasa', category: 'Textura / Bolitas', rating: 4,
-    comment: 'test aa abbb probando reseña producto test 01 textura ok 123',
-    company_reply: 'respuesta test empresa A aaabbb verificando guardado en bd',
-    replied_at: '2026-12-17', created_at: '2026-12-17'
+    id: 1, product_id: 'M-01', product_name: 'Solia Derm — Fluido Facial Diario Invisible SPF 50+', company_name: 'SOLIA DERM',
+    author_name: 'Eric Botello Papell', author_role: 'consumer', skin_type: 'Mixta / grasa', category: 'Textura / Bolitas', rating: 5,
+    comment: 'Se absorbe en segundos y no deja nada de brillo para ir a trabajar. Si pongo sérum muy denso debajo hay que esperar 2 minutos para evitar bolitas.',
+    company_reply: 'Gracias por tu comentario. Recomendamos dejar absorber el sérum hidratante 1–2 minutos antes de aplicar los dos dedos de fluido para un acabado uniforme.',
+    replied_at: '2026-12-18', created_at: '2026-12-18'
   },
   {
-    id: 2, product_id: 'T-01', product_name: 'MARCA TEST A — Producto Test 01 SPF 50', company_name: 'MARCA TEST A',
+    id: 2, product_id: 'M-01', product_name: 'Solia Derm — Fluido Facial Diario Invisible SPF 50+', company_name: 'SOLIA DERM',
     author_name: 'Ona Benfatta Saiz', author_role: 'pharmacist', skin_type: 'Sensible', category: 'Bulo en redes', rating: 5,
-    comment: 'qa test farmacia bulo redes aaa bbb ccc comprobar filtro',
-    company_reply: '', replied_at: '', created_at: '2026-12-17'
+    comment: 'Varios pacientes preguntan en farmacia si sus filtros orgánicos son tóxicos por un vídeo viral; explicamos que todos están evaluados y autorizados en la UE.',
+    company_reply: '', replied_at: '', created_at: '2026-12-18'
   },
   {
-    id: 3, product_id: 'T-02', product_name: 'MARCA TEST B — Producto Test 02 Gel aaabbb', company_name: 'MARCA TEST B',
-    author_name: 'Rita Torrent Pons', author_role: 'consumer', skin_type: 'Grasa / acneica', category: 'Tolerancia / Ojos', rating: 3,
-    comment: 'prueba qa ojos test xyzz texto improvisado 456',
-    company_reply: '', replied_at: '', created_at: '2026-12-17'
+    id: 3, product_id: 'M-02', product_name: 'BrioSport Lab — Gel-Crema Deporte Toque Seco SPF 50', company_name: 'BRIOSPORT LAB',
+    author_name: 'Rita Torrent Pons', author_role: 'consumer', skin_type: 'Grasa / acneica', category: 'Tolerancia / Ojos', rating: 4,
+    comment: 'Muy buen toque seco saliendo a correr 1 hora. No deja sensación pegajosa, aunque si sudas mucho conviene reaplicar al secarte con toalla.',
+    company_reply: '', replied_at: '', created_at: '2026-12-18'
   },
   {
-    id: 4, product_id: 'T-03', product_name: 'MARCA TEST C — Crema Prueba QA 03 SPF 50+', company_name: 'MARCA TEST C',
-    author_name: 'Ona Benfatta Saiz', author_role: 'pharmacist', skin_type: 'Normal', category: 'Duda de uso', rating: 5,
-    comment: 'test qa 03 comprobando aislamiento empresa C asdfgh',
-    company_reply: '', replied_at: '', created_at: '2026-12-17'
+    id: 4, product_id: 'M-03', product_name: 'AlpiCare Derm — Stick Alta Montaña y Nieve SPF 50+', company_name: 'ALPICARE DERM',
+    author_name: 'Hassan Adraou Adraou', author_role: 'consumer', skin_type: 'Normal', category: 'Duda de uso', rating: 5,
+    comment: 'Muy práctico para llevar en la chaqueta en la nieve y reaplicar en nariz y pómulos sin manchar los guantes. Deja un ligero velo blanco al dar varias pasadas.',
+    company_reply: '', replied_at: '', created_at: '2026-12-18'
   }
 ];
 

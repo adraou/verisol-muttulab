@@ -1,584 +1,314 @@
 {
   "products": [
     {
-      "id": "T-01",
-      "companyName": "MARCA TEST A",
-      "shortTitle": "MARCA TEST A · Producto Test 01 S",
-      "name": "MARCA TEST A — Producto Test 01 SPF 50",
-      "brand": "MARCA TEST A · Piel mixta test",
+      "id": "M-01",
+      "companyName": "SOLIA DERM",
+      "shortTitle": "Solia Derm · Fluido Diario SPF 50+",
+      "name": "Solia Derm — Fluido Facial Diario Invisible SPF 50+",
+      "brand": "Solia Derm · Uso diario urbano · Todo tipo de piel",
       "scenario": "Vida diaria",
-      "spf": "SPF 50",
-      "uva": "UVA test / QA",
-      "batch": "Lote QA-T-01",
+      "spf": "SPF 50+",
+      "uva": "UVA en círculo · ISO 24443",
+      "batch": "Lote SD-26-041",
       "imageUrl": "./assets/products/P-01_ISDIN_Fusion_Water_Magic_SPF50.png",
-      "texture": "Fluido test aa abbb",
-      "actives": "Activo test A, Activo test B",
+      "texture": "Fluido acuoso ultraligero, acabado invisible",
+      "actives": "Ácido Hialurónico, Vitamina E",
       "realLinks": [],
       "tests": [
         {
           "label": "Estándar UVB / UVA",
-          "value": "ISO test QA",
-          "note": "Prueba qa cobertura aaa bbb"
+          "value": "SPF 50+ · UVA ≥ 1/3",
+          "note": "Ensayo in vivo ISO 24444 e in vitro ISO 24443 (demo)"
         },
         {
           "label": "Textura y acabado",
-          "value": "Fluido test aa abbb",
-          "note": "Piel mixta test"
+          "value": "Fluido acuoso invisible",
+          "note": "Rápida absorción, sin residuo blanco ni brillos"
         },
         {
           "label": "Activos clave",
-          "value": "Activo test A",
-          "note": "Activo test A · Activo test B"
+          "value": "Ácido Hialurónico",
+          "note": "Ácido Hialurónico · Vitamina E antioxidante"
         }
       ],
       "sensory": [
         {
-          "label": "Textura / absorción",
-          "pct": 88,
-          "text": "Test alto"
+          "label": "Textura ligera / absorción",
+          "pct": 95,
+          "text": "Muy alta"
         },
         {
-          "label": "Residuo blanco",
-          "pct": 82,
-          "text": "Test bajo"
+          "label": "Cero residuo blanco",
+          "pct": 94,
+          "text": "Muy alto"
         },
         {
-          "label": "Comodidad uso diario",
-          "pct": 90,
-          "text": "Test ok"
+          "label": "Comodidad bajo maquillaje",
+          "pct": 92,
+          "text": "Muy alta"
         }
       ],
       "pharmacy": [
-        "Nota QA farmacia para Producto Test 01 SPF 50.",
-        "Escenario test: Vida diaria. Texto prueba aa abbb."
+        "Indicado para uso urbano diario; su textura fluida reduce el abandono por sensación grasa.",
+        "Recordar en mostrador que el maquillaje con SPF no sustituye la dosis completa de fotoprotector."
       ],
       "does": [
-        "Texto prueba QA «qué sí hace» para Producto Test 01 SPF 50 (aa abbb 123).",
-        "Filtros test incluidos para validar renderizado."
+        "Ofrece protección muy alta frente a UVB y UVA en exposición urbana cotidiana.",
+        "Se absorbe rápido sin dejar película blanca y convive bien con el maquillaje.",
+        "Formulado para minimizar el escozor ocular en el día a día."
       ],
       "doesNot": [
-        "Texto prueba QA «qué no hace» para Producto Test 01 SPF 50 (no pantalla total test).",
-        "Requiere reaplicación test cada 2 h."
+        "No bloquea el 100 % de la radiación ni es una «pantalla total».",
+        "No dura todo el día sin reaplicar si pasas horas al exterior.",
+        "No sustituye la sombra, las gafas de sol ni la ropa en horas centrales."
       ],
       "filters": [
         {
-          "name": "Filtro Test UV-A (QA-01)",
-          "type": "UVA test",
-          "desc": "Descripción de prueba QA para filtro UV autorizado test aa abbb."
+          "name": "Bemotrizinol (Bis-Ethylhexyloxyphenol Methoxyphenyl Triazine)",
+          "type": "Amplio espectro UVA + UVB",
+          "desc": "Filtro orgánico fotoestable de amplio espectro, autorizado en el Anexo VI del Reglamento (CE) 1223/2009."
         },
         {
-          "name": "Filtro Test UV-B (QA-02)",
-          "type": "UVB test",
-          "desc": "Descripción de prueba QA para comprobar listado de filtros."
+          "name": "Etilhexil Triazona (Ethylhexyl Triazone)",
+          "type": "UVB",
+          "desc": "Filtro UVB de alta eficacia a baja concentración y buena estabilidad frente a la luz."
+        },
+        {
+          "name": "Uvinul A Plus (Diethylamino Hydroxybenzoyl Hexyl Benzoate)",
+          "type": "UVA largo",
+          "desc": "Filtro orgánico especializado en radiación UVA, evaluado y autorizado en la Unión Europea."
         }
       ],
       "usage": [
         {
-          "title": "Cantidad test",
-          "text": "Prueba qa 2 dedos rostro (texto improvisado test)."
+          "title": "Cantidad recomendada",
+          "text": "Aplica dos líneas de producto a lo largo de los dedos índice y corazón para cubrir rostro y cuello."
         },
         {
-          "title": "Reaplicación test",
-          "text": "Reaplicar cada 2 h en prueba qa."
+          "title": "Cuándo reaplicar",
+          "text": "Cada 2 horas si estás en exteriores, terrazas o conducción prolongada."
         }
       ],
       "transparency": [
         [
-          "ID / Lote QA",
-          "T-01 · Lote QA-T-01"
+          "Referencia / Lote (demo)",
+          "M-01 · Lote SD-26-041 · PAO 12M"
         ],
         [
-          "Tipo de datos",
-          "Datos ficticios de pruebas QA (sin marcas reales)"
+          "Marco regulatorio",
+          "Cosmético conforme al Reg. (CE) 1223/2009 y Reg. (UE) 655/2013"
         ],
         [
-          "Estado",
-          "Test activo aa abbb"
+          "Naturaleza del ejemplo",
+          "Ficha ilustrativa aproximada al mercado español (datos de demostración)"
         ]
       ]
     },
     {
-      "id": "T-02",
-      "companyName": "MARCA TEST B",
-      "shortTitle": "MARCA TEST B · Producto Test 02 G",
-      "name": "MARCA TEST B — Producto Test 02 Gel aaabbb",
-      "brand": "MARCA TEST B · Piel grasa test",
+      "id": "M-02",
+      "companyName": "BRIOSPORT LAB",
+      "shortTitle": "BrioSport · Gel Deporte SPF 50",
+      "name": "BrioSport Lab — Gel-Crema Deporte Toque Seco SPF 50",
+      "brand": "BrioSport Lab · Deporte y piel mixta/grasa",
       "scenario": "Deportes al aire libre",
       "spf": "SPF 50",
-      "uva": "UVA test / QA",
-      "batch": "Lote QA-T-02",
+      "uva": "UVA en círculo · Resistente al agua",
+      "batch": "Lote BS-26-118",
       "imageUrl": "./assets/products/P-02_Heliocare_360_Gel_Oil_Free_SPF50.png",
-      "texture": "Gel prueba qa 123",
-      "actives": "Activo test A, Activo test B",
+      "texture": "Gel-crema oil-free de toque seco mate",
+      "actives": "Niacinamida, Complejo antioxidante",
       "realLinks": [],
       "tests": [
         {
           "label": "Estándar UVB / UVA",
-          "value": "ISO test QA",
-          "note": "Prueba qa cobertura aaa bbb"
+          "value": "SPF 50 · Water resistant",
+          "note": "Resistencia al agua y sudor 80 min (ISO 16217 · demo)"
         },
         {
           "label": "Textura y acabado",
-          "value": "Gel prueba qa 123",
-          "note": "Piel grasa test"
+          "value": "Gel-crema toque seco",
+          "note": "Acabado mate sin grasa, apto para piel húmeda"
         },
         {
           "label": "Activos clave",
-          "value": "Activo test A",
-          "note": "Activo test A · Activo test B"
+          "value": "Niacinamida",
+          "note": "Niacinamida · Vitamina E antioxidante"
         }
       ],
       "sensory": [
         {
-          "label": "Textura / absorción",
-          "pct": 88,
-          "text": "Test alto"
+          "label": "Control de brillos / mate",
+          "pct": 94,
+          "text": "Muy alto"
         },
         {
-          "label": "Residuo blanco",
-          "pct": 82,
-          "text": "Test bajo"
+          "label": "Resistencia al sudor",
+          "pct": 91,
+          "text": "Alta"
         },
         {
-          "label": "Comodidad uso diario",
-          "pct": 90,
-          "text": "Test ok"
+          "label": "Comodidad en ojos al sudar",
+          "pct": 89,
+          "text": "Alta"
         }
       ],
       "pharmacy": [
-        "Nota QA farmacia para Producto Test 02 Gel aaabbb.",
-        "Escenario test: Deportes al aire libre. Texto prueba aa abbb."
+        "Recomendable para running, ciclismo, pádel y pieles grasas que rechazan cremas densas.",
+        "Aplicar 15 minutos antes de iniciar la actividad para mejorar la fijación antes de sudar."
       ],
       "does": [
-        "Texto prueba QA «qué sí hace» para Producto Test 02 Gel aaabbb (aa abbb 123).",
-        "Filtros test incluidos para validar renderizado."
+        "Mantiene una protección alta durante sesiones de sudoración moderada o baño.",
+        "Controla el exceso de brillo con un acabado seco y no pegajoso.",
+        "Se extiende con facilidad en brazos, cuello y rostro antes de entrenar."
       ],
       "doesNot": [
-        "Texto prueba QA «qué no hace» para Producto Test 02 Gel aaabbb (no pantalla total test).",
-        "Requiere reaplicación test cada 2 h."
+        "No es «waterproof» absoluto: el sudor intenso y la toalla retiran parte del filtro.",
+        "Los antioxidantes de la fórmula no sustituyen ni alargan el tiempo de reaplicación.",
+        "No permite saltarse la reaplicación tras secarse o superar los 80 minutos en agua."
       ],
       "filters": [
         {
-          "name": "Filtro Test UV-A (QA-01)",
-          "type": "UVA test",
-          "desc": "Descripción de prueba QA para filtro UV autorizado test aa abbb."
+          "name": "Bemotrizinol (Tinosorb S)",
+          "type": "Amplio espectro UVA + UVB",
+          "desc": "Filtro fotoestable de amplio espectro que ayuda a estabilizar el conjunto de la fórmula."
         },
         {
-          "name": "Filtro Test UV-B (QA-02)",
-          "type": "UVB test",
-          "desc": "Descripción de prueba QA para comprobar listado de filtros."
+          "name": "Bisoctrizol (Tinosorb M)",
+          "type": "Amplio espectro UVA + UVB",
+          "desc": "Filtro híbrido autorizado en la UE que absorbe y dispersa radiación UV."
+        },
+        {
+          "name": "Etilhexil Salicilato (Octisalate)",
+          "type": "UVB",
+          "desc": "Filtro UVB ligero utilizado en combinación para mejorar el tacto seco y la resistencia al agua."
         }
       ],
       "usage": [
         {
-          "title": "Cantidad test",
-          "text": "Prueba qa 2 dedos rostro (texto improvisado test)."
+          "title": "Antes del entrenamiento",
+          "text": "Aplicar 15 minutos antes de salir sobre piel limpia y seca (sin olvidar orejas y nuca)."
         },
         {
-          "title": "Reaplicación test",
-          "text": "Reaplicar cada 2 h en prueba qa."
+          "title": "Durante el deporte",
+          "text": "Reaplicar cada 90–120 minutos y siempre después de secarse con toalla o bañarse."
         }
       ],
       "transparency": [
         [
-          "ID / Lote QA",
-          "T-02 · Lote QA-T-02"
+          "Referencia / Lote (demo)",
+          "M-02 · Lote BS-26-118 · PAO 12M"
         ],
         [
-          "Tipo de datos",
-          "Datos ficticios de pruebas QA (sin marcas reales)"
+          "Marco regulatorio",
+          "Cosmético conforme al Reg. (CE) 1223/2009 y Reg. (UE) 655/2013"
         ],
         [
-          "Estado",
-          "Test activo aa abbb"
+          "Naturaleza del ejemplo",
+          "Ficha ilustrativa aproximada al mercado español (datos de demostración)"
         ]
       ]
     },
     {
-      "id": "T-03",
-      "companyName": "MARCA TEST C",
-      "shortTitle": "MARCA TEST C · Crema Prueba QA 03",
-      "name": "MARCA TEST C — Crema Prueba QA 03 SPF 50+",
-      "brand": "MARCA TEST C · Todo tipo de piel test",
-      "scenario": "Playa / piscina",
-      "spf": "SPF 50+",
-      "uva": "UVA test / QA",
-      "batch": "Lote QA-T-03",
-      "imageUrl": "./assets/products/P-03_La_Roche_Posay_Anthelios_UVMune400_SPF50plus.png",
-      "texture": "Crema test xyz",
-      "actives": "Activo test A, Activo test B",
-      "realLinks": [],
-      "tests": [
-        {
-          "label": "Estándar UVB / UVA",
-          "value": "ISO test QA",
-          "note": "Prueba qa cobertura aaa bbb"
-        },
-        {
-          "label": "Textura y acabado",
-          "value": "Crema test xyz",
-          "note": "Todo tipo de piel test"
-        },
-        {
-          "label": "Activos clave",
-          "value": "Activo test A",
-          "note": "Activo test A · Activo test B"
-        }
-      ],
-      "sensory": [
-        {
-          "label": "Textura / absorción",
-          "pct": 88,
-          "text": "Test alto"
-        },
-        {
-          "label": "Residuo blanco",
-          "pct": 82,
-          "text": "Test bajo"
-        },
-        {
-          "label": "Comodidad uso diario",
-          "pct": 90,
-          "text": "Test ok"
-        }
-      ],
-      "pharmacy": [
-        "Nota QA farmacia para Crema Prueba QA 03 SPF 50+.",
-        "Escenario test: Playa / piscina. Texto prueba aa abbb."
-      ],
-      "does": [
-        "Texto prueba QA «qué sí hace» para Crema Prueba QA 03 SPF 50+ (aa abbb 123).",
-        "Filtros test incluidos para validar renderizado."
-      ],
-      "doesNot": [
-        "Texto prueba QA «qué no hace» para Crema Prueba QA 03 SPF 50+ (no pantalla total test).",
-        "Requiere reaplicación test cada 2 h."
-      ],
-      "filters": [
-        {
-          "name": "Filtro Test UV-A (QA-01)",
-          "type": "UVA test",
-          "desc": "Descripción de prueba QA para filtro UV autorizado test aa abbb."
-        },
-        {
-          "name": "Filtro Test UV-B (QA-02)",
-          "type": "UVB test",
-          "desc": "Descripción de prueba QA para comprobar listado de filtros."
-        }
-      ],
-      "usage": [
-        {
-          "title": "Cantidad test",
-          "text": "Prueba qa 2 dedos rostro (texto improvisado test)."
-        },
-        {
-          "title": "Reaplicación test",
-          "text": "Reaplicar cada 2 h en prueba qa."
-        }
-      ],
-      "transparency": [
-        [
-          "ID / Lote QA",
-          "T-03 · Lote QA-T-03"
-        ],
-        [
-          "Tipo de datos",
-          "Datos ficticios de pruebas QA (sin marcas reales)"
-        ],
-        [
-          "Estado",
-          "Test activo aa abbb"
-        ]
-      ]
-    },
-    {
-      "id": "T-04",
-      "companyName": "MARCA TEST D",
-      "shortTitle": "MARCA TEST D · Fluido Test 04 xyz",
-      "name": "MARCA TEST D — Fluido Test 04 xyz",
-      "brand": "MARCA TEST D · Piel sensible test",
-      "scenario": "Vida diaria",
-      "spf": "SPF 50+",
-      "uva": "UVA test / QA",
-      "batch": "Lote QA-T-04",
-      "imageUrl": "./assets/products/P-04_Avene_Ultra_Fluido_Invisible_SPF50plus.png",
-      "texture": "Fluido prueba aaa",
-      "actives": "Activo test A, Activo test B",
-      "realLinks": [],
-      "tests": [
-        {
-          "label": "Estándar UVB / UVA",
-          "value": "ISO test QA",
-          "note": "Prueba qa cobertura aaa bbb"
-        },
-        {
-          "label": "Textura y acabado",
-          "value": "Fluido prueba aaa",
-          "note": "Piel sensible test"
-        },
-        {
-          "label": "Activos clave",
-          "value": "Activo test A",
-          "note": "Activo test A · Activo test B"
-        }
-      ],
-      "sensory": [
-        {
-          "label": "Textura / absorción",
-          "pct": 88,
-          "text": "Test alto"
-        },
-        {
-          "label": "Residuo blanco",
-          "pct": 82,
-          "text": "Test bajo"
-        },
-        {
-          "label": "Comodidad uso diario",
-          "pct": 90,
-          "text": "Test ok"
-        }
-      ],
-      "pharmacy": [
-        "Nota QA farmacia para Fluido Test 04 xyz.",
-        "Escenario test: Vida diaria. Texto prueba aa abbb."
-      ],
-      "does": [
-        "Texto prueba QA «qué sí hace» para Fluido Test 04 xyz (aa abbb 123).",
-        "Filtros test incluidos para validar renderizado."
-      ],
-      "doesNot": [
-        "Texto prueba QA «qué no hace» para Fluido Test 04 xyz (no pantalla total test).",
-        "Requiere reaplicación test cada 2 h."
-      ],
-      "filters": [
-        {
-          "name": "Filtro Test UV-A (QA-01)",
-          "type": "UVA test",
-          "desc": "Descripción de prueba QA para filtro UV autorizado test aa abbb."
-        },
-        {
-          "name": "Filtro Test UV-B (QA-02)",
-          "type": "UVB test",
-          "desc": "Descripción de prueba QA para comprobar listado de filtros."
-        }
-      ],
-      "usage": [
-        {
-          "title": "Cantidad test",
-          "text": "Prueba qa 2 dedos rostro (texto improvisado test)."
-        },
-        {
-          "title": "Reaplicación test",
-          "text": "Reaplicar cada 2 h en prueba qa."
-        }
-      ],
-      "transparency": [
-        [
-          "ID / Lote QA",
-          "T-04 · Lote QA-T-04"
-        ],
-        [
-          "Tipo de datos",
-          "Datos ficticios de pruebas QA (sin marcas reales)"
-        ],
-        [
-          "Estado",
-          "Test activo aa abbb"
-        ]
-      ]
-    },
-    {
-      "id": "T-05",
-      "companyName": "MARCA TEST E",
-      "shortTitle": "MARCA TEST E · Stick Test 05 qate",
-      "name": "MARCA TEST E — Stick Test 05 qatest",
-      "brand": "MARCA TEST E · Zonas sensibles test",
+      "id": "M-03",
+      "companyName": "ALPICARE DERM",
+      "shortTitle": "AlpiCare · Stick Montaña SPF 50+",
+      "name": "AlpiCare Derm — Stick Alta Montaña y Nieve SPF 50+",
+      "brand": "AlpiCare Derm · Nieve, altitud y zonas sensibles",
       "scenario": "Actividades en la nieve",
       "spf": "SPF 50+",
-      "uva": "UVA test / QA",
-      "batch": "Lote QA-T-05",
-      "imageUrl": "./assets/products/P-05_Eucerin_Sun_Gel_Cream_Oil_Control_SPF50plus.png",
-      "texture": "Stick test bb cc",
-      "actives": "Activo test A, Activo test B",
+      "uva": "UVA muy alto · Frío y viento",
+      "batch": "Lote AC-26-205",
+      "imageUrl": "./assets/products/P-03_La_Roche_Posay_Anthelios_UVMune400_SPF50plus.png",
+      "texture": "Bálsamo compacto en stick de alta adherencia",
+      "actives": "Manteca de Karité, Vitamina E",
       "realLinks": [],
       "tests": [
         {
           "label": "Estándar UVB / UVA",
-          "value": "ISO test QA",
-          "note": "Prueba qa cobertura aaa bbb"
+          "value": "SPF 50+ · UVA-PF alto",
+          "note": "Especial para alta radiación por altitud y reflejo en nieve (demo)"
         },
         {
           "label": "Textura y acabado",
-          "value": "Stick test bb cc",
-          "note": "Zonas sensibles test"
+          "value": "Stick compacto protector",
+          "note": "Formato bolsillo sin derrames, resiste frío y viento"
         },
         {
           "label": "Activos clave",
-          "value": "Activo test A",
-          "note": "Activo test A · Activo test B"
+          "value": "Karité + Vitamina E",
+          "note": "Ayuda a proteger labios, nariz y pómulos frente al viento"
         }
       ],
       "sensory": [
         {
-          "label": "Textura / absorción",
-          "pct": 88,
-          "text": "Test alto"
+          "label": "Adherencia en frío y viento",
+          "pct": 96,
+          "text": "Muy alta"
         },
         {
-          "label": "Residuo blanco",
-          "pct": 82,
-          "text": "Test bajo"
+          "label": "Comodidad de reaplicación",
+          "pct": 93,
+          "text": "Muy alta"
         },
         {
-          "label": "Comodidad uso diario",
-          "pct": 90,
-          "text": "Test ok"
+          "label": "Ligereza (velo visible leve)",
+          "pct": 74,
+          "text": "Media"
         }
       ],
       "pharmacy": [
-        "Nota QA farmacia para Stick Test 05 qatest.",
-        "Escenario test: Actividades en la nieve. Texto prueba aa abbb."
+        "Ideal para esquí, senderismo de altura, cicatrices, labios, nariz y pómulos.",
+        "Insistir en dar 3–4 pasadas por zona: una sola pasada suele quedar por debajo de la dosis estándar."
       ],
       "does": [
-        "Texto prueba QA «qué sí hace» para Stick Test 05 qatest (aa abbb 123).",
-        "Filtros test incluidos para validar renderizado."
+        "Protege zonas muy expuestas (nariz, pómulos, labios, orejas) frente al UV intenso en altura.",
+        "Formato sólido cómodo para llevar en la chaqueta y reaplicar con guantes sin manchar.",
+        "Crea una película emoliente que ayuda a evitar grietas por el frío y el viento."
       ],
       "doesNot": [
-        "Texto prueba QA «qué no hace» para Stick Test 05 qatest (no pantalla total test).",
-        "Requiere reaplicación test cada 2 h."
+        "No cubre bien superficies amplias con una sola pasada rápida.",
+        "No evita el daño ocular por reflejo de la nieve: requiere gafas con filtro UV homologado.",
+        "No sustituye la reaplicación frecuente tras comer, beber o rozar con el cuello de la chaqueta."
       ],
       "filters": [
         {
-          "name": "Filtro Test UV-A (QA-01)",
-          "type": "UVA test",
-          "desc": "Descripción de prueba QA para filtro UV autorizado test aa abbb."
+          "name": "Óxido de Zinc (Zinc Oxide)",
+          "type": "Mineral · Amplio espectro UVA + UVB",
+          "desc": "Filtro mineral autorizado en la UE muy bien tolerado en pieles reactivas y labios; puede dejar un velo ligero."
         },
         {
-          "name": "Filtro Test UV-B (QA-02)",
-          "type": "UVB test",
-          "desc": "Descripción de prueba QA para comprobar listado de filtros."
+          "name": "Dióxido de Titanio (Titanium Dioxide)",
+          "type": "Mineral · UVB + UVA corto",
+          "desc": "Filtro mineral estable a la luz, evaluado por el comité científico europeo SCCS."
+        },
+        {
+          "name": "Etilhexil Triazona (Ethylhexyl Triazone)",
+          "type": "UVB",
+          "desc": "Refuerza la protección UVB para alcanzar SPF 50+ en condiciones de alta montaña."
         }
       ],
       "usage": [
         {
-          "title": "Cantidad test",
-          "text": "Prueba qa 2 dedos rostro (texto improvisado test)."
+          "title": "Cómo aplicarlo bien",
+          "text": "Da entre 3 y 4 pasadas firmes en cada zona expuesta (nariz, pómulos, orejas y labios)."
         },
         {
-          "title": "Reaplicación test",
-          "text": "Reaplicar cada 2 h en prueba qa."
+          "title": "En nieve o días nublados",
+          "text": "Reaplica cada 90–120 minutos (y cada hora en labios), aunque haga frío o haya nubes."
         }
       ],
       "transparency": [
         [
-          "ID / Lote QA",
-          "T-05 · Lote QA-T-05"
+          "Referencia / Lote (demo)",
+          "M-03 · Lote AC-26-205 · PAO 12M"
         ],
         [
-          "Tipo de datos",
-          "Datos ficticios de pruebas QA (sin marcas reales)"
+          "Marco regulatorio",
+          "Cosmético conforme al Reg. (CE) 1223/2009 y Reg. (UE) 655/2013"
         ],
         [
-          "Estado",
-          "Test activo aa abbb"
-        ]
-      ]
-    },
-    {
-      "id": "T-06",
-      "companyName": "MARCA TEST F",
-      "shortTitle": "MARCA TEST F · Loción Test 06 abc",
-      "name": "MARCA TEST F — Loción Test 06 abcd",
-      "brand": "MARCA TEST F · Uso exterior test",
-      "scenario": "Trabajo en exterior",
-      "spf": "SPF 30",
-      "uva": "UVA test / QA",
-      "batch": "Lote QA-T-06",
-      "imageUrl": "./assets/products/P-06_Garnier_Delial_Super_UV_Fluido_SPF50plus.png",
-      "texture": "Loción prueba qa",
-      "actives": "Activo test A, Activo test B",
-      "realLinks": [],
-      "tests": [
-        {
-          "label": "Estándar UVB / UVA",
-          "value": "ISO test QA",
-          "note": "Prueba qa cobertura aaa bbb"
-        },
-        {
-          "label": "Textura y acabado",
-          "value": "Loción prueba qa",
-          "note": "Uso exterior test"
-        },
-        {
-          "label": "Activos clave",
-          "value": "Activo test A",
-          "note": "Activo test A · Activo test B"
-        }
-      ],
-      "sensory": [
-        {
-          "label": "Textura / absorción",
-          "pct": 88,
-          "text": "Test alto"
-        },
-        {
-          "label": "Residuo blanco",
-          "pct": 82,
-          "text": "Test bajo"
-        },
-        {
-          "label": "Comodidad uso diario",
-          "pct": 90,
-          "text": "Test ok"
-        }
-      ],
-      "pharmacy": [
-        "Nota QA farmacia para Loción Test 06 abcd.",
-        "Escenario test: Trabajo en exterior. Texto prueba aa abbb."
-      ],
-      "does": [
-        "Texto prueba QA «qué sí hace» para Loción Test 06 abcd (aa abbb 123).",
-        "Filtros test incluidos para validar renderizado."
-      ],
-      "doesNot": [
-        "Texto prueba QA «qué no hace» para Loción Test 06 abcd (no pantalla total test).",
-        "Requiere reaplicación test cada 2 h."
-      ],
-      "filters": [
-        {
-          "name": "Filtro Test UV-A (QA-01)",
-          "type": "UVA test",
-          "desc": "Descripción de prueba QA para filtro UV autorizado test aa abbb."
-        },
-        {
-          "name": "Filtro Test UV-B (QA-02)",
-          "type": "UVB test",
-          "desc": "Descripción de prueba QA para comprobar listado de filtros."
-        }
-      ],
-      "usage": [
-        {
-          "title": "Cantidad test",
-          "text": "Prueba qa 2 dedos rostro (texto improvisado test)."
-        },
-        {
-          "title": "Reaplicación test",
-          "text": "Reaplicar cada 2 h en prueba qa."
-        }
-      ],
-      "transparency": [
-        [
-          "ID / Lote QA",
-          "T-06 · Lote QA-T-06"
-        ],
-        [
-          "Tipo de datos",
-          "Datos ficticios de pruebas QA (sin marcas reales)"
-        ],
-        [
-          "Estado",
-          "Test activo aa abbb"
+          "Naturaleza del ejemplo",
+          "Ficha ilustrativa aproximada al mercado español (datos de demostración)"
         ]
       ]
     }
