@@ -3552,6 +3552,31 @@ body {
   background: var(--bg);
 }
 
+@media (max-width: 640px) {
+  .passport-right-cluster {
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+  .passport-qr-chip {
+    width: 100%;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 12px;
+    gap: 8px;
+  }
+  .spf-medallion {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 14px;
+    text-align: left;
+  }
+}
+
 
 
 
