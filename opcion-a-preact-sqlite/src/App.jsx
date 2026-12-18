@@ -947,7 +947,7 @@ export default function App() {
   }
 
   async function buildCertifiedQrLabelSvg(prod, mode = 'card') {
-    const p = prod || { id: 'custom', name: b2bName || 'Producto solar', spf: b2bSpf || 'SPF 50+', batch: b2bBatch || 'Lote demo' };
+    const p = prod || { id: 'custom', companyName: b2bBrand || 'Marca', name: b2bName || 'Producto solar', spf: b2bSpf || 'SPF 50+', batch: b2bBatch || 'Lote demo' };
     const targetUrl = buildProductQrUrl(p.id, mode);
     const rawQrSvg = await QRCode.toString(targetUrl, {
       type: 'svg',
@@ -959,35 +959,52 @@ export default function App() {
     const qrViewBox = innerMatch ? innerMatch[1] : '0 0 33 33';
     const qrInner = innerMatch ? innerMatch[2] : '';
 
-    const shortName = String(p.shortTitle || p.name || 'Fotoprotector').slice(0, 34);
-    const metaLine = `${p.spf || 'SPF 50+'} · ${p.batch || `Ref. ${p.id}`}`.slice(0, 34);
+    const companyLabel = String(p.companyName || (p.brand ? p.brand.split('·')[0].trim() : '') || 'MUTTULAB').toUpperCase().slice(0, 34);
+    const rawProdName = String(p.name || 'Fotoprotector');
+    const cleanProdName = rawProdName.includes('—') ? rawProdName.split('—').slice(1).join('—').trim() : rawProdName;
+    const productLabel = cleanProdName.slice(0, 40);
+    const metaLine = `${p.spf || 'SPF 50+'} · ${p.batch || `Ref. ${p.id}`}${p.qrVersion ? ` · ${p.qrVersion}` : ''}`.slice(0, 38);
 
     return `<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 400" width="320" height="400">
-  <rect x="4" y="4" width="312" height="392" rx="20" fill="#FFFFFF" stroke="#2F4F4F" stroke-width="2.5"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 416" width="320" height="416">
+  <rect x="4" y="4" width="312" height="408" rx="20" fill="#FFFFFF" stroke="#2F4F4F" stroke-width="2.5"/>
   <path d="M4 24 C4 13 13 4 24 4 L296 4 C307 4 316 13 316 24 L316 58 L4 58 Z" fill="#2F4F4F"/>
   <circle cx="30" cy="31" r="10" fill="none" stroke="#E8EEE9" stroke-width="1.8"/>
   <path d="M25.5 31.2 L28.8 34.4 L35 27.8" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
   <text x="48" y="28" fill="#FFFFFF" font-family="DM Sans, Arial, sans-serif" font-size="11.5" font-weight="700" letter-spacing="1.1">CERTIFICADO POR MUTTULAB</text>
   <text x="48" y="44" fill="#DCE6E1" font-family="DM Sans, Arial, sans-serif" font-size="9.2" font-weight="500" letter-spacing="0.6">GARANTÍA DE CALIDAD · VERISOL</text>
-  <rect x="40" y="72" width="240" height="240" rx="12" fill="#FFFFFF" stroke="#E6E2D9" stroke-width="1.2"/>
-  <svg x="50" y="82" width="220" height="220" viewBox="${qrViewBox}">${qrInner}</svg>
-  <text x="160" y="336" text-anchor="middle" fill="#2F4F4F" font-family="DM Sans, Arial, sans-serif" font-size="12.5" font-weight="700">${escXml(shortName)}</text>
-  <text x="160" y="354" text-anchor="middle" fill="#6B7C7A" font-family="DM Sans, Arial, sans-serif" font-size="10.2" font-weight="500">${escXml(metaLine)}</text>
-  <line x1="28" y1="367" x2="292" y2="367" stroke="#E6E2D9" stroke-width="1"/>
-  <text x="160" y="384" text-anchor="middle" fill="#3D6B5E" font-family="DM Sans, Arial, sans-serif" font-size="9.5" font-weight="700" letter-spacing="0.5">ESCANEA PARA VER PASAPORTE SOLAR VERIFICADO</text>
+  <rect x="44" y="70" width="232" height="232" rx="12" fill="#FFFFFF" stroke="#E6E2D9" stroke-width="1.2"/>
+  <svg x="54" y="80" width="212" height="212" viewBox="${qrViewBox}">${qrInner}</svg>
+  <text x="160" y="324" text-anchor="middle" fill="#3D6B5E" font-family="DM Sans, Arial, sans-serif" font-size="10.5" font-weight="700" letter-spacing="0.9">${escXml(companyLabel)}</text>
+  <text x="160" y="344" text-anchor="middle" fill="#2F4F4F" font-family="DM Sans, Arial, sans-serif" font-size="12" font-weight="700">${escXml(productLabel)}</text>
+  <text x="160" y="362" text-anchor="middle" fill="#6B7C7A" font-family="DM Sans, Arial, sans-serif" font-size="10" font-weight="500">${escXml(metaLine)}</text>
+  <line x1="28" y1="376" x2="292" y2="376" stroke="#E6E2D9" stroke-width="1"/>
+  <text x="160" y="395" text-anchor="middle" fill="#3D6B5E" font-family="DM Sans, Arial, sans-serif" font-size="9.2" font-weight="700" letter-spacing="0.5">ESCANEA PARA VER PASAPORTE SOLAR VERIFICADO</text>
 </svg>`;
   }
 
+  function slugifyFile(str) {
+    return String(str || '')
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-+|-+$/g, '');
+  }
+
   async function downloadProductQrSvg(prodId, label, mode = 'card', setMsg = setQrMsg) {
-    const prod = products.find((p) => p.id === prodId) || { id: prodId, name: b2bName || label, spf: b2bSpf || 'SPF 50+', batch: b2bBatch || `Ref. ${prodId}` };
+    const prod = products.find((p) => p.id === prodId) || { id: prodId, companyName: b2bBrand || 'empresa', name: b2bName || label, spf: b2bSpf || 'SPF 50+', batch: b2bBatch || `Ref. ${prodId}` };
     const svg = await buildCertifiedQrLabelSvg(prod, mode);
     const blob = new Blob([svg], { type: 'image/svg+xml;charset=utf-8' });
     const url = URL.createObjectURL(blob);
-    const safeName = String(label || prodId).toLowerCase().replace(/[^a-z0-9-]+/g, '-');
-    const a = document.createElement('a'); a.href = url; a.download = `etiqueta-certificada-muttulab-${safeName}.svg`; a.click();
+    const compSlug = slugifyFile(prod.companyName || (prod.brand ? prod.brand.split('·')[0] : 'empresa'));
+    const rawProd = String(prod.name || label || prodId);
+    const prodOnly = rawProd.includes('—') ? rawProd.split('—').slice(1).join('—') : rawProd;
+    const prodSlug = slugifyFile(prodOnly);
+    const fileName = `qr-muttulab-${compSlug}-${prodSlug}.svg`;
+    const a = document.createElement('a'); a.href = url; a.download = fileName; a.click();
     URL.revokeObjectURL(url);
-    setMsg(`Etiqueta certificada MuttuLab descargada (${safeName}.svg).`);
+    setMsg(`Etiqueta QR descargada: ${fileName}`);
   }
 
   async function printCertifiedQrSheet(prod, mode = 'card', setMsg = setQrMsg) {
