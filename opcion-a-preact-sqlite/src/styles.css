@@ -3424,4 +3424,86 @@ body {
   color: var(--ink);
 }
 
+/* Etiqueta adhesiva QR "Certificado por MuttuLab" */
+.cert-qr-sticker {
+  width: 196px;
+  flex-shrink: 0;
+  background: #FFFFFF;
+  border: 2px solid #2F4F4F;
+  border-radius: 14px;
+  overflow: hidden;
+  text-align: center;
+}
+
+.cert-qr-head {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  background: #2F4F4F;
+  color: #FFFFFF;
+  padding: 8px 10px;
+  text-align: left;
+}
+
+.cert-qr-check {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 1.5px solid #E8EEE9;
+  display: grid;
+  place-items: center;
+  font-size: 11px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.cert-qr-head strong {
+  display: block;
+  font-size: 0.62rem;
+  letter-spacing: 0.06em;
+  line-height: 1.15;
+  color: #FFFFFF;
+}
+
+.cert-qr-head small {
+  display: block;
+  font-size: 0.54rem;
+  letter-spacing: 0.04em;
+  color: #DCE6E1;
+  margin-top: 1px;
+}
+
+.cert-qr-body {
+  padding: 10px 14px 8px;
+  background: #FFFFFF;
+}
+
+.cert-qr-body svg {
+  width: 136px;
+  height: 136px;
+  display: block;
+  margin: 0 auto;
+}
+
+.cert-qr-foot {
+  padding: 6px 10px 9px;
+  border-top: 1px solid #E6E2D9;
+  background: #FAF9F6;
+}
+
+.cert-qr-foot strong {
+  display: block;
+  font-size: 0.72rem;
+  color: #2F4F4F;
+  line-height: 1.2;
+}
+
+.cert-qr-foot span {
+  display: block;
+  font-size: 0.64rem;
+  color: #6B7C7A;
+  margin-top: 2px;
+}
+
+
 

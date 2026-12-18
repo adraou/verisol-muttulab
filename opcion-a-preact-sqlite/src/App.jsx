@@ -934,20 +934,99 @@ export default function App() {
 
   const b2bQrUrl = useMemo(() => buildProductQrUrl(activeQrProduct.id, b2bQrTarget), [activeQrProduct.id, b2bQrTarget]);
 
-  async function downloadProductQrSvg(prodId, label, mode = 'card', setMsg = setQrMsg) {
-    const targetUrl = buildProductQrUrl(prodId, mode);
-    const svg = await QRCode.toString(targetUrl, {
+  function escXml(str) {
+    return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  async function buildCertifiedQrLabelSvg(prod, mode = 'card') {
+    const p = prod || { id: 'custom', name: b2bName || 'Producto solar', spf: b2bSpf || 'SPF 50+', batch: b2bBatch || 'Lote demo' };
+    const targetUrl = buildProductQrUrl(p.id, mode);
+    const rawQrSvg = await QRCode.toString(targetUrl, {
       type: 'svg',
       margin: 1,
-      width: 320,
-      color: { dark: '#243C3B', light: '#FFFFFF' }
+      width: 240,
+      color: { dark: '#2F4F4F', light: '#FFFFFF' }
     });
+    const innerMatch = rawQrSvg.match(/<svg[^>]*viewBox="([^"]+)"[^>]*>([\s\S]*?)<\/svg>/i);
+    const qrViewBox = innerMatch ? innerMatch[1] : '0 0 33 33';
+    const qrInner = innerMatch ? innerMatch[2] : '';
+
+    const shortName = String(p.shortTitle || p.name || 'Fotoprotector').slice(0, 34);
+    const metaLine = `${p.spf || 'SPF 50+'} · ${p.batch || `Ref. ${p.id}`}`.slice(0, 34);
+
+    return `<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 400" width="320" height="400">
+  <rect x="4" y="4" width="312" height="392" rx="20" fill="#FFFFFF" stroke="#2F4F4F" stroke-width="2.5"/>
+  <path d="M4 24 C4 13 13 4 24 4 L296 4 C307 4 316 13 316 24 L316 58 L4 58 Z" fill="#2F4F4F"/>
+  <circle cx="30" cy="31" r="10" fill="none" stroke="#E8EEE9" stroke-width="1.8"/>
+  <path d="M25.5 31.2 L28.8 34.4 L35 27.8" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="48" y="28" fill="#FFFFFF" font-family="DM Sans, Arial, sans-serif" font-size="11.5" font-weight="700" letter-spacing="1.1">CERTIFICADO POR MUTTULAB</text>
+  <text x="48" y="44" fill="#DCE6E1" font-family="DM Sans, Arial, sans-serif" font-size="9.2" font-weight="500" letter-spacing="0.6">GARANTÍA DE CALIDAD · VERISOL</text>
+  <rect x="40" y="72" width="240" height="240" rx="12" fill="#FFFFFF" stroke="#E6E2D9" stroke-width="1.2"/>
+  <svg x="50" y="82" width="220" height="220" viewBox="${qrViewBox}">${qrInner}</svg>
+  <text x="160" y="336" text-anchor="middle" fill="#2F4F4F" font-family="DM Sans, Arial, sans-serif" font-size="12.5" font-weight="700">${escXml(shortName)}</text>
+  <text x="160" y="354" text-anchor="middle" fill="#6B7C7A" font-family="DM Sans, Arial, sans-serif" font-size="10.2" font-weight="500">${escXml(metaLine)}</text>
+  <line x1="28" y1="367" x2="292" y2="367" stroke="#E6E2D9" stroke-width="1"/>
+  <text x="160" y="384" text-anchor="middle" fill="#3D6B5E" font-family="DM Sans, Arial, sans-serif" font-size="9.5" font-weight="700" letter-spacing="0.5">ESCANEA PARA VER PASAPORTE SOLAR VERIFICADO</text>
+</svg>`;
+  }
+
+  async function downloadProductQrSvg(prodId, label, mode = 'card', setMsg = setQrMsg) {
+    const prod = products.find((p) => p.id === prodId) || { id: prodId, name: b2bName || label, spf: b2bSpf || 'SPF 50+', batch: b2bBatch || `Ref. ${prodId}` };
+    const svg = await buildCertifiedQrLabelSvg(prod, mode);
     const blob = new Blob([svg], { type: 'image/svg+xml;charset=utf-8' });
     const url = URL.createObjectURL(blob);
     const safeName = String(label || prodId).toLowerCase().replace(/[^a-z0-9-]+/g, '-');
-    const a = document.createElement('a'); a.href = url; a.download = `qr-verisol-${safeName}.svg`; a.click();
+    const a = document.createElement('a'); a.href = url; a.download = `etiqueta-certificada-muttulab-${safeName}.svg`; a.click();
     URL.revokeObjectURL(url);
-    setMsg(`QR escaneable descargado (${safeName}.svg).`);
+    setMsg(`Etiqueta certificada MuttuLab descargada (${safeName}.svg).`);
+  }
+
+  async function printCertifiedQrSheet(prod, mode = 'card', setMsg = setQrMsg) {
+    const svg = await buildCertifiedQrLabelSvg(prod, mode);
+    const win = window.open('', '_blank', 'width=900,height=720');
+    if (!win) {
+      setMsg('Permite las ventanas emergentes para abrir la hoja de impresión.');
+      return;
+    }
+    const labelsHtml = Array.from({ length: 12 }, () => `<div class="sticker">${svg}</div>`).join('');
+    win.document.write(`<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<title>Etiquetas QR Certificado por MuttuLab · ${escXml(prod.name)}</title>
+<style>
+  @page { size: A4 portrait; margin: 10mm; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: 'DM Sans', Arial, sans-serif; color: #2F4F4F; background: #FAF9F6; }
+  .toolbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 18px; background: #FFFFFF; border-bottom: 1px solid #E6E2D9; }
+  .toolbar h1 { margin: 0; font-size: 15px; }
+  .toolbar p { margin: 2px 0 0; font-size: 12px; color: #6B7C7A; }
+  .toolbar button { background: #2F4F4F; color: #FFF; border: 0; border-radius: 10px; padding: 9px 16px; font: 700 13px inherit; cursor: pointer; }
+  .sheet { width: 190mm; margin: 10mm auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6mm; }
+  .sticker { border: 1px dashed #CFCAC0; padding: 2.5mm; border-radius: 4mm; background: #FFFFFF; display: flex; align-items: center; justify-content: center; page-break-inside: avoid; }
+  .sticker svg { width: 100%; height: auto; display: block; }
+  @media print {
+    body { background: #FFFFFF; }
+    .toolbar { display: none; }
+    .sheet { margin: 0 auto; }
+  }
+</style>
+</head>
+<body>
+  <div class="toolbar">
+    <div>
+      <h1>Hoja de etiquetas adhesivas · Certificado por MuttuLab</h1>
+      <p>${escXml(prod.name)} · 12 etiquetas listas para imprimir en papel adhesivo A4 y pegar en envases.</p>
+    </div>
+    <button onclick="window.print()">Imprimir hoja A4</button>
+  </div>
+  <div class="sheet">${labelsHtml}</div>
+  <script>window.addEventListener('load', () => setTimeout(() => window.print(), 250));</script>
+</body>
+</html>`);
+    win.document.close();
+    setMsg('Hoja A4 con 12 etiquetas certificadas abierta para imprimir.');
   }
 
   async function saveB2bProduct(e) {
@@ -2004,14 +2083,32 @@ export default function App() {
                       </div>
                     </div>
                     <div class="qr-label-preview">
-                      <div class="qr-box"><QrSvg text={b2bQrUrl} /></div>
+                      <div class="cert-qr-sticker">
+                        <div class="cert-qr-head">
+                          <span class="cert-qr-check" aria-hidden="true">✓</span>
+                          <div>
+                            <strong>CERTIFICADO POR MUTTULAB</strong>
+                            <small>GARANTÍA DE CALIDAD · VERISOL</small>
+                          </div>
+                        </div>
+                        <div class="cert-qr-body">
+                          <QrSvg text={b2bQrUrl} />
+                        </div>
+                        <div class="cert-qr-foot">
+                          <strong>{activeQrProduct.shortTitle || activeQrProduct.name}</strong>
+                          <span>{activeQrProduct.spf} · {activeQrProduct.batch || `Ref. ${activeQrProduct.id}`}</span>
+                        </div>
+                      </div>
                       <div class="qr-info">
                         <h3>{activeQrProduct.name}</h3>
-                        <p class="muted">{activeQrProduct.spf} · {activeQrProduct.batch || `Ref. ${activeQrProduct.id}`}</p>
+                        <p class="muted">Etiqueta adhesiva oficial con sello <strong>Certificado por MuttuLab</strong> lista para imprimir y pegar en el envase como garantía de transparencia.</p>
                         <small class="muted" style={{ display: 'block', wordBreak: 'break-all' }}>{b2bQrUrl}</small>
-                        <div class="action-row" style={{ marginTop: '10px' }}>
-                          <button type="button" class="btn btn-primary btn-sm" onClick={() => downloadProductQrSvg(activeQrProduct.id, activeQrProduct.id, b2bQrTarget, setQrMsg)}>
-                            Descargar QR (SVG)
+                        <div class="action-row" style={{ marginTop: '12px' }}>
+                          <button type="button" class="btn btn-primary btn-sm" onClick={() => printCertifiedQrSheet(activeQrProduct, b2bQrTarget, setQrMsg)}>
+                            Imprimir etiquetas (envases)
+                          </button>
+                          <button type="button" class="btn btn-secondary btn-sm" onClick={() => downloadProductQrSvg(activeQrProduct.id, activeQrProduct.id, b2bQrTarget, setQrMsg)}>
+                            Descargar etiqueta (SVG)
                           </button>
                           <button type="button" class="btn btn-outline btn-sm" onClick={() => { navigator.clipboard?.writeText(b2bQrUrl); setQrMsg('Enlace del QR copiado.'); }}>
                             Copiar enlace
@@ -2196,17 +2293,32 @@ export default function App() {
                     </div>
                   </div>
                   <div class="qr-label-preview">
-                    <div class="qr-box"><QrSvg text={selUrl} /></div>
+                    <div class="cert-qr-sticker">
+                      <div class="cert-qr-head">
+                        <span class="cert-qr-check" aria-hidden="true">✓</span>
+                        <div>
+                          <strong>CERTIFICADO POR MUTTULAB</strong>
+                          <small>GARANTÍA DE CALIDAD · VERISOL</small>
+                        </div>
+                      </div>
+                      <div class="cert-qr-body">
+                        <QrSvg text={selUrl} />
+                      </div>
+                      <div class="cert-qr-foot">
+                        <strong>{selP.shortTitle || selP.name}</strong>
+                        <span>{selP.spf} · {selP.batch || `Ref. ${selP.id}`}</span>
+                      </div>
+                    </div>
                     <div class="qr-info">
                       <h3>{selP.name}</h3>
-                      <p class="muted">{selP.spf} · {selP.scenario}</p>
+                      <p class="muted">{selP.spf} · {selP.scenario} · Etiqueta oficial <strong>Certificado por MuttuLab</strong> lista para imprenta o envases.</p>
                       <small class="muted" style={{ display: 'block', wordBreak: 'break-all' }}>{selUrl}</small>
-                      <div class="action-row" style={{ marginTop: '10px' }}>
-                        <button type="button" class="btn btn-primary btn-sm" onClick={() => downloadProductQrSvg(selP.id, selP.id, vsQrTarget, setVsQrMsg)}>
-                          Descargar QR (SVG)
+                      <div class="action-row" style={{ marginTop: '12px' }}>
+                        <button type="button" class="btn btn-primary btn-sm" onClick={() => printCertifiedQrSheet(selP, vsQrTarget, setVsQrMsg)}>
+                          Imprimir etiquetas (envases)
                         </button>
-                        <button type="button" class="btn btn-secondary btn-sm" onClick={() => { setActiveProdId(selP.id); openShareModal('callo'); }}>
-                          Ver tarjeta del producto
+                        <button type="button" class="btn btn-secondary btn-sm" onClick={() => downloadProductQrSvg(selP.id, selP.id, vsQrTarget, setVsQrMsg)}>
+                          Descargar etiqueta (SVG)
                         </button>
                         <button type="button" class="btn btn-outline btn-sm" onClick={() => { navigator.clipboard?.writeText(selUrl); setVsQrMsg('Enlace copiado.'); }}>
                           Copiar enlace
