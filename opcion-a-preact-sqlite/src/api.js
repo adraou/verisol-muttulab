@@ -163,54 +163,111 @@ function handleStaticApi(urlPath, options = {}) {
   if (urlPath === '/api/products' && method === 'POST') {
     const user = resolveUser();
     if (!user || !['company', 'admin', 'manager'].includes(user.role)) return makeRes({ error: 'Solo cuentas de empresa o VeriSol pueden gestionar fichas.' }, 403);
+    const editId = body.id ? String(body.id).trim() : '';
+    const existingIdx = editId ? db.products.findIndex((p) => p.id === editId) : -1;
+    const existing = existingIdx >= 0 ? db.products[existingIdx] : null;
+    if (existing && user.role === 'company' && String(existing.companyName || '').toUpperCase() !== String(user.company_name || '').toUpperCase()) {
+      return makeRes({ error: 'Solo puedes editar productos de tu propia empresa.' }, 403);
+    }
+
     const name = String(body.name || 'Producto Solar').trim();
-    const brand = user.company_name || String(body.brand || 'Marca socia MuttuLab').trim();
+    const brand = user.role === 'company'
+      ? user.company_name
+      : String(body.brand || existing?.companyName || 'Marca socia MuttuLab').trim();
     const skinProfile = String(body.skinProfile || 'Facial · Todo tipo de piel').trim();
-    const scenario = String(body.scenario || 'Vida diaria');
-    const spf = String(body.spf || 'SPF 50+');
-    const uvaCoverage = String(body.uvaCoverage || 'Amplio espectro UVA/UVB (UVA en círculo)').trim();
-    const texture = String(body.texture || 'Fluido ligero').trim();
+    const scenario = String(body.scenario || existing?.scenario || 'Vida diaria');
+    const spf = String(body.spf || existing?.spf || 'SPF 50+');
+    const uvaCoverage = String(body.uvaCoverage || existing?.uva || 'Amplio espectro UVA/UVB (UVA en círculo)').trim();
+    const texture = String(body.texture || existing?.texture || 'Fluido ligero').trim();
     const filtersRaw = String(body.filtersRaw || 'Tinosorb S, Uvinul A Plus').trim();
-    const actives = String(body.actives || 'Vitamina E').trim();
+    const actives = String(body.actives || existing?.actives || 'Vitamina E').trim();
     const doesText = String(body.doesText || '').trim();
     const doesNotText = String(body.doesNotText || '').trim();
-    const batchCode = String(body.batch || 'ML-2026-08').trim();
+    const batchCode = String(body.batch || existing?.batch || 'ML-2026-08').replace(/^Lote\s+/i, '').trim();
     const expiry = String(body.expiry || '09/2028').trim();
-    const imageUrl = typeof body.imageUrl === 'string' && body.imageUrl.startsWith('data:image/') ? body.imageUrl.slice(0, 120000) : '';
+    const imageUrl = typeof body.imageUrl === 'string' && body.imageUrl.startsWith('data:image/')
+      ? body.imageUrl.slice(0, 120000)
+      : (existing?.imageUrl || '');
 
     const filters = filtersRaw.split(',').map((s) => s.trim()).filter(Boolean).map((fn) => ({
       name: fn, type: 'Filtro UV autorizado UE',
       desc: 'Incluido en el Anexo VI del Reglamento (CE) 1223/2009 dentro de los límites de concentración vigentes en CosIng.'
     }));
 
-    const customProd = {
-      id: 'custom', companyName: brand,
-      shortTitle: `${brand} · ${name.slice(0, 20)}${name.length > 20 ? '…' : ''}`,
-      name: `${brand} — ${name}`, brand: `${brand} · ${skinProfile}`,
-      scenario, spf, uva: 'UVA / Amplio espectro', batch: `Lote ${batchCode}`,
-      imageUrl, texture, actives,
+    const newId = existing ? existing.id : `M-${Date.now().toString(36).slice(-4).toUpperCase()}`;
+    const cleanName = name.includes('—') ? name : `${brand} — ${name}`;
+    const shortPart = name.includes('—') ? name.split('—').slice(1).join('—').trim() : name;
+
+    const savedProd = {
+      ...(existing || {}),
+      id: newId,
+      companyName: brand,
+      shortTitle: `${brand} · ${shortPart.slice(0, 22)}${shortPart.length > 22 ? '…' : ''}`,
+      name: cleanName,
+      brand: `${brand} · ${skinProfile}`,
+      scenario,
+      spf,
+      uva: uvaCoverage.slice(0, 34),
+      batch: `Lote ${batchCode}`,
+      qrVersion: existing?.qrVersion || '',
+      imageUrl,
+      texture,
+      actives,
       tests: [
-        { label: 'Estándar UVB / UVA', value: 'UVA en círculo · ISO 24444', note: uvaCoverage },
+        { label: 'Estándar UVB / UVA', value: `${spf} · UVA ≥ 1/3`, note: uvaCoverage },
         { label: 'Textura y acabado', value: texture, note: skinProfile },
         { label: 'Activos clave', value: actives.split(',')[0].trim(), note: actives }
       ],
-      sensory: SEED_DATA.products[0].sensory,
-      pharmacy: [`Perfil recomendado: ${skinProfile}.`, `Escenario ideal: ${scenario}. Textura: ${texture}.`, `Lote ${batchCode} (Cad. ${expiry}).`],
-      does: [doesText, `Filtros UV declarados: ${filtersRaw}.`, `Activos complementarios: ${actives}.`],
-      doesNot: [doesNotText, 'No sustituye sombra, gafas homologadas ni gorra en exposición solar prolongada.'],
-      filters: filters.length ? filters : SEED_DATA.products[0].filters,
-      usage: SEED_DATA.products[0].usage,
+      sensory: existing?.sensory || SEED_DATA.products[0].sensory,
+      pharmacy: existing?.pharmacy || [`Perfil recomendado: ${skinProfile}.`, `Escenario ideal: ${scenario}. Textura: ${texture}.`, `Lote ${batchCode} (Cad. ${expiry}).`],
+      does: doesText ? doesText.split('\n').map((s) => s.trim()).filter(Boolean) : (existing?.does || [`Filtros UV declarados: ${filtersRaw}.`]),
+      doesNot: doesNotText ? doesNotText.split('\n').map((s) => s.trim()).filter(Boolean) : (existing?.doesNot || ['No sustituye sombra, gafas homologadas ni gorra en exposición solar prolongada.']),
+      filters: filters.length ? filters : (existing?.filters || SEED_DATA.products[0].filters),
+      usage: existing?.usage || SEED_DATA.products[0].usage,
       transparency: [
-        ['Lote y caducidad', `${batchCode} · Cad. ${expiry}`],
-        ['Cobertura declarada', uvaCoverage],
-        ['Almacenamiento', 'Guardado en navegador (GitHub Pages estático)'],
+        ['Referencia / Lote', `${newId} · Lote ${batchCode} · Cad. ${expiry}`],
+        ['Certificación', 'Certificado por MuttuLab · Garantía de transparencia'],
         ['Marco legal', 'Reg. (CE) 1223/2009 · Reg. (UE) 655/2013 · AEMPS / Stanpa']
       ]
     };
-    const idx = db.products.findIndex((p) => p.id === 'custom');
-    if (idx >= 0) db.products[idx] = customProd; else db.products.unshift(customProd);
+    if (existingIdx >= 0) db.products[existingIdx] = savedProd;
+    else db.products.unshift(savedProd);
     saveDb(db);
-    return makeRes({ ok: true, product: customProd, products: enrichProducts(db) }, 201);
+    return makeRes({ ok: true, product: savedProd, products: enrichProducts(db) }, existing ? 200 : 201);
+  }
+
+  const regenQrMatch = urlPath.match(/^\/api\/products\/([^/]+)\/regenerate-qr$/);
+  if (regenQrMatch && method === 'POST') {
+    const user = resolveUser();
+    if (!user || !['company', 'admin', 'manager'].includes(user.role)) return makeRes({ error: 'Sin permisos para regenerar QR.' }, 403);
+    const pid = decodeURIComponent(regenQrMatch[1]);
+    const idx = db.products.findIndex((p) => p.id === pid);
+    if (idx < 0) return makeRes({ error: 'Producto no encontrado.' }, 404);
+    const target = db.products[idx];
+    if (user.role === 'company' && String(target.companyName || '').toUpperCase() !== String(user.company_name || '').toUpperCase()) {
+      return makeRes({ error: 'Solo puedes regenerar el QR de tus propios productos.' }, 403);
+    }
+    const qrVersion = `V${Date.now().toString(36).slice(-5).toUpperCase()}`;
+    db.products[idx] = { ...target, qrVersion };
+    saveDb(db);
+    return makeRes({ ok: true, product: db.products[idx], products: enrichProducts(db) });
+  }
+
+  const delProdMatch = urlPath.match(/^\/api\/products\/([^/]+)$/);
+  if (delProdMatch && method === 'DELETE') {
+    const user = resolveUser();
+    if (!user || !['company', 'admin', 'manager'].includes(user.role)) return makeRes({ error: 'Sin permisos para eliminar productos.' }, 403);
+    const pid = decodeURIComponent(delProdMatch[1]);
+    const idx = db.products.findIndex((p) => p.id === pid);
+    if (idx < 0) return makeRes({ error: 'Producto no encontrado.' }, 404);
+    const target = db.products[idx];
+    if (user.role === 'company' && String(target.companyName || '').toUpperCase() !== String(user.company_name || '').toUpperCase()) {
+      return makeRes({ error: 'Solo puedes eliminar productos de tu propia empresa.' }, 403);
+    }
+    db.products.splice(idx, 1);
+    db.reviews = db.reviews.filter((r) => r.product_id !== pid);
+    saveDb(db);
+    return makeRes({ ok: true, products: enrichProducts(db) });
   }
 
   const revMatch = urlPath.match(/^\/api\/products\/([^/]+)\/reviews$/);

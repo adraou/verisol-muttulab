@@ -573,6 +573,12 @@ export function getProductById(id) {
   return row ? JSON.parse(row.payload_json) : null;
 }
 
+export function deleteProductById(id) {
+  const res = db.prepare('DELETE FROM products WHERE id = ?').run(id);
+  db.prepare('DELETE FROM reviews_reports WHERE product_id = ?').run(id);
+  return res.changes > 0;
+}
+
 export function getReviewsByProduct(productId) {
   return db.prepare(`
     SELECT id, product_id, author_name, author_role, skin_type, category, rating, comment, company_reply, replied_at, created_at

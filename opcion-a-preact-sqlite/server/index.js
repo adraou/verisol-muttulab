@@ -10,6 +10,7 @@ import {
   getAllProducts,
   getProductById,
   upsertProduct,
+  deleteProductById,
   resetCustomProducts,
   getAllMyths,
   logClaimAudit,
@@ -270,22 +271,29 @@ app.post('/api/products', async (c) => {
     return c.json({ error: 'Solo cuentas de empresa o VeriSol pueden gestionar fichas.' }, 403);
   }
   const body = await c.req.json();
-  const name = String(body.name || 'Producto Solar Demo').trim();
-  const brand = user.company_name || String(body.brand || 'Marca socia MuttuLab').trim();
+  const editId = body.id ? String(body.id).trim() : '';
+  const existing = editId ? getProductById(editId) : null;
+  if (existing && user.role === 'company' && String(existing.companyName || '').toUpperCase() !== String(user.company_name || '').toUpperCase()) {
+    return c.json({ error: 'Solo puedes editar productos de tu propia empresa.' }, 403);
+  }
+  const name = String(body.name || existing?.name || 'Producto Solar Demo').trim();
+  const brand = user.role === 'company'
+    ? user.company_name
+    : String(body.brand || existing?.companyName || 'Marca socia MuttuLab').trim();
   const skinProfile = String(body.skinProfile || 'Facial · Todo tipo de piel').trim();
-  const scenario = String(body.scenario || 'Vida diaria');
-  const spf = String(body.spf || 'SPF 50+');
-  const uvaCoverage = String(body.uvaCoverage || 'Amplio espectro UVA/UVB (UVA en círculo)').trim();
-  const texture = String(body.texture || 'Fluido ligero de rápida absorción').trim();
+  const scenario = String(body.scenario || existing?.scenario || 'Vida diaria');
+  const spf = String(body.spf || existing?.spf || 'SPF 50+');
+  const uvaCoverage = String(body.uvaCoverage || existing?.uva || 'Amplio espectro UVA/UVB (UVA en círculo)').trim();
+  const texture = String(body.texture || existing?.texture || 'Fluido ligero de rápida absorción').trim();
   const filtersRaw = String(body.filtersRaw || 'Tinosorb S, Uvinul A Plus').trim();
-  const actives = String(body.actives || 'Vitamina E, Ácido Hialurónico').trim();
+  const actives = String(body.actives || existing?.actives || 'Vitamina E, Ácido Hialurónico').trim();
   const doesText = String(body.doesText || `Protección cosmética ${spf} adaptada a ${scenario.toLowerCase()}.`).trim();
   const doesNotText = String(body.doesNotText || 'No es «pantalla total» ni dura todo el día sin reaplicar.').trim();
-  const batchCode = String(body.batch || 'ML-2026-08').trim();
+  const batchCode = String(body.batch || existing?.batch || 'ML-2026-08').replace(/^Lote\s+/i, '').trim();
   const expiry = String(body.expiry || '09/2028').trim();
   const imageUrl = typeof body.imageUrl === 'string' && body.imageUrl.startsWith('data:image/')
     ? body.imageUrl.slice(0, 120000)
-    : '';
+    : (existing?.imageUrl || '');
   const claimsText = String(body.claimsText || '');
   const alertsCount = Number(body.alertsCount || 0);
 
@@ -300,16 +308,22 @@ app.post('/api/products', async (c) => {
       desc: 'Incluido en el Anexo VI del Reglamento (CE) 1223/2009 dentro de los límites de concentración vigentes en CosIng.'
     }));
 
+  const newId = existing ? existing.id : `M-${Date.now().toString(36).slice(-4).toUpperCase()}`;
+  const cleanName = name.includes('—') ? name : `${brand} — ${name}`;
+  const shortPart = name.includes('—') ? name.split('—').slice(1).join('—').trim() : name;
+
   const customProd = {
-    id: 'custom',
+    ...(existing || {}),
+    id: newId,
     companyName: brand,
-    shortTitle: `${brand} · ${name.slice(0, 20)}${name.length > 20 ? '…' : ''}`,
-    name: `${brand} — ${name}`,
+    shortTitle: `${brand} · ${shortPart.slice(0, 22)}${shortPart.length > 22 ? '…' : ''}`,
+    name: cleanName,
     brand: `${brand} · ${skinProfile}`,
     scenario,
     spf,
-    uva: 'UVA / Amplio espectro',
+    uva: uvaCoverage.slice(0, 34),
     batch: `Lote ${batchCode}`,
+    qrVersion: existing?.qrVersion || '',
     imageUrl,
     texture,
     actives,
@@ -349,8 +363,38 @@ app.post('/api/products', async (c) => {
   return c.json({ ok: true, product: customProd, products: getAllProducts() }, 201);
 });
 
-app.delete('/api/products/custom', (c) => {
-  resetCustomProducts();
+app.post('/api/products/:id/regenerate-qr', (c) => {
+  const user = resolveUser(c);
+  if (!user || !['company', 'admin', 'manager'].includes(user.role)) {
+    return c.json({ error: 'Sin permisos para regenerar el QR.' }, 403);
+  }
+  const pid = c.req.param('id');
+  const existing = getProductById(pid);
+  if (!existing) return c.json({ error: 'Producto no encontrado.' }, 404);
+  if (user.role === 'company' && String(existing.companyName || '').toUpperCase() !== String(user.company_name || '').toUpperCase()) {
+    return c.json({ error: 'Solo puedes regenerar el QR de tus propios productos.' }, 403);
+  }
+  const updated = { ...existing, qrVersion: `V${Date.now().toString(36).slice(-5).toUpperCase()}` };
+  upsertProduct(updated);
+  return c.json({ ok: true, product: updated, products: getAllProducts() });
+});
+
+app.delete('/api/products/:id', (c) => {
+  const user = resolveUser(c);
+  if (!user || !['company', 'admin', 'manager'].includes(user.role)) {
+    return c.json({ error: 'Sin permisos para eliminar productos.' }, 403);
+  }
+  const pid = c.req.param('id');
+  if (pid === 'custom') {
+    resetCustomProducts();
+    return c.json({ ok: true, products: getAllProducts() });
+  }
+  const existing = getProductById(pid);
+  if (!existing) return c.json({ error: 'Producto no encontrado.' }, 404);
+  if (user.role === 'company' && String(existing.companyName || '').toUpperCase() !== String(user.company_name || '').toUpperCase()) {
+    return c.json({ error: 'Solo puedes eliminar productos de tu propia empresa.' }, 403);
+  }
+  deleteProductById(pid);
   return c.json({ ok: true, products: getAllProducts() });
 });
 

@@ -3505,5 +3505,53 @@ body {
   margin-top: 2px;
 }
 
+/* Tag "Certificado por MuttuLab" en cabecera junto al QR */
+.cert-tag-pill {
+  display: inline-block;
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: #2F4F4F;
+  background: #E8EEE9;
+  border: 1px solid #C9D8CF;
+  border-radius: 999px;
+  padding: 2px 8px;
+  white-space: nowrap;
+}
+
+/* Listado de gestión de productos (Editar / Regenerar QR / Eliminar) */
+.manage-prod-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.manage-prod-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg);
+}
+
+.manage-prod-row.is-editing {
+  border-color: var(--ink);
+  background: var(--surface);
+}
+
+.admin-edit-box {
+  margin-top: 14px;
+  padding: 16px;
+  border: 1px solid var(--border-strong);
+  border-radius: 14px;
+  background: var(--bg);
+}
+
+
 
 

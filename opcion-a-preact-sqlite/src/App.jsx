@@ -526,6 +526,9 @@ export default function App() {
   const [b2bBatch, setB2bBatch] = useState('ML-2026-08');
   const [b2bExpiry, setB2bExpiry] = useState('09/2028');
   const [b2bImage, setB2bImage] = useState('');
+  const [editingProdId, setEditingProdId] = useState('');
+  const [adminEditProd, setAdminEditProd] = useState(null);
+  const [adminEditMsg, setAdminEditMsg] = useState('');
   const [b2bClaims, setB2bClaims] = useState('Protección muy alta SPF 50+ de amplio espectro UVA y UVB para uso diario.');
   const [b2bQrProdId, setB2bQrProdId] = useState('');
   const [b2bQrTarget, setB2bQrTarget] = useState('card');
@@ -929,10 +932,15 @@ export default function App() {
 
   function buildProductQrUrl(prodId, mode = 'card') {
     const base = window.location.href.split('?')[0].split('#')[0];
-    return `${base}?product=${encodeURIComponent(prodId)}${mode === 'card' ? '&share=1' : ''}`;
+    const prod = products.find((p) => p.id === prodId);
+    const verParam = prod?.qrVersion ? `&qr=${encodeURIComponent(prod.qrVersion)}` : '';
+    return `${base}?product=${encodeURIComponent(prodId)}${mode === 'card' ? '&share=1' : ''}${verParam}`;
   }
 
-  const b2bQrUrl = useMemo(() => buildProductQrUrl(activeQrProduct.id, b2bQrTarget), [activeQrProduct.id, b2bQrTarget]);
+  const b2bQrUrl = useMemo(
+    () => buildProductQrUrl(activeQrProduct.id, b2bQrTarget),
+    [activeQrProduct.id, activeQrProduct.qrVersion, b2bQrTarget, products]
+  );
 
   function escXml(str) {
     return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -1029,16 +1037,102 @@ export default function App() {
     setMsg('Hoja A4 con 12 etiquetas certificadas abierta para imprimir.');
   }
 
-  async function saveB2bProduct(e) {
+  function startEditB2bProduct(prod) {
+    setEditingProdId(prod.id);
+    const cleanTitle = prod.name.includes('—') ? prod.name.split('—').slice(1).join('—').trim() : prod.name;
+    setB2bName(cleanTitle);
+    setB2bBrand(prod.companyName || currentUser?.company_name || b2bBrand);
+    setB2bScenario(prod.scenario || 'Vida diaria');
+    setB2bSpf(prod.spf || 'SPF 50+');
+    setB2bBatch(String(prod.batch || 'ML-2026-08').replace(/^Lote\s+/i, '').trim());
+    setB2bStatus(`Editando ficha: ${prod.name}`);
+    setB2bQrProdId(prod.id);
+  }
+
+  function cancelEditB2bProduct() {
+    setEditingProdId('');
+    setB2bName('Fluido Diario SPF 50+');
+    setB2bStatus('');
+  }
+
+  async function handleRegenerateQr(prod, setMsg = setQrMsg) {
+    const res = await apiFetch(`/api/products/${encodeURIComponent(prod.id)}/regenerate-qr`, {
+      method: 'POST',
+      headers: apiHeaders
+    });
+    const data = await res.json();
+    if (!res.ok) {
+      setMsg(data.error || 'No se pudo regenerar el QR.');
+      return;
+    }
+    if (data.products) {
+      setProducts(data.products.map((p) => ({ ...p, imageUrl: normAssetUrl(p.imageUrl) })));
+    }
+    setMsg(`QR regenerado (${data.product?.qrVersion || 'nuevo código'}). Ya puedes imprimir o descargar la nueva etiqueta.`);
+  }
+
+  async function handleDeleteProduct(prod, setMsg = setQrMsg) {
+    if (!window.confirm(`¿Eliminar definitivamente «${prod.name}»?`)) return;
+    const res = await apiFetch(`/api/products/${encodeURIComponent(prod.id)}`, {
+      method: 'DELETE',
+      headers: apiHeaders
+    });
+    const data = await res.json();
+    if (!res.ok) {
+      setMsg(data.error || 'No se pudo eliminar el producto.');
+      return;
+    }
+    if (data.products) {
+      const norm = data.products.map((p) => ({ ...p, imageUrl: normAssetUrl(p.imageUrl) }));
+      setProducts(norm);
+      if (activeProdId === prod.id && norm[0]) setActiveProdId(norm[0].id);
+      if (editingProdId === prod.id) setEditingProdId('');
+      if (adminEditProd?.id === prod.id) setAdminEditProd(null);
+    }
+    setMsg(`Producto «${prod.name}» eliminado.`);
+  }
+
+  async function saveAdminEditProduct(e) {
     e.preventDefault();
-    const filtersRaw = b2bFiltersSel.length ? b2bFiltersSel.join(', ') : 'Tinosorb S, Uvinul A Plus';
-    const activesRaw = b2bActivesSel.length ? b2bActivesSel.join(', ') : 'Vitamina E';
-    const doesText = b2bDoesSel.length ? b2bDoesSel.join(' ') : B2B_DOES_OPTIONS[0];
-    const doesNotText = b2bDoesNotSel.length ? b2bDoesNotSel.join(' ') : B2B_DOESNOT_OPTIONS[0];
+    if (!adminEditProd) return;
     const res = await apiFetch('/api/products', {
       method: 'POST',
       headers: apiHeaders,
       body: JSON.stringify({
+        id: adminEditProd.id,
+        name: adminEditProd.name,
+        brand: adminEditProd.companyName,
+        scenario: adminEditProd.scenario,
+        spf: adminEditProd.spf,
+        texture: adminEditProd.texture,
+        batch: adminEditProd.batch,
+        doesText: adminEditProd.doesText,
+        doesNotText: adminEditProd.doesNotText
+      })
+    });
+    const data = await res.json();
+    if (!res.ok) {
+      setAdminEditMsg(data.error || 'No se pudo guardar.');
+      return;
+    }
+    if (data.products) {
+      setProducts(data.products.map((p) => ({ ...p, imageUrl: normAssetUrl(p.imageUrl) })));
+    }
+    setAdminEditMsg('Ficha actualizada correctamente.');
+    setAdminEditProd(null);
+  }
+
+  async function saveB2bProduct(e) {
+    e.preventDefault();
+    const filtersRaw = b2bFiltersSel.length ? b2bFiltersSel.join(', ') : 'Tinosorb S, Uvinul A Plus';
+    const activesRaw = b2bActivesSel.length ? b2bActivesSel.join(', ') : 'Vitamina E';
+    const doesText = b2bDoesSel.length ? b2bDoesSel.join('\n') : B2B_DOES_OPTIONS[0];
+    const doesNotText = b2bDoesNotSel.length ? b2bDoesNotSel.join('\n') : B2B_DOESNOT_OPTIONS[0];
+    const res = await apiFetch('/api/products', {
+      method: 'POST',
+      headers: apiHeaders,
+      body: JSON.stringify({
+        id: editingProdId || undefined,
         name: b2bName, brand: b2bBrand, skinProfile: b2bSkinProfile, scenario: b2bScenario, spf: b2bSpf,
         uvaCoverage: b2bUva, texture: b2bTexture, filtersRaw, actives: activesRaw,
         doesText, doesNotText, batch: b2bBatch, expiry: b2bExpiry,
@@ -1048,9 +1142,12 @@ export default function App() {
     const data = await res.json();
     if (data.products) {
       setProducts(data.products.map((p) => ({ ...p, imageUrl: normAssetUrl(p.imageUrl) })));
-      setActiveProdId('custom');
-      setB2bStatus('Producto guardado.');
-      setView('pasaporte');
+      if (data.product?.id) {
+        setActiveProdId(data.product.id);
+        setB2bQrProdId(data.product.id);
+      }
+      setEditingProdId('');
+      setB2bStatus(editingProdId ? 'Cambios guardados en la ficha.' : 'Producto guardado.');
     }
   }
 
@@ -1229,6 +1326,7 @@ export default function App() {
                 </div>
                 <div class="passport-right-cluster">
                   <div class="passport-qr-chip">
+                    <span class="cert-tag-pill">✓ {lang === 'ca' ? 'Certificat per MuttuLab' : 'Certificado por MuttuLab'}</span>
                     <div class="passport-qr-mini">
                       <QrSvg text={buildProductQrUrl(activeProd.id, 'passport')} />
                     </div>
@@ -1929,11 +2027,38 @@ export default function App() {
             )}
 
             {b2bSubTab === 'product' && (
+              <>
+                <div class="card" style={{ marginBottom: '16px' }}>
+                  <div class="section-toolbar">
+                    <div>
+                      <span class="fieldset-title" style={{ marginBottom: 0 }}>Productos de {currentUser.company_name} ({companyOwnProducts.length})</span>
+                      <small class="muted">Edita datos, elimina fichas o regenera el código QR cuando necesites actualizar el envase.</small>
+                    </div>
+                    {editingProdId && (
+                      <button type="button" class="btn btn-outline btn-sm" onClick={cancelEditB2bProduct}>+ Crear producto nuevo</button>
+                    )}
+                  </div>
+                  <div class="manage-prod-list">
+                    {companyOwnProducts.map((p) => (
+                      <div key={p.id} class={`manage-prod-row ${editingProdId === p.id ? 'is-editing' : ''}`}>
+                        <div>
+                          <strong>{p.name}</strong>
+                          <small class="muted"> {p.spf} · {p.batch || p.id} {p.qrVersion ? `· QR ${p.qrVersion}` : ''}</small>
+                        </div>
+                        <div class="action-row">
+                          <button type="button" class="btn btn-secondary btn-sm" onClick={() => startEditB2bProduct(p)}>Editar</button>
+                          <button type="button" class="btn btn-outline btn-sm" onClick={() => handleRegenerateQr(p, setQrMsg)}>Regenerar QR</button>
+                          <button type="button" class="btn btn-outline btn-sm" onClick={() => handleDeleteProduct(p, setQrMsg)}>Eliminar</button>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
               <div class="two-col">
                 <div class="card">
                   <form onSubmit={saveB2bProduct}>
                     <div class="form-fieldset">
-                      <span class="fieldset-title">1. Identificación del producto</span>
+                      <span class="fieldset-title">{editingProdId ? `Editando ficha (${editingProdId})` : '1. Nuevo producto'}</span>
                       <div class="form-row-2">
                         <div class="control-group">
                           <label class="field-label">Marca (sesión activa)</label>
@@ -2055,7 +2180,10 @@ export default function App() {
                       <div class={`auditor-box ${auditFindings.length ? 'auditor-warn' : 'auditor-ok'}`}>
                         {auditFindings.length === 0 ? <strong>Textos conformes al Reglamento (UE) 655/2013.</strong> : <><strong>{auditFindings.length} expresión(es) a revisar</strong><ul>{auditFindings.map((f, i) => <li key={i}><strong>{f.issue}:</strong> {f.fix}</li>)}</ul></>}
                       </div>
-                      <div class="action-row"><button type="submit" class="btn btn-primary">Guardar producto</button></div>
+                      <div class="action-row">
+                        <button type="submit" class="btn btn-primary">{editingProdId ? 'Guardar cambios' : 'Guardar producto'}</button>
+                        {editingProdId && <button type="button" class="btn btn-outline" onClick={cancelEditB2bProduct}>Cancelar</button>}
+                      </div>
                       {b2bStatus && <p class="live-status">{b2bStatus}</p>}
                     </div>
                   </form>
@@ -2110,6 +2238,11 @@ export default function App() {
                           <button type="button" class="btn btn-secondary btn-sm" onClick={() => downloadProductQrSvg(activeQrProduct.id, activeQrProduct.id, b2bQrTarget, setQrMsg)}>
                             Descargar etiqueta (SVG)
                           </button>
+                          {activeQrProduct.id !== 'custom' && (
+                            <button type="button" class="btn btn-outline btn-sm" onClick={() => handleRegenerateQr(activeQrProduct, setQrMsg)}>
+                              Regenerar QR
+                            </button>
+                          )}
                           <button type="button" class="btn btn-outline btn-sm" onClick={() => { navigator.clipboard?.writeText(b2bQrUrl); setQrMsg('Enlace del QR copiado.'); }}>
                             Copiar enlace
                           </button>
@@ -2131,6 +2264,7 @@ export default function App() {
                   </div>
                 </div>
               </div>
+              </>
             )}
           </section>
           );
@@ -2320,12 +2454,110 @@ export default function App() {
                         <button type="button" class="btn btn-secondary btn-sm" onClick={() => downloadProductQrSvg(selP.id, selP.id, vsQrTarget, setVsQrMsg)}>
                           Descargar etiqueta (SVG)
                         </button>
+                        <button type="button" class="btn btn-outline btn-sm" onClick={() => handleRegenerateQr(selP, setVsQrMsg)}>
+                          Regenerar QR
+                        </button>
                         <button type="button" class="btn btn-outline btn-sm" onClick={() => { navigator.clipboard?.writeText(selUrl); setVsQrMsg('Enlace copiado.'); }}>
                           Copiar enlace
                         </button>
                       </div>
                       {vsQrMsg && <p class="live-status">{vsQrMsg}</p>}
                     </div>
+                  </div>
+
+                  <div style={{ marginTop: '20px', paddingTop: '16px', borderTop: '1px solid var(--border)' }}>
+                    <span class="fieldset-title">Gestionar productos publicados ({products.length})</span>
+                    <div class="manage-prod-list">
+                      {products.map((p) => (
+                        <div key={p.id} class={`manage-prod-row ${adminEditProd?.id === p.id ? 'is-editing' : ''}`}>
+                          <div>
+                            <strong>{p.name}</strong>
+                            <small class="muted"> {p.spf} · {p.batch || p.id} {p.qrVersion ? `· QR ${p.qrVersion}` : ''}</small>
+                          </div>
+                          <div class="action-row">
+                            <button
+                              type="button"
+                              class="btn btn-secondary btn-sm"
+                              onClick={() => {
+                                setAdminEditMsg('');
+                                setAdminEditProd({
+                                  id: p.id,
+                                  name: p.name.includes('—') ? p.name.split('—').slice(1).join('—').trim() : p.name,
+                                  companyName: p.companyName || p.brand.split('·')[0].trim(),
+                                  scenario: p.scenario,
+                                  spf: p.spf,
+                                  texture: p.texture || '',
+                                  batch: String(p.batch || '').replace(/^Lote\s+/i, ''),
+                                  doesText: (p.does || []).join('\n'),
+                                  doesNotText: (p.doesNot || []).join('\n')
+                                });
+                              }}
+                            >
+                              Editar
+                            </button>
+                            <button type="button" class="btn btn-outline btn-sm" onClick={() => handleRegenerateQr(p, setVsQrMsg)}>
+                              Regenerar QR
+                            </button>
+                            <button type="button" class="btn btn-outline btn-sm" onClick={() => handleDeleteProduct(p, setVsQrMsg)}>
+                              Eliminar
+                            </button>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+
+                    {adminEditProd && (
+                      <form onSubmit={saveAdminEditProduct} class="admin-edit-box">
+                        <span class="fieldset-title">Editando producto ({adminEditProd.id})</span>
+                        <div class="form-row-2">
+                          <div class="control-group">
+                            <label class="field-label">Marca</label>
+                            <input type="text" value={adminEditProd.companyName} onInput={(e) => setAdminEditProd((prev) => ({ ...prev, companyName: e.target.value }))} required />
+                          </div>
+                          <div class="control-group">
+                            <label class="field-label">Nombre</label>
+                            <input type="text" value={adminEditProd.name} onInput={(e) => setAdminEditProd((prev) => ({ ...prev, name: e.target.value }))} required />
+                          </div>
+                        </div>
+                        <div class="form-row-3">
+                          <div class="control-group">
+                            <label class="field-label">Escenario</label>
+                            <select value={adminEditProd.scenario} onChange={(e) => setAdminEditProd((prev) => ({ ...prev, scenario: e.target.value }))}>
+                              <option>Vida diaria</option><option>Playa / piscina</option><option>Trabajo en exterior</option><option>Deportes al aire libre</option><option>Actividades en la nieve</option>
+                            </select>
+                          </div>
+                          <div class="control-group">
+                            <label class="field-label">SPF</label>
+                            <select value={adminEditProd.spf} onChange={(e) => setAdminEditProd((prev) => ({ ...prev, spf: e.target.value }))}>
+                              <option>SPF 30</option><option>SPF 50</option><option>SPF 50+</option>
+                            </select>
+                          </div>
+                          <div class="control-group">
+                            <label class="field-label">Lote</label>
+                            <input type="text" value={adminEditProd.batch} onInput={(e) => setAdminEditProd((prev) => ({ ...prev, batch: e.target.value }))} />
+                          </div>
+                        </div>
+                        <div class="control-group">
+                          <label class="field-label">Textura y acabado</label>
+                          <input type="text" value={adminEditProd.texture} onInput={(e) => setAdminEditProd((prev) => ({ ...prev, texture: e.target.value }))} />
+                        </div>
+                        <div class="form-row-2">
+                          <div class="control-group">
+                            <label class="field-label">Qué sí hace (1 punto por línea)</label>
+                            <textarea rows="3" value={adminEditProd.doesText} onInput={(e) => setAdminEditProd((prev) => ({ ...prev, doesText: e.target.value }))} />
+                          </div>
+                          <div class="control-group">
+                            <label class="field-label">Qué no hace (1 punto por línea)</label>
+                            <textarea rows="3" value={adminEditProd.doesNotText} onInput={(e) => setAdminEditProd((prev) => ({ ...prev, doesNotText: e.target.value }))} />
+                          </div>
+                        </div>
+                        <div class="action-row">
+                          <button type="submit" class="btn btn-primary btn-sm">Guardar cambios</button>
+                          <button type="button" class="btn btn-outline btn-sm" onClick={() => setAdminEditProd(null)}>Cancelar</button>
+                        </div>
+                        {adminEditMsg && <p class="live-status">{adminEditMsg}</p>}
+                      </form>
+                    )}
                   </div>
                 </div>
               );
