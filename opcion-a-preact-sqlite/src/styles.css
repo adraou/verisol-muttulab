@@ -4,33 +4,33 @@
    ========================================================================= */
 
 :root {
-  --bg: #F7F6F2;
+  --bg: #FAF9F6;
   --surface: #FFFFFF;
-  --surface-soft: #F7F6F1;
-  --border: #E8E5DD;
-  --border-strong: #D5D0C5;
+  --surface-soft: #EFECE5;
+  --border: #E6E2D9;
+  --border-strong: #D4CFC3;
 
-  --ink: #243C3B;
-  --body: #334847;
-  --muted: #6A7876;
+  --ink: #2F4F4F;
+  --body: #2F4F4F;
+  --muted: #6B7C7A;
 
-  /* Paleta dermocosmética editorial VeriSol */
-  --petrol: #2B4C4B;
-  --petrol-hover: #1E3837;
-  --petrol-soft: #EDF3F1;
+  /* Paleta editorial limpia VeriSol */
+  --petrol: #2F4F4F;
+  --petrol-hover: #213A3A;
+  --petrol-soft: #E8EEE9;
   --sage: #3D6B5E;
-  --sage-soft: #F3F7F4;
+  --sage-soft: #E8EEE9;
   --lime: #3D6B5E;
-  --footer-lime: #F2F0EA;
-  --sun: #D98A1C;
-  --sun-hover: #B87212;
-  --amber: #C97A16;
-  --amber-bg: #FFFBF3;
-  --amber-border: #EED4AD;
+  --footer-lime: #EFECE5;
+  --sun: #D9822B;
+  --sun-hover: #B86B1F;
+  --amber: #D9822B;
+  --amber-bg: #FFFAF3;
+  --amber-border: #ECC89C;
 
   --radius: 16px;
-  --radius-sm: 10px;
-  --shadow: 0 2px 14px rgba(31, 46, 44, 0.045);
+  --radius-sm: 12px;
+  --shadow: none;
 }
 
 [data-theme="dark"] {
@@ -3174,4 +3174,254 @@ input[type="range"] {
     scroll-behavior: auto !important;
   }
 }
+
+/* =========================================================================
+   Estilo Minimalista Editorial Limpio (#FAF9F6 · #2F4F4F · #E6E2D9 · #D9822B)
+   ========================================================================= */
+body {
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.48;
+}
+
+.app-header {
+  background: rgba(250, 249, 246, 0.94);
+  border-bottom: 1px solid var(--border);
+  box-shadow: none;
+}
+
+[data-theme="dark"] .app-header {
+  background: rgba(19, 27, 27, 0.94);
+}
+
+.desktop-nav {
+  background: var(--surface-soft);
+  border: none;
+  border-radius: 12px;
+  padding: 4px;
+}
+
+.nav-btn {
+  border-radius: 9px;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.nav-btn.active {
+  background: var(--surface);
+  color: var(--ink);
+  font-weight: 700;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+[data-theme="dark"] .nav-btn.active {
+  background: var(--surface);
+  color: var(--ink);
+}
+
+/* Tarjetas planas y limpias sin sombras pesadas */
+.card,
+.myth-card,
+.modal-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: none;
+}
+
+.card {
+  padding: 18px 20px;
+}
+
+/* Sub-pestañas estilo segmented control (#EFECE5 con pestaña activa blanca) */
+.subtabs {
+  display: inline-flex;
+  background: var(--surface-soft);
+  border-radius: 12px;
+  padding: 4px;
+  gap: 2px;
+  border-bottom: none;
+  margin-bottom: 16px;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.subtab {
+  border: none;
+  border-radius: 9px;
+  padding: 8px 14px;
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--muted);
+  background: transparent;
+  box-shadow: none !important;
+  white-space: nowrap;
+}
+
+.subtab:hover {
+  color: var(--ink);
+}
+
+.subtab.active {
+  background: var(--surface);
+  color: var(--ink);
+  font-weight: 700;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08) !important;
+}
+
+/* Selector de productos limpio */
+.prod-select-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: none;
+}
+
+.prod-select-card.active {
+  border: 2px solid var(--ink);
+  background: var(--surface);
+  box-shadow: none;
+}
+
+/* Qué sí hace / Qué NO hace al estilo editorial con viñetas limpias */
+.honesty-box {
+  border-radius: 16px;
+  padding: 15px 16px;
+  box-shadow: none;
+}
+
+.honesty-yes {
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+
+.honesty-yes h3,
+.honesty-yes h4 {
+  color: var(--sage);
+  font-size: 0.76rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.honesty-no {
+  background: var(--amber-bg);
+  border: 1px solid var(--amber-border);
+}
+
+.honesty-no h3,
+.honesty-no h4 {
+  color: var(--amber);
+  font-size: 0.76rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.honesty-box ul {
+  list-style: none;
+  padding: 0;
+  margin: 8px 0 0;
+}
+
+.honesty-box li {
+  position: relative;
+  padding: 7px 0 7px 22px;
+  border-bottom: 1px dashed var(--border);
+  font-size: 0.94rem;
+}
+
+.honesty-box li:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.honesty-box li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 13px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--ink);
+}
+
+.honesty-no li::before {
+  background: transparent;
+  border: 2px solid var(--amber);
+}
+
+/* Botones e inputs sobrios */
+.btn-primary {
+  background: var(--ink);
+  color: #FFFFFF;
+  border: 1px solid var(--ink);
+  border-radius: 12px;
+  box-shadow: none;
+}
+
+.btn-primary:hover {
+  background: var(--petrol-hover);
+  border-color: var(--petrol-hover);
+}
+
+[data-theme="dark"] .btn-primary {
+  color: #131B1B;
+}
+
+.btn-secondary {
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--border-strong);
+  border-radius: 12px;
+  box-shadow: none;
+}
+
+.btn-secondary:hover {
+  border-color: var(--ink);
+  background: var(--bg);
+}
+
+.test-tile {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+}
+
+/* Tarjetas de mitos limpias */
+.myth-detail-grid .verdict-box {
+  background: var(--amber-bg);
+  border: 1px solid var(--amber-border);
+  border-radius: 14px;
+}
+
+.myth-detail-grid .evidence-box,
+.myth-detail-grid .tactic-box,
+.myth-detail-grid .incentive-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+}
+
+/* Navegación inferior móvil limpia con píldora salvia */
+.mobile-nav {
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  box-shadow: none;
+}
+
+.mobile-nav button.active .nav-icon-wrap {
+  background: var(--sage-soft);
+  border-radius: 999px;
+  padding: 4px 16px;
+}
+
+/* Títulos editoriales Fraunces */
+.view-header h1,
+.passport-head h2 {
+  font-family: 'Fraunces', Georgia, serif;
+  font-weight: 600;
+  color: var(--ink);
+}
+
 
